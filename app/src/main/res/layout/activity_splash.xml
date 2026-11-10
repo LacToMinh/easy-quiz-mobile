@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splashRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8F2"
+    android:fitsSystemWindows="true">
+
+    <!-- Top Right Floating Sound Toggle (matching Foodie Image 1) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/btnSoundToggle"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="24dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="3dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="#10000000"
+        app:strokeWidth="1dp">
+
+        <ImageView
+            android:id="@+id/soundIcon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_volume_up"
+            app:tint="@color/brand_forest_text" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Center Hero Animation Container (Hero Vehicle + Ground Shadow) -->
+    <FrameLayout
+        android:id="@+id/heroAnimContainer"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        app:layout_constraintBottom_toTopOf="@+id/brandLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed">
+
+        <!-- Ground Shadow that pulses/scales with vehicle altitude -->
+        <View
+            android:id="@+id/groundShadowView"
+            android:layout_width="140dp"
+            android:layout_height="18dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="45dp"
+            android:background="@drawable/bg_nav_active_circle"
+            android:backgroundTint="#CBE2C7" />
+
+        <!-- Student on Hoverboard Illustration that bobs and accelerates -->
+        <ImageView
+            android:id="@+id/heroFlightImg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Student on Hoverboard Mascot"
+            android:scaleType="fitCenter"
+            android:src="@drawable/img_splash_student_hoverboard" />
+    </FrameLayout>
+
+    <!-- Bottom Wordmark Container (matching Foodie. typography with green dot) -->
+    <LinearLayout
+        android:id="@+id/brandLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/heroAnimContainer">
+
+        <TextView
+            android:id="@+id/brandTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lexend"
+            android:text="EasyQuiz"
+            android:textColor="@color/brand_forest_text"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lexend"
+            android:text="."
+            android:textColor="@color/green_accent_lime"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Slogan below Brand (Subtle) -->
+    <TextView
+        android:id="@+id/sloganText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/nunito"
+        android:text="Ôn thi thông minh · Chinh phục điểm 10"
+        android:textColor="@color/text_on_surface_variant"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/brandLayout" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.easyquiz.app-mergeDebugResources-41:/values-hdpi-v4/values-hdpi-v4.xml",
+            "map": [
+                {
+                    "source": "D:\\FlutterGradle\\.gradle\\caches\\9.1.0\\transforms\\7ee34b3594e12bca4058abcb6bd6959c\\workspace\\transformed\\appcompat-1.8.0\\res\\values-hdpi-v4\\values-hdpi-v4.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "13",
+                        "endOffsets": "327"
+                    }
+                }
+            ]
+        }
+    ]
+}

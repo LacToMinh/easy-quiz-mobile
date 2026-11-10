@@ -1,0 +1,119 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="280dp"
+    android:height="280dp"
+    android:viewportWidth="280"
+    android:viewportHeight="280">
+
+    <!-- Soft Organic Green Backdrop Blob (matching Foodie scooter aura) -->
+    <path
+        android:fillColor="#E3F0E1"
+        android:pathData="M140,40 C195,40 240,85 240,140 C240,195 195,235 140,235 C85,235 45,190 45,140 C45,85 85,40 140,40 Z" />
+    <path
+        android:fillColor="#D2E8D0"
+        android:pathData="M130,55 C175,50 220,90 225,135 C230,180 190,220 145,225 C100,230 60,190 55,145 C50,100 85,60 130,55 Z" />
+
+    <!-- Motion Speed Lines in background -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#84CC16"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M30,120 L60,120 M20,140 L50,140 M35,160 L65,160" />
+
+    <!-- Jet Stream / Smoke Puff Circles behind vehicle -->
+    <path
+        android:fillColor="#B7DCB2"
+        android:pathData="M70,145 A12,12 0 1,0 70,169 A12,12 0 1,0 70,145 Z" />
+    <path
+        android:fillColor="#C8E6C4"
+        android:pathData="M85,135 A16,16 0 1,0 85,167 A16,16 0 1,0 85,135 Z" />
+    <path
+        android:fillColor="#D8F0D5"
+        android:pathData="M100,130 A18,18 0 1,0 100,166 A18,18 0 1,0 100,130 Z" />
+
+    <!-- Main Sleek Knowledge Rocket Body (Forest Green & Leaf Green) -->
+    <!-- Rear Thruster -->
+    <path
+        android:fillColor="#244D14"
+        android:pathData="M95,135 L115,130 L115,160 L95,155 Z" />
+    <path
+        android:fillColor="#FAC52E"
+        android:pathData="M88,140 L100,137 L100,153 L88,150 Z" />
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M80,143 L90,141 L90,149 L80,147 Z" />
+
+    <!-- Main Aerodynamic Capsule Fuselage -->
+    <path
+        android:fillColor="#3D7824"
+        android:pathData="M110,125 C130,118 175,115 210,140 C218,145 218,145 210,150 C175,175 130,172 110,165 Z" />
+
+    <!-- Top Gloss / Accent Stripe (Lime Green) -->
+    <path
+        android:fillColor="#84CC16"
+        android:pathData="M120,128 C140,122 175,120 200,138 C175,132 140,134 120,138 Z" />
+
+    <!-- Bottom Darker Shading -->
+    <path
+        android:fillColor="#244D14"
+        android:pathData="M120,162 C145,168 180,166 205,145 C185,156 145,158 120,154 Z" />
+
+    <!-- Cockpit Porthole Window -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M155,142 A15,15 0 1,0 155,172 A15,15 0 1,0 155,142 Z" />
+    <path
+        android:fillColor="#BAE6FD"
+        android:pathData="M155,145 A12,12 0 1,0 155,169 A12,12 0 1,0 155,145 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M152,148 A9,9 0 1,0 152,166 A9,9 0 1,0 152,148 Z" />
+    <!-- Window Glint -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M149,151 A3,3 0 1,0 149,157 A3,3 0 1,0 149,151 Z" />
+
+    <!-- Pilot Cap / Graduation Hat on Top of Rocket -->
+    <!-- Cap Diamond Top -->
+    <path
+        android:fillColor="#182B14"
+        android:pathData="M155,95 L178,103 L155,111 L132,103 Z" />
+    <!-- Cap Skull Base -->
+    <path
+        android:fillColor="#244D14"
+        android:pathData="M142,107 L168,107 L165,116 L145,116 Z" />
+    <!-- Gold Tassel -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FAC52E"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M155,103 C165,105 172,112 172,119" />
+    <path
+        android:fillColor="#FAC52E"
+        android:pathData="M172,118 A2.5,2.5 0 1,0 172,123 A2.5,2.5 0 1,0 172,118 Z" />
+
+    <!-- Wings / Stabilizer Fins -->
+    <!-- Top Wing -->
+    <path
+        android:fillColor="#244D14"
+        android:pathData="M125,123 L142,98 L155,108 L142,125 Z" />
+    <!-- Bottom Wing -->
+    <path
+        android:fillColor="#244D14"
+        android:pathData="M125,167 L142,192 L155,182 L142,165 Z" />
+
+    <!-- Little Yellow Star of Excellence riding with rocket -->
+    <path
+        android:fillColor="#FAC52E"
+        android:pathData="M225,115 L227,121 L233,121 L228,125 L230,131 L225,127 L220,131 L222,125 L217,121 L223,121 Z" />
+    <path
+        android:fillColor="#FAC52E"
+        android:pathData="M195,95 L196.5,100 L201.5,100 L197.5,103 L199,108 L195,105 L191,108 L192.5,103 L188.5,100 L193.5,100 Z" />
+
+    <!-- Ground Shadow Beneath Vehicle -->
+    <path
+        android:fillColor="#C6DEC2"
+        android:pathData="M155,200 A55,10 0 1,0 155,220 A55,10 0 1,0 155,200 Z" />
+
+</vector>

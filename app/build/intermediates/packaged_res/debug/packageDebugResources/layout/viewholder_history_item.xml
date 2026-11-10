@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="1dp"
+    app:strokeColor="#EEF2EC"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <!-- Top Row: Title, Date and Score Badge -->
+        <LinearLayout
+            android:id="@+id/headerInfoLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toStartOf="@+id/scoreBadge"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/quizTitleTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/lexend"
+                android:maxLines="1"
+                android:textColor="#111827"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="Lập trình Java &amp; OOP" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:src="@drawable/ic_schedule_clock"
+                    app:tint="#6B7280" />
+
+                <TextView
+                    android:id="@+id/dateDurationTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:fontFamily="@font/lexend"
+                    android:textColor="#6B7280"
+                    android:textSize="11.5sp"
+                    tools:text="Hôm nay, 09:15 • 3 phút 45 giây" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Score Badge Pill (Top Right) -->
+        <LinearLayout
+            android:id="@+id/scoreBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_score_pill_amber"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4.5dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/scoreTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/lexend"
+                android:textColor="#92400E"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                tools:text="95/100" />
+        </LinearLayout>
+
+        <!-- Stats Badges Row -->
+        <LinearLayout
+            android:id="@+id/tagsRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@+id/headerInfoLayout">
+
+            <!-- Correct Count Pill -->
+            <TextView
+                android:id="@+id/correctCountPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tag_pill_correct"
+                android:fontFamily="@font/lexend"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3.5dp"
+                android:textColor="#2E6815"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="✓ 9/10 đúng" />
+
+            <!-- Coins Pill -->
+            <TextView
+                android:id="@+id/coinsPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_tag_pill_coins"
+                android:fontFamily="@font/lexend"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3.5dp"
+                android:textColor="#78350F"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="🪙 +50 xu" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Accuracy % (Right aligned) -->
+            <TextView
+                android:id="@+id/accuracyPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/lexend"
+                android:textColor="#2E6815"
+                android:textSize="11.5sp"
+                android:textStyle="bold"
+                tools:text="Chính xác: 90%" />
+        </LinearLayout>
+
+        <!-- Mini Progress Bar -->
+        <ProgressBar
+            android:id="@+id/miniProgressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="5dp"
+            android:layout_marginTop="10dp"
+            android:indeterminate="false"
+            android:max="100"
+            android:progress="90"
+            android:progressDrawable="@drawable/bg_history_progress_bar"
+            app:layout_constraintTop_toBottomOf="@+id/tagsRow" />
+
+        <!-- Divider Line -->
+        <View
+            android:id="@+id/cardDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:background="#EEF2EC"
+            app:layout_constraintTop_toBottomOf="@+id/miniProgressBar" />
+
+        <!-- Action Buttons Row -->
+        <LinearLayout
+            android:id="@+id/actionsRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@+id/cardDivider">
+
+            <!-- Review Button -->
+            <LinearLayout
+                android:id="@+id/reviewBtn"
+                android:layout_width="0dp"
+                android:layout_height="39dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_btn_pill_outline"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_school_cap"
+                    app:tint="#1F2937" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="@font/lexend"
+                    android:text="Xem lời giải"
+                    android:textColor="#1F2937"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Retake / Practice Button -->
+            <LinearLayout
+                android:id="@+id/retakeBtn"
+                android:layout_width="0dp"
+                android:layout_height="39dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_btn_pill_green"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_bolt"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:fontFamily="@font/lexend"
+                    android:text="Luyện lại"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_bolt"
+                    app:tint="@color/white" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

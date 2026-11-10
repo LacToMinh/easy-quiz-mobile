@@ -1,0 +1,82 @@
+[
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_leaderboard.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_leaderboard.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_quiz_play.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_quiz_play.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_auth.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_auth.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_quiz_review.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_quiz_review.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\bottom_sheet_filter_difficulty.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\bottom_sheet_filter_difficulty.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_onboarding.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_onboarding.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_profile.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_profile.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\viewholder_history_item.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\viewholder_history_item.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_quiz_library.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_quiz_library.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_manage_quiz.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_manage_quiz.xml"
+    },
+    {
+        "merged": "com.easyquiz.app-mergeDebugResources-42:/layout/activity_auth.xml",
+        "source": "com.easyquiz.app-main-45:/layout/activity_auth.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_create_quiz.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_create_quiz.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_quiz_result.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_quiz_result.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\viewholder_category.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\viewholder_category.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\viewholder_review_item.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\viewholder_review_item.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_splash.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\viewholder_quiz_library_item.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\viewholder_quiz_library_item.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\viewholder_leaderboard_user.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\viewholder_leaderboard_user.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_main.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-mergeDebugResources-42:\\layout\\activity_history.xml",
+        "source": "D:\\FlutterGradle\\.gradle\\daemon\\9.1.0\\com.easyquiz.app-main-45:\\layout\\activity_history.xml"
+    }
+]

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Golden Crown -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M5,16L3,5l5.5,5L12,4l3.5,6L21,5l-2,11H5z" />
+    <path
+        android:fillColor="#FFA000"
+        android:pathData="M5,18h14v2H5z" />
+    <!-- Crown gems -->
+    <path
+        android:fillColor="#FF5252"
+        android:pathData="M12,9a1.5,1.5 0 1,0 0,-3 1.5,1.5 0 0,0 0,3z" />
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M6,10a1.2,1.2 0 1,0 0,-2.4 1.2,1.2 0 0,0 0,2.4z" />
+    <path
+        android:fillColor="#448AFF"
+        android:pathData="M18,10a1.2,1.2 0 1,0 0,-2.4 1.2,1.2 0 0,0 0,2.4z" />
+</vector>

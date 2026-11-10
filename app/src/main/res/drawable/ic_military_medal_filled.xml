@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Ribbon top -->
+    <path
+        android:fillColor="#564100"
+        android:pathData="M17,10.43V2H7v8.43c0,0.35 0.18,0.68 0.49,0.86l4.01,2.41c0.31,-0.18 0.49,-0.51 0.49,-0.86z" />
+    <!-- Medal bottom disc -->
+    <path
+        android:fillColor="#564100"
+        android:pathData="M12,13.5c-2.76,0 -5,2.24 -5,5s2.24,5 5,5 5,-2.24 5,-5 -2.24,-5 -5,-5zm0,8c-1.66,0 -3,-1.34 -3,-3s1.34,-3 3,-3 3,1.34 3,3 -1.34,3 -3,3z" />
+    <!-- Center star inside medal -->
+    <path
+        android:fillColor="#FAC52E"
+        android:pathData="M12,16.5l0.7,1.4 1.5,0.2 -1.1,1.1 0.3,1.5 -1.4,-0.7 -1.4,0.7 0.3,-1.5 -1.1,-1.1 1.5,-0.2z" />
+</vector>

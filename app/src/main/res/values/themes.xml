@@ -1,0 +1,32 @@
+<resources>
+    <!-- Base application theme with Material 3 NoActionBar -->
+    <style name="Base.Theme.EasyQuiz" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="android:statusBarColor">@color/bg_app</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/bg_app</item>
+        <item name="android:fitsSystemWindows">true</item>
+    </style>
+    <style name="Theme.EasyQuiz" parent="Base.Theme.EasyQuiz" />
+    <!-- Edge-To-Edge Theme for Immersive Foodie-style Canopy Header -->
+    <style name="Theme.EasyQuiz.EdgeToEdge" parent="Base.Theme.EasyQuiz">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fitsSystemWindows">false</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <!-- Rounded styles for Gamified UI (16dp - 24dp) -->
+    <style name="RoundedCard16">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="RoundedCard24">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+    <style name="CircleAvatar">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>
