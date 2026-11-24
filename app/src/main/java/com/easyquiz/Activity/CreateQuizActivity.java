@@ -16,6 +16,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -24,6 +26,7 @@ import com.easyquiz.Database.Entity.CategoryEntity;
 import com.easyquiz.Database.Entity.QuestionEntity;
 import com.easyquiz.Domain.CategoryModel;
 import com.easyquiz.Domain.QuestionModel;
+import com.easyquiz.Helper.WordParserHelper;
 import com.easyquiz.Network.ApiClient;
 import com.easyquiz.Network.Dto.AiQuizDto;
 import com.easyquiz.R;
@@ -46,6 +49,13 @@ public class CreateQuizActivity extends AppCompatActivity {
   private int previewIndex = 0;
   private MethodMode currentMethod = MethodMode.AI;
   private int manualCorrectOption = 0;
+
+  private final ActivityResultLauncher<String[]> documentPickerLauncher =
+      registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+        if (uri != null) {
+          importWordFileFromUri(uri);
+        }
+      });
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -198,20 +208,47 @@ public class CreateQuizActivity extends AppCompatActivity {
   }
 
   private void showWordPickerDialog() {
-    String[] files = {
-     "De_Thi_TOEIC_Part5_Tu_Vung.docx",
-     "Kien_Thuc_Mang_May_Tinh_OSI.docx",
-     "Bai_Tap_Toan_Cao_Cap_Giai_Tich.docx"
-    };
-    new MaterialAlertDialogBuilder(this)
-     .setTitle("Chọn tệp Word mẫu")
-     .setItems(files, (dialog, which) -> {
-       if (which == 0) loadWordSample("toeic");
-       else if (which == 1) loadWordSample("network");
-       else loadWordSample("math");
-     })
-     .setNegativeButton("Hủy", null)
-     .show();
+    documentPickerLauncher.launch(new String[]{
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "text/plain",
+        "*/*"
+    });
+  }
+
+  private void importWordFileFromUri(android.net.Uri uri) {
+    String fileName = WordParserHelper.getFileName(this, uri);
+    AppDatabase.databaseWriteExecutor.execute(() -> {
+      try {
+        String rawText = WordParserHelper.extractTextFromUri(this, uri, fileName);
+        List<QuestionModel> parsed = WordParserHelper.parseQuestionsFromText(rawText);
+        runOnUiThread(() -> {
+          if (parsed.isEmpty()) {
+            new MaterialAlertDialogBuilder(this)
+                .setTitle("Không tìm thấy câu hỏi hợp lệ")
+                .setMessage("Tệp \"" + fileName + "\" chưa đúng định dạng mẫu.\n\nVui lòng soạn theo cấu trúc:\n"
+                    + "Câu 1: Nội dung câu hỏi...\n"
+                    + "A. Đáp án A\n"
+                    + "B. Đáp án B\n"
+                    + "C. Đáp án C\n"
+                    + "D. Đáp án D\n"
+                    + "Đáp án: A\n"
+                    + "Giải thích: ...")
+                .setPositiveButton("Đã hiểu", null)
+                .show();
+            return;
+          }
+          generatedQuestions.clear();
+          generatedQuestions.addAll(parsed);
+          binding.wordFileNameTxt.setText(fileName);
+          binding.wordFileSubtitleTxt.setText("Đã trích xuất " + parsed.size() + " câu từ tệp trên máy");
+          binding.wordStatusBadge.setText("Đã nạp " + parsed.size() + " câu");
+          showPreviewList();
+          Toast.makeText(this, "Đã nạp " + parsed.size() + " câu từ " + fileName, Toast.LENGTH_SHORT).show();
+        });
+      } catch (Exception e) {
+        runOnUiThread(() -> Toast.makeText(this, "Không thể đọc tệp " + fileName + ". Vui lòng chọn tệp .docx hoặc .txt!", Toast.LENGTH_LONG).show());
+      }
+    });
   }
 
   private void loadWordSample(String type) {
