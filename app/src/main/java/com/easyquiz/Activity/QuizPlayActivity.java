@@ -65,9 +65,10 @@ public class QuizPlayActivity extends AppCompatActivity {
 
         com.easyquiz.Domain.UserModel currentUser = new com.easyquiz.Helper.SessionManager(this).getUser();
         if (currentUser != null) {
-            String companion = currentUser.getAvatarUrl();
-            binding.cheerAvatarImg.setImageResource(com.easyquiz.Helper.MascotHelper.getAvatarResId(companion));
-            binding.mascotNameTxt.setText(com.easyquiz.Helper.MascotHelper.getMascotName(companion) + " " + com.easyquiz.Helper.MascotHelper.getMascotEmoji(companion));
+            String name = currentUser.getFullName() != null && !currentUser.getFullName().trim().isEmpty()
+                    ? currentUser.getFullName().trim() : "Học viên";
+            binding.cheerAvatarImg.setText(com.easyquiz.Adapter.LeaderboardAdapter.extractInitial(name));
+            binding.mascotNameTxt.setText(name + " 🎓");
         }
 
         setupListeners();
@@ -132,7 +133,7 @@ public class QuizPlayActivity extends AppCompatActivity {
                 navCircle.setTextColor(Color.parseColor("#2E5E1B"));
                 navCircle.setText("✓");
             } else {
-                navCircle.setBackgroundResource(R.drawable.bg_nav_circle_unanswered);
+                navCircle.setBackgroundResource(R.drawable.bg_circle_button_white);
                 navCircle.setTextColor(Color.parseColor("#4A6B3E"));
                 navCircle.setText(String.valueOf(i + 1));
             }
@@ -158,10 +159,6 @@ public class QuizPlayActivity extends AppCompatActivity {
         binding.optionTxtD.setText(q.getOptionD());
 
         // Cập nhật câu cổ vũ của mascot
-        com.easyquiz.Domain.UserModel user = new com.easyquiz.Helper.SessionManager(this).getUser();
-        String mName = user != null ? com.easyquiz.Helper.MascotHelper.getMascotName(user.getAvatarUrl()) : "Zippy";
-        String mEmoji = user != null ? com.easyquiz.Helper.MascotHelper.getMascotEmoji(user.getAvatarUrl()) : "🦊";
-
         if (currentIndex < 3) {
             binding.mascotCheerTxt.setText("Bắt đầu bài thi nào! Hãy tự tin nhé 🚀");
         } else if (currentIndex < questionList.size() - 2) {
@@ -301,12 +298,6 @@ public class QuizPlayActivity extends AppCompatActivity {
                     .show();
         });
 
-        binding.audioReadBtn.setOnClickListener(v -> {
-            if (questionList.isEmpty()) return;
-            QuestionModel q = questionList.get(currentIndex);
-            Toast.makeText(this, "🔊 " + q.getContent(), Toast.LENGTH_SHORT).show();
-        });
-
         binding.closeBtn.setOnClickListener(v -> {
             new MaterialAlertDialogBuilder(this)
                     .setTitle("Thoát bài thi?")
@@ -357,14 +348,8 @@ public class QuizPlayActivity extends AppCompatActivity {
         binding.nextBtn.setText("Đang chấm điểm...");
 
         viewModel.submitQuiz(req).observe(this, response -> {
-            if (response != null) {
-                Intent intent = new Intent(QuizPlayActivity.this, QuizResultActivity.class);
-                intent.putExtra("submitResponse", response);
-                intent.putExtra("questionList", new ArrayList<>(questionList));
-                intent.putExtra("category", category);
-                startActivity(intent);
-                finish();
-            } else {
+            AttemptDto.SubmitResponse finalResp = response;
+            if (finalResp == null) {
                 // Tự động chấm điểm dự phòng chuẩn xác nếu server offline
                 int correctCount = 0;
                 int wrongCount = 0;
@@ -377,18 +362,36 @@ public class QuizPlayActivity extends AppCompatActivity {
                 }
                 int total = questionList.size() > 0 ? questionList.size() : 10;
                 int score = (correctCount * 100) / total;
-                int coinsEarned = correctCount * 5 + (score >= 90 ? 25 : 10);
-                AttemptDto.SubmitResponse localResp = new AttemptDto.SubmitResponse(
-                        "Đã hoàn thành bài thi!", 101, score, total, correctCount, wrongCount,
-                        totalDurationSeconds, coinsEarned, score == 100, null
+                finalResp = new AttemptDto.SubmitResponse(
+                        "Đã hoàn thành bài thi!", -(int) (System.currentTimeMillis() % 1000000),
+                        score, total, correctCount, wrongCount,
+                        totalDurationSeconds, score == 100, null
                 );
-                Intent intent = new Intent(QuizPlayActivity.this, QuizResultActivity.class);
-                intent.putExtra("submitResponse", localResp);
-                intent.putExtra("questionList", new ArrayList<>(questionList));
-                intent.putExtra("category", category);
-                startActivity(intent);
-                finish();
             }
+
+            // Lưu lịch sử làm bài thật vào máy theo đúng userId hiện tại
+            int currentUserId = new com.easyquiz.Helper.SessionManager(this).getCurrentUserId();
+            com.easyquiz.Domain.QuizAttemptModel savedAttempt = new com.easyquiz.Domain.QuizAttemptModel();
+            savedAttempt.setId(finalResp.getAttemptId());
+            savedAttempt.setUserId(currentUserId);
+            savedAttempt.setCategoryId(category.getId());
+            savedAttempt.setScore((int) Math.round(finalResp.getScore()));
+            savedAttempt.setTotalQuestions(finalResp.getTotalQuestions() > 0 ? finalResp.getTotalQuestions() : questionList.size());
+            savedAttempt.setCorrectCount(finalResp.getCorrectCount());
+            savedAttempt.setWrongCount(finalResp.getWrongCount());
+            savedAttempt.setDurationSeconds(totalDurationSeconds);
+            savedAttempt.setPerfect(finalResp.isPerfect());
+            savedAttempt.setCreatedAt(new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.getDefault()).format(new java.util.Date()));
+            savedAttempt.setCategory(category);
+            savedAttempt.setDetails(new ArrayList<>(questionList));
+            com.easyquiz.Helper.LocalHistoryHelper.saveAttempt(this, currentUserId, savedAttempt);
+
+            Intent intent = new Intent(QuizPlayActivity.this, QuizResultActivity.class);
+            intent.putExtra("submitResponse", finalResp);
+            intent.putExtra("questionList", new ArrayList<>(questionList));
+            intent.putExtra("category", category);
+            startActivity(intent);
+            finish();
         });
     }
 

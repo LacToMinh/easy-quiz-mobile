@@ -18,6 +18,12 @@ public interface CategoryDao {
     @Query("SELECT * FROM categories ORDER BY (CASE WHEN id >= 100 THEN 0 ELSE 1 END), id ASC")
     List<CategoryEntity> getAllCategories();
 
+    @Query("SELECT * FROM categories WHERE id < 100 OR ownerUserId = :userId ORDER BY (CASE WHEN id >= 100 THEN 0 ELSE 1 END), id ASC")
+    List<CategoryEntity> getCategoriesForUser(int userId);
+
+    @Query("SELECT * FROM categories WHERE id >= 100 AND ownerUserId = :userId ORDER BY id DESC")
+    List<CategoryEntity> getCustomCategoriesForUser(int userId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(List<CategoryEntity> categories);
 

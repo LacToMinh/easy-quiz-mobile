@@ -12,9 +12,11 @@ public class CategoryModel implements Serializable {
     private int questionCount;
     private int highScore;
 
-    public CategoryModel() {}
+    public CategoryModel() {
+    }
 
-    public CategoryModel(int id, String name, String description, String iconName, String colorHex, int questionCount, int highScore) {
+    public CategoryModel(int id, String name, String description, String iconName, String colorHex, int questionCount,
+            int highScore) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -24,27 +26,67 @@ public class CategoryModel implements Serializable {
         this.highScore = highScore;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public int getId() {
+        return id;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public String getName() {
+        return name;
+    }
 
-    public String getIconName() { return iconName; }
-    public void setIconName(String iconName) { this.iconName = iconName; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public String getColorHex() { return colorHex; }
-    public void setColorHex(String colorHex) { this.colorHex = colorHex; }
+    public String getDescription() {
+        return description;
+    }
 
-    public boolean isPublic() { return isPublic; }
-    public void setPublic(boolean aPublic) { isPublic = aPublic; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    public int getQuestionCount() { return questionCount; }
-    public void setQuestionCount(int questionCount) { this.questionCount = questionCount; }
+    public String getIconName() {
+        return iconName;
+    }
 
-    public int getHighScore() { return highScore; }
-    public void setHighScore(int highScore) { this.highScore = highScore; }
+    public void setIconName(String iconName) {
+        this.iconName = iconName;
+    }
+
+    public String getColorHex() {
+        return colorHex;
+    }
+
+    public void setColorHex(String colorHex) {
+        this.colorHex = colorHex;
+    }
+
+    public boolean isPublic() {
+        return isPublic;
+    }
+
+    public void setPublic(boolean aPublic) {
+        isPublic = aPublic;
+    }
+
+    public int getQuestionCount() {
+        return questionCount;
+    }
+
+    public void setQuestionCount(int questionCount) {
+        this.questionCount = questionCount;
+    }
+
+    public int getHighScore() {
+        return highScore;
+    }
+
+    public void setHighScore(int highScore) {
+        this.highScore = highScore;
+    }
 }

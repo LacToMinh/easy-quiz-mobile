@@ -16,7 +16,7 @@
         android:usesCleartextTraffic="true">
 
         <activity
-            android:name=".Activity.SplashActivity"
+            android:name=".Activity.OnboardingActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -65,9 +65,7 @@
             android:name=".Activity.HistoryActivity"
             android:exported="true" />
 
-        <activity
-            android:name=".Activity.OnboardingActivity"
-            android:exported="true" />
+
 
         <activity
             android:name=".Activity.ProfileActivity"

@@ -2,8 +2,6 @@ package com.easyquiz.Activity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Toast;
 
@@ -29,7 +27,6 @@ public class QuizLibraryActivity extends AppCompatActivity {
     private final List<CategoryModel> allQuizzes = new ArrayList<>();
     private final List<CategoryModel> displayedQuizzes = new ArrayList<>();
     private String currentFilterMode = "ALL"; // ALL, AI, WORD, MANUAL
-    private String currentSearchKeyword = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -103,7 +100,6 @@ public class QuizLibraryActivity extends AppCompatActivity {
         };
         binding.createNewQuizBtn.setOnClickListener(openCreateQuiz);
         binding.emptyStateCreateBtn.setOnClickListener(openCreateQuiz);
-        binding.fabBtn.setOnClickListener(openCreateQuiz);
         binding.btnBannerCreate.setOnClickListener(openCreateQuiz);
 
         // Filter chips click
@@ -112,44 +108,8 @@ public class QuizLibraryActivity extends AppCompatActivity {
         binding.chipFilterWord.setOnClickListener(v -> setFilterMode("WORD"));
         binding.chipFilterManual.setOnClickListener(v -> setFilterMode("MANUAL"));
 
-        // Search text watcher
-        binding.searchQuizEdt.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                currentSearchKeyword = s != null ? s.toString().trim().toLowerCase() : "";
-                applyFilters();
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
-        });
-
         // Bottom Nav setup
-        binding.navHomeBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
-        });
-
-        binding.navHistoryBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, HistoryActivity.class);
-            startActivity(intent);
-            finish();
-        });
-
-        binding.navQuizzesBtn.setOnClickListener(v -> {
-            binding.libraryScrollView.smoothScrollTo(0, 0);
-        });
-
-        binding.navProfileBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ProfileActivity.class);
-            startActivity(intent);
-            finish();
-        });
+        com.easyquiz.Helper.BottomNavHelper.setup(this, binding.bottomNav, com.easyquiz.Helper.BottomNavHelper.Tab.QUIZZES);
     }
 
     private void setFilterMode(String mode) {
@@ -173,15 +133,13 @@ public class QuizLibraryActivity extends AppCompatActivity {
     private void loadQuizzesFromDatabase() {
         AppDatabase.databaseWriteExecutor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(QuizLibraryActivity.this);
-            List<CategoryEntity> entities = db.categoryDao().getAllCategories();
+            int currentUserId = new com.easyquiz.Helper.SessionManager(QuizLibraryActivity.this).getCurrentUserId();
+            List<CategoryEntity> entities = db.categoryDao().getCustomCategoriesForUser(currentUserId);
             List<CategoryModel> customQuizzes = new ArrayList<>();
 
             if (entities != null) {
                 for (CategoryEntity e : entities) {
-                    // Lọc chỉ lấy các bộ đề do người dùng tự tạo (id >= 100)
-                    if (e.id >= 100) {
-                        customQuizzes.add(e.toModel());
-                    }
+                    customQuizzes.add(e.toModel());
                 }
             }
 
@@ -197,15 +155,9 @@ public class QuizLibraryActivity extends AppCompatActivity {
         displayedQuizzes.clear();
 
         for (CategoryModel item : allQuizzes) {
-            String name = item.getName() != null ? item.getName().toLowerCase() : "";
             String desc = item.getDescription() != null ? item.getDescription() : "";
 
-            // 1. Keyword filter
-            if (!currentSearchKeyword.isEmpty() && !name.contains(currentSearchKeyword)) {
-                continue;
-            }
-
-            // 2. Chip filter
+            // Chip filter
             if ("AI".equals(currentFilterMode)) {
                 if (!desc.contains("AI") && !desc.contains("Gemini") && !desc.contains("Zippy")) {
                     continue;
@@ -226,8 +178,6 @@ public class QuizLibraryActivity extends AppCompatActivity {
         adapter.updateList(displayedQuizzes);
 
         // Update headers & badges
-        int total = allQuizzes.size();
-        binding.quizCountSubtitleTxt.setText(total + " bộ đề tự tạo sẵn sàng luyện tập");
         binding.libraryTotalBadge.setText(displayedQuizzes.size() + " bộ đề");
 
         if (displayedQuizzes.isEmpty()) {

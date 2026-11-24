@@ -1,125 +1,126 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/bg_screen_gradient">
+
+  <!-- Scrollable Content Area with Full-screen Edge-to-Edge -->
+  <androidx.core.widget.NestedScrollView
+    android:id="@+id/contentScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_screen_gradient">
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintTop_toTopOf="parent">
 
-    <!-- Scrollable Content Area with Full-screen Edge-to-Edge -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/contentScrollView"
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingBottom="160dp">
+
+      <!-- Foodie Canopy Cluster: Green Canopy Background with 36dp Bottom Rounded Corners + Overlapping Hero Banner -->
+      <FrameLayout
+        android:id="@+id/canopySection"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:fillViewport="true"
-        android:overScrollMode="never"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_height="wrap_content">
 
+        <!-- 1. Green Lush Canopy Background with 36dp Rounded Bottom Corners -->
+        <View
+          android:id="@+id/canopyBgView"
+          android:layout_width="match_parent"
+          android:layout_height="250dp"
+          android:background="@drawable/bg_header_canopy_foodie" />
+
+        <!-- 2. Header and Banner Column -->
         <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical">
+
+          <!-- Top Status Bar & Profile Greeting Cluster (Foodie Style Lush Canopy Header) -->
+          <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/headerLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="160dp">
+            android:paddingHorizontal="16dp"
+            android:paddingTop="44dp"
+            android:paddingBottom="10dp">
 
-            <!-- Foodie Canopy Cluster: Green Canopy Background with 36dp Bottom Rounded Corners + Overlapping Hero Banner -->
+            <!-- User Profile Avatar with Online Dot -->
             <FrameLayout
-                android:id="@+id/canopySection"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+              android:id="@+id/avatarContainer"
+              android:layout_width="48dp"
+              android:layout_height="48dp"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent">
 
-                <!-- 1. Green Lush Canopy Background with 36dp Rounded Bottom Corners -->
-                <View
-                    android:id="@+id/canopyBgView"
-                    android:layout_width="match_parent"
-                    android:layout_height="250dp"
-                    android:background="@drawable/bg_header_canopy_foodie" />
-
-                <!-- 2. Header and Banner Column -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <!-- Top Status Bar & Profile Greeting Cluster (Foodie Style Lush Canopy Header) -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/headerLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingHorizontal="16dp"
-                        android:paddingTop="44dp"
-                        android:paddingBottom="10dp">
-
-        <!-- User Profile Avatar with Online Dot -->
-        <FrameLayout
-            android:id="@+id/avatarContainer"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <com.google.android.material.imageview.ShapeableImageView
+              <TextView
                 android:id="@+id/headerAvatarImg"
                 android:layout_width="46dp"
                 android:layout_height="46dp"
                 android:layout_gravity="center"
-                android:scaleType="centerCrop"
-                android:src="@drawable/img_student_avatar_2d"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-                app:strokeColor="#FFFFFF"
-                app:strokeWidth="2.5dp" />
+                android:background="@drawable/bg_circle_button_white"
+                android:fontFamily="@font/lexend"
+                android:gravity="center"
+                android:text="A"
+                android:textColor="@color/brand_primary"
+                android:textSize="19sp"
+                android:textStyle="bold" />
 
-            <!-- Online Indicator Dot -->
-            <View
+              <!-- Online Indicator Dot -->
+              <View
                 android:layout_width="12dp"
                 android:layout_height="12dp"
                 android:layout_gravity="bottom|end"
                 android:layout_marginEnd="1dp"
                 android:layout_marginBottom="1dp"
                 android:background="@drawable/bg_online_dot" />
-        </FrameLayout>
+            </FrameLayout>
 
-        <!-- Greeting Texts (Matching Foodie Deliver to) -->
-        <LinearLayout
-            android:id="@+id/greetingGroup"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="8dp"
-            android:orientation="vertical"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/chipsGroup"
-            app:layout_constraintStart_toEndOf="@+id/avatarContainer"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <!-- Target Goal Pin (like Deliver to in Foodie) -->
+            <!-- Greeting Texts (Matching Foodie Deliver to) -->
             <LinearLayout
+              android:id="@+id/greetingGroup"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginStart="12dp"
+              android:orientation="vertical"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toEndOf="@+id/avatarContainer"
+              app:layout_constraintTop_toTopOf="parent">
+
+              <!-- Target Goal Pin (like Deliver to in Foodie) -->
+              <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"
-                    android:src="@drawable/ic_school_cap"
-                    app:tint="#D1F4C2" />
+                  android:layout_width="12dp"
+                  android:layout_height="12dp"
+                  android:src="@drawable/ic_school_cap"
+                  app:tint="#D1F4C2" />
 
                 <TextView
-                    android:id="@+id/subGreetingTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:fontFamily="@font/lexend"
-                    android:text="Mục tiêu: Điểm 10 🎓"
-                    android:textColor="#D1F4C2"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                  android:id="@+id/subGreetingTxt"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="4dp"
+                  android:fontFamily="@font/lexend"
+                  android:text="Mục tiêu: Điểm 10 🎓"
+                  android:textColor="#D1F4C2"
+                  android:textSize="11sp"
+                  android:textStyle="bold" />
+              </LinearLayout>
 
-            <LinearLayout
+              <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
@@ -127,1388 +128,550 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/greetingTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:fontFamily="@font/lexend"
-                    android:maxLines="1"
-                    android:text="Alex Johnson"
-                    android:textColor="@color/white"
-                    android:textSize="14.5sp"
-                    android:textStyle="bold" />
+                  android:id="@+id/greetingTxt"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:ellipsize="end"
+                  android:fontFamily="@font/lexend"
+                  android:maxLines="1"
+                  android:text="Alex Johnson"
+                  android:textColor="@color/white"
+                  android:textSize="14.5sp"
+                  android:textStyle="bold" />
 
                 <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:layout_marginStart="3dp"
-                    android:src="@drawable/ic_arrow_down"
-                    app:tint="@color/white" />
+                  android:layout_width="14dp"
+                  android:layout_height="14dp"
+                  android:layout_marginStart="3dp"
+                  android:src="@drawable/ic_arrow_down"
+                  app:tint="@color/white" />
 
                 <TextView
-                    android:id="@+id/wavingHandTxt"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:visibility="gone" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Right Gamified Currency & Streak Badges + Foodie Bell Button -->
-        <LinearLayout
-            android:id="@+id/chipsGroup"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <!-- Coins Badge Pill -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_header_coin_pill"
-                android:elevation="1dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="7dp"
-                android:paddingVertical="4dp">
-
-                <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:src="@drawable/ic_coin_small_gold" />
-
-                <TextView
-                    android:id="@+id/coinsChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="3dp"
-                    android:fontFamily="@font/lexend"
-                    android:text="2,185"
-                    android:textColor="#92400E"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                  android:id="@+id/wavingHandTxt"
+                  android:layout_width="0dp"
+                  android:layout_height="0dp"
+                  android:visibility="gone" />
+              </LinearLayout>
             </LinearLayout>
 
-            <!-- Streak Badge Pill -->
-            <LinearLayout
-                android:layout_width="wrap_content"
+          </androidx.constraintlayout.widget.ConstraintLayout>
+
+          <!-- 1. Clean Hero Banner -->
+          <com.google.android.material.card.MaterialCardView
+            android:id="@+id/dailyGoalCard"
+            android:layout_width="match_parent"
+            android:layout_height="154dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="2dp"
+            app:cardBackgroundColor="#14532D"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="5dp"
+            app:strokeColor="#22C55E"
+            app:strokeWidth="1dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:padding="18dp">
+
+              <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:background="@drawable/bg_header_streak_pill"
-                android:elevation="1dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="7dp"
-                android:paddingVertical="4dp">
-
-                <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:src="@drawable/ic_fire_streak"
-                    app:tint="@color/color_streak_flame" />
-
-                <TextView
-                    android:id="@+id/streakChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="3dp"
-                    android:fontFamily="@font/lexend"
-                    android:text="7 ngày"
-                    android:textColor="@color/color_streak_flame"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Foodie Translucent Bell Button -->
-            <FrameLayout
-                android:id="@+id/headerBellBtn"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginStart="6dp"
-                android:background="@drawable/bg_bell_circle">
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_bell_outline"
-                    app:tint="@color/white" />
-
-                <!-- Red Badge Dot -->
-                <View
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginEnd="6dp"
-                    android:background="@drawable/bg_red_dot" />
-            </FrameLayout>
-
-        </LinearLayout>
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <!-- 1. Foodie-Style 3D Illustrated Hero Banner (FAST & FREE DELIVERY Style, overlapping green canopy) -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/dailyGoalCard"
-                        android:layout_width="match_parent"
-                        android:layout_height="165dp"
-                        android:layout_marginHorizontal="16dp"
-                        android:layout_marginTop="2dp"
-                        app:cardCornerRadius="24dp"
-                        app:cardElevation="5dp"
-                        app:strokeWidth="0dp">
-
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <!-- Background 3D Illustration matching Foodie Scooter Scene -->
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/img_hero_banner_scooter" />
-
-                    <!-- Left Invisible Clickable Hotspot for Student Mascot Interaction -->
-                    <FrameLayout
-                        android:id="@+id/goalMascotCard"
-                        android:layout_width="140dp"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="start">
-
-                        <!-- Hidden ImageView to keep binding.goalMascotImg valid -->
-                        <ImageView
-                            android:id="@+id/goalMascotImg"
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:visibility="gone" />
-
-                        <!-- Floating LV. 4 Badge -->
-                        <TextView
-                            android:id="@+id/mascotLevelBadge"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="top|start"
-                            android:layout_marginStart="14dp"
-                            android:layout_marginTop="12dp"
-                            android:background="@drawable/bg_xp_chip"
-                            android:elevation="3dp"
-                            android:fontFamily="@font/lexend"
-                            android:paddingHorizontal="7dp"
-                            android:paddingVertical="2dp"
-                            android:text="LV. 4"
-                            android:textColor="@color/on_tertiary_dark"
-                            android:textSize="9.5sp"
-                            android:textStyle="bold" />
-                    </FrameLayout>
-
-                    <!-- Right Overlay Column: Inspiring Headline & Action CTA -->
-                    <LinearLayout
-                        android:layout_width="195dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end|center_vertical"
-                        android:layout_marginEnd="14dp"
-                        android:orientation="vertical">
-
-                        <!-- Pill Tag -->
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_card_pill_score"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="8dp"
-                            android:paddingVertical="3dp">
-
-                            <ImageView
-                                android:layout_width="11dp"
-                                android:layout_height="11dp"
-                                android:src="@drawable/ic_kid_star" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="4dp"
-                                android:fontFamily="@font/lexend"
-                                android:text="✦ AI THÔNG MINH · +50 XP"
-                                android:textColor="@color/on_tertiary_dark"
-                                android:textSize="9sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <!-- Big Catchy Headline matching Foodie FAST & FREE DELIVERY -->
-                        <TextView
-                            android:id="@+id/goalTitleTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:fontFamily="@font/lexend"
-                            android:lineSpacingExtra="1dp"
-                            android:shadowColor="#80000000"
-                            android:shadowDx="0"
-                            android:shadowDy="2"
-                            android:shadowRadius="4"
-                            android:text="ÔN THI ĐỈNH CAO!\nCHINH PHỤC ĐIỂM 10"
-                            android:textColor="@color/white"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <!-- Subtitle -->
-                        <TextView
-                            android:id="@+id/goalSubtitleTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:fontFamily="@font/nunito"
-                            android:shadowColor="#80000000"
-                            android:shadowDx="0"
-                            android:shadowDy="1"
-                            android:shadowRadius="2"
-                            android:text="Mục tiêu hôm nay: 2/5 bài · +50 XP ⚡"
-                            android:textColor="#E8F5E9"
-                            android:textSize="10.5sp" />
-
-                        <!-- Quick CTA Button (Foodie Order Now style: Vivid Coral Flame) -->
-                        <LinearLayout
-                            android:id="@+id/resumeLearningBtn"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_btn_cta_coral"
-                            android:elevation="4dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="15dp"
-                            android:paddingVertical="7dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/lexend"
-                                android:letterSpacing="0.04"
-                                android:text="LUYỆN NGAY"
-                                android:textColor="@color/white"
-                                android:textSize="11.5sp"
-                                android:textStyle="bold" />
-
-                            <ImageView
-                                android:layout_width="13dp"
-                                android:layout_height="13dp"
-                                android:layout_marginStart="4dp"
-                                android:src="@drawable/ic_bolt"
-                                app:tint="@color/white" />
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </FrameLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-                </LinearLayout>
-
-            </FrameLayout>
-
-            <!-- Remaining Content Container with Horizontal Padding -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
                 android:orientation="vertical"
-                android:paddingHorizontal="16dp">
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-                <!-- 2. Search Input Bar (Pill Search) -->
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/searchBarContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_search_bar"
-                    android:elevation="1.5dp"
-                    android:paddingHorizontal="14dp">
+                <TextView
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:background="@drawable/bg_card_pill_score"
+                  android:fontFamily="@font/lexend"
+                  android:paddingHorizontal="10dp"
+                  android:paddingVertical="3dp"
+                  android:text="ÔN LUYỆN MỖI NGÀY"
+                  android:textColor="@color/on_tertiary_dark"
+                  android:textSize="9.5sp"
+                  android:textStyle="bold" />
 
-                <ImageView
-                    android:id="@+id/searchIcon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_search"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/text_on_surface_variant" />
+                <TextView
+                  android:id="@+id/goalTitleTxt"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="8dp"
+                  android:fontFamily="@font/lexend"
+                  android:text="Sẵn sàng chinh phục điểm 10!"
+                  android:textColor="@color/white"
+                  android:textSize="16sp"
+                  android:textStyle="bold" />
 
-                <EditText
-                    android:id="@+id/searchEdt"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="10dp"
-                    android:background="@null"
+                <TextView
+                  android:id="@+id/goalSubtitleTxt"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="2dp"
+                  android:fontFamily="@font/nunito"
+                  android:text="Chọn bộ đề hoặc tạo đề mới bằng AI để bắt đầu ngay."
+                  android:textColor="#DCFCE7"
+                  android:textSize="11.5sp" />
+
+                <LinearLayout
+                  android:id="@+id/resumeLearningBtn"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="10dp"
+                  android:background="@drawable/bg_btn_cta_coral"
+                  android:elevation="3dp"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingHorizontal="16dp"
+                  android:paddingVertical="7dp">
+
+                  <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:fontFamily="@font/lexend"
-                    android:hint="Tìm kiếm chủ đề, bộ thẻ quiz..."
-                    android:imeOptions="actionSearch"
-                    android:inputType="text"
-                    android:textColor="@color/text_on_surface"
-                    android:textColorHint="@color/text_on_surface_variant"
-                    android:textSize="12.5sp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/tuneIcon"
-                    app:layout_constraintStart_toEndOf="@+id/searchIcon"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <ImageView
-                    android:id="@+id/tuneIcon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_tune"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/brand_primary" />
+                    android:letterSpacing="0.04"
+                    android:text="LUYỆN NGAY"
+                    android:textColor="@color/white"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+                </LinearLayout>
+              </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+          </com.google.android.material.card.MaterialCardView>
 
-            <!-- 3. Foodie-Style 3D Visual Categories (Burger, Pizza, Sushi Style) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/lexend"
-                    android:text="Danh mục chủ đề"
-                    android:textColor="@color/text_on_surface"
-                    android:textSize="16.5sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/viewAllTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lexend"
-                    android:text="Xem tất cả"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:clipChildren="false"
-                android:clipToPadding="false"
-                android:paddingTop="18dp"
-                android:paddingBottom="6dp"
-                android:overScrollMode="never"
-                android:scrollbars="none">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:clipChildren="false"
-                    android:clipToPadding="false"
-                    android:orientation="horizontal"
-                    android:paddingEnd="16dp">
-
-                    <!-- Category 1: Tất cả (Foodie All style: 3D Trophy protruding above squircle card) -->
-                    <FrameLayout
-                        android:id="@+id/filterAll"
-                        android:layout_width="74dp"
-                        android:layout_height="90dp"
-                        android:clipChildren="false"
-                        android:clipToPadding="false">
-
-                        <LinearLayout
-                            android:id="@+id/cardCatAll"
-                            android:layout_width="match_parent"
-                            android:layout_height="66dp"
-                            android:layout_gravity="bottom"
-                            android:background="@drawable/bg_cat_card_all_active"
-                            android:elevation="3dp"
-                            android:gravity="bottom|center_horizontal"
-                            android:orientation="vertical"
-                            android:paddingBottom="9dp">
-
-                            <TextView
-                                android:id="@+id/txtCatAll"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:ellipsize="end"
-                                android:fontFamily="@font/lexend"
-                                android:maxLines="1"
-                                android:singleLine="true"
-                                android:text="Tất cả"
-                                android:textColor="@color/white"
-                                android:textSize="11.5sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <FrameLayout
-                            android:id="@+id/boxCatAll"
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:layout_gravity="top|center_horizontal"
-                            android:layout_marginTop="2dp"
-                            android:elevation="6dp">
-
-                            <ImageView
-                                android:id="@+id/iconCatAll"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/img_3d_cat_all" />
-                        </FrameLayout>
-                    </FrameLayout>
-
-                    <!-- Category 2: Lập trình (Foodie Burger style: 3D Laptop protruding) -->
-                    <FrameLayout
-                        android:id="@+id/filterCode"
-                        android:layout_width="74dp"
-                        android:layout_height="90dp"
-                        android:layout_marginStart="10dp"
-                        android:clipChildren="false"
-                        android:clipToPadding="false">
-
-                        <LinearLayout
-                            android:id="@+id/cardCatCode"
-                            android:layout_width="match_parent"
-                            android:layout_height="66dp"
-                            android:layout_gravity="bottom"
-                            android:background="@drawable/bg_category_card_inactive"
-                            android:elevation="1.5dp"
-                            android:gravity="bottom|center_horizontal"
-                            android:orientation="vertical"
-                            android:paddingBottom="9dp">
-
-                            <TextView
-                                android:id="@+id/txtCatCode"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:ellipsize="end"
-                                android:fontFamily="@font/lexend"
-                                android:maxLines="1"
-                                android:singleLine="true"
-                                android:text="Lập trình"
-                                android:textColor="@color/text_on_surface"
-                                android:textSize="11.5sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <FrameLayout
-                            android:id="@+id/boxCatCode"
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:layout_gravity="top|center_horizontal"
-                            android:layout_marginTop="2dp"
-                            android:elevation="6dp">
-
-                            <ImageView
-                                android:id="@+id/iconCatCode"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/img_3d_cat_code" />
-                        </FrameLayout>
-                    </FrameLayout>
-
-                    <!-- Category 3: Ngoại ngữ (Foodie Pizza style: 3D Cute Globe protruding) -->
-                    <FrameLayout
-                        android:id="@+id/filterLang"
-                        android:layout_width="74dp"
-                        android:layout_height="90dp"
-                        android:layout_marginStart="10dp"
-                        android:clipChildren="false"
-                        android:clipToPadding="false">
-
-                        <LinearLayout
-                            android:id="@+id/cardCatLang"
-                            android:layout_width="match_parent"
-                            android:layout_height="66dp"
-                            android:layout_gravity="bottom"
-                            android:background="@drawable/bg_category_card_inactive"
-                            android:elevation="1.5dp"
-                            android:gravity="bottom|center_horizontal"
-                            android:orientation="vertical"
-                            android:paddingBottom="9dp">
-
-                            <TextView
-                                android:id="@+id/txtCatLang"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:ellipsize="end"
-                                android:fontFamily="@font/lexend"
-                                android:maxLines="1"
-                                android:singleLine="true"
-                                android:text="Ngoại ngữ"
-                                android:textColor="@color/text_on_surface"
-                                android:textSize="11.5sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <FrameLayout
-                            android:id="@+id/boxCatLang"
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:layout_gravity="top|center_horizontal"
-                            android:layout_marginTop="2dp"
-                            android:elevation="6dp">
-
-                            <ImageView
-                                android:id="@+id/iconCatLang"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/img_3d_cat_lang" />
-                        </FrameLayout>
-                    </FrameLayout>
-
-                    <!-- Category 4: Khoa học (Foodie Sushi style: 3D Flask protruding) -->
-                    <FrameLayout
-                        android:id="@+id/filterScience"
-                        android:layout_width="74dp"
-                        android:layout_height="90dp"
-                        android:layout_marginStart="10dp"
-                        android:clipChildren="false"
-                        android:clipToPadding="false">
-
-                        <LinearLayout
-                            android:id="@+id/cardCatScience"
-                            android:layout_width="match_parent"
-                            android:layout_height="66dp"
-                            android:layout_gravity="bottom"
-                            android:background="@drawable/bg_category_card_inactive"
-                            android:elevation="1.5dp"
-                            android:gravity="bottom|center_horizontal"
-                            android:orientation="vertical"
-                            android:paddingBottom="9dp">
-
-                            <TextView
-                                android:id="@+id/txtCatScience"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:ellipsize="end"
-                                android:fontFamily="@font/lexend"
-                                android:maxLines="1"
-                                android:singleLine="true"
-                                android:text="Khoa học"
-                                android:textColor="@color/text_on_surface"
-                                android:textSize="11.5sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <FrameLayout
-                            android:id="@+id/boxCatScience"
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:layout_gravity="top|center_horizontal"
-                            android:layout_marginTop="2dp"
-                            android:elevation="6dp">
-
-                            <ImageView
-                                android:id="@+id/iconCatScience"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/img_3d_cat_science" />
-                        </FrameLayout>
-                    </FrameLayout>
-
-                    <!-- Category 5: Kiến thức chung / Đố vui (Foodie Chicken style: 3D Block protruding) -->
-                    <FrameLayout
-                        android:id="@+id/filterGeneral"
-                        android:layout_width="74dp"
-                        android:layout_height="90dp"
-                        android:layout_marginStart="10dp"
-                        android:clipChildren="false"
-                        android:clipToPadding="false">
-
-                        <LinearLayout
-                            android:id="@+id/cardCatGeneral"
-                            android:layout_width="match_parent"
-                            android:layout_height="66dp"
-                            android:layout_gravity="bottom"
-                            android:background="@drawable/bg_category_card_inactive"
-                            android:elevation="1.5dp"
-                            android:gravity="bottom|center_horizontal"
-                            android:orientation="vertical"
-                            android:paddingBottom="9dp">
-
-                            <TextView
-                                android:id="@+id/txtCatGeneral"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:ellipsize="end"
-                                android:fontFamily="@font/lexend"
-                                android:maxLines="1"
-                                android:singleLine="true"
-                                android:text="Đố vui"
-                                android:textColor="@color/text_on_surface"
-                                android:textSize="11.5sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <FrameLayout
-                            android:id="@+id/boxCatGeneral"
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:layout_gravity="top|center_horizontal"
-                            android:layout_marginTop="2dp"
-                            android:elevation="6dp">
-
-                            <ImageView
-                                android:id="@+id/iconCatGeneral"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/img_3d_cat_trivia" />
-                        </FrameLayout>
-                    </FrameLayout>
-
-                </LinearLayout>
-            </HorizontalScrollView>
-
-            <!-- 4. "Luyện tập gần đây" (Matching "Order again" in Foodie: Horizontal Peek Scroll) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/lexend"
-                    android:text="Luyện tập gần đây"
-                    android:textColor="@color/text_on_surface"
-                    android:textSize="16.5sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/viewHistoryQuickTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lexend"
-                    android:text="Lịch sử thi"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Horizontal Scroll of Recent Quizzes (Foodie "Order again" Peek Style) -->
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:clipToPadding="false"
-                android:overScrollMode="never"
-                android:scrollbars="none">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingEnd="16dp"
-                    android:paddingVertical="4dp">
-
-                    <!-- Recent Quiz Item Card 1: Java & OOP (3D Coffee Mug Thumbnail) -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/recentQuizCard"
-                        android:layout_width="280dp"
-                        android:layout_height="wrap_content"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="22dp"
-                        app:cardElevation="3dp"
-                        app:strokeColor="#E6EFE4"
-                        app:strokeWidth="1dp">
-
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:padding="12dp">
-
-                            <!-- Left 3D Thumbnail -->
-                            <FrameLayout
-                                android:id="@+id/recentIconBox"
-                                android:layout_width="50dp"
-                                android:layout_height="50dp"
-                                android:background="@drawable/bg_box_cat_code"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent">
-
-                                <ImageView
-                                    android:layout_width="44dp"
-                                    android:layout_height="44dp"
-                                    android:layout_gravity="center"
-                                    android:scaleType="fitCenter"
-                                    android:src="@drawable/img_3d_thumb_java" />
-                            </FrameLayout>
-
-                            <!-- Details -->
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="10dp"
-                                android:layout_marginEnd="8dp"
-                                android:orientation="vertical"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toStartOf="@+id/recentReplayBtn"
-                                app:layout_constraintStart_toEndOf="@+id/recentIconBox"
-                                app:layout_constraintTop_toTopOf="parent">
-
-                                <TextView
-                                    android:id="@+id/recentTitleTxt"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:ellipsize="end"
-                                    android:fontFamily="@font/lexend"
-                                    android:maxLines="1"
-                                    android:text="Lập trình Java &amp; OOP"
-                                    android:textColor="#1E293B"
-                                    android:textSize="13.5sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/recentScoreTxt"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/nunito"
-                                    android:text="95/100 điểm · Đạt Rank S ⭐"
-                                    android:textColor="@color/brand_primary"
-                                    android:textSize="11sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-
-                            <!-- Squircle Green Replay Button matching Foodie repeat icon -->
-                            <FrameLayout
-                                android:id="@+id/recentReplayBtn"
-                                android:layout_width="38dp"
-                                android:layout_height="38dp"
-                                android:background="@drawable/bg_replay_squircle"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent">
-
-                                <ImageView
-                                    android:layout_width="18dp"
-                                    android:layout_height="18dp"
-                                    android:layout_gravity="center"
-                                    android:src="@drawable/ic_refresh_24"
-                                    app:tint="@color/brand_primary" />
-                            </FrameLayout>
-
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <!-- Recent Quiz Item Card 2: Tiếng Anh Chuyên Ngành (Peeking from Right) -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/recentQuizCard2"
-                        android:layout_width="280dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="22dp"
-                        app:cardElevation="3dp"
-                        app:strokeColor="#E6EFE4"
-                        app:strokeWidth="1dp">
-
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:padding="12dp">
-
-                            <!-- Left 3D Thumbnail -->
-                            <FrameLayout
-                                android:id="@+id/recentIconBox2"
-                                android:layout_width="50dp"
-                                android:layout_height="50dp"
-                                android:background="@drawable/bg_box_cat_lang"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent">
-
-                                <ImageView
-                                    android:layout_width="44dp"
-                                    android:layout_height="44dp"
-                                    android:layout_gravity="center"
-                                    android:scaleType="fitCenter"
-                                    android:src="@drawable/img_3d_cat_lang" />
-                            </FrameLayout>
-
-                            <!-- Details -->
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="10dp"
-                                android:layout_marginEnd="8dp"
-                                android:orientation="vertical"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toStartOf="@+id/recentReplayBtn2"
-                                app:layout_constraintStart_toEndOf="@+id/recentIconBox2"
-                                app:layout_constraintTop_toTopOf="parent">
-
-                                <TextView
-                                    android:id="@+id/recentTitleTxt2"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:ellipsize="end"
-                                    android:fontFamily="@font/lexend"
-                                    android:maxLines="1"
-                                    android:text="Tiếng Anh Chuyên Ngành"
-                                    android:textColor="#1E293B"
-                                    android:textSize="13.5sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/recentScoreTxt2"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/nunito"
-                                    android:text="100/100 điểm · Hoàn hảo 🏆"
-                                    android:textColor="#E65100"
-                                    android:textSize="11sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-
-                            <!-- Squircle Replay Button -->
-                            <FrameLayout
-                                android:id="@+id/recentReplayBtn2"
-                                android:layout_width="38dp"
-                                android:layout_height="38dp"
-                                android:background="@drawable/bg_replay_squircle"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent">
-
-                                <ImageView
-                                    android:layout_width="18dp"
-                                    android:layout_height="18dp"
-                                    android:layout_gravity="center"
-                                    android:src="@drawable/ic_refresh_24"
-                                    app:tint="@color/brand_primary" />
-                            </FrameLayout>
-
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                </LinearLayout>
-            </HorizontalScrollView>
-
-            <!-- 5. "Thử thách & Đặc quyền" (Foodie "Deals for you": Horizontal Wide Dark Cards) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/lexend"
-                    android:text="Thử thách &amp; Đặc quyền"
-                    android:textColor="@color/text_on_surface"
-                    android:textSize="16.5sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lexend"
-                    android:text="Xem thêm"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:clipToPadding="false"
-                android:overScrollMode="never"
-                android:scrollbars="none">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingEnd="16dp"
-                    android:paddingVertical="4dp">
-
-                    <!-- Deal Card 1: Đấu trường 20:00 (Dark Slate Gradient with Lime Apply Button) -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/miniChallengeBanner"
-                        android:layout_width="310dp"
-                        android:layout_height="120dp"
-                        android:background="@drawable/bg_deal_card_arena"
-                        android:elevation="4dp"
-                        android:padding="14dp">
-
-                        <!-- Top Row: Voucher Code Pill & Tag -->
-                        <LinearLayout
-                            android:id="@+id/dealPillRow1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/bg_pill_deal_code"
-                                android:fontFamily="@font/lexend"
-                                android:letterSpacing="0.05"
-                                android:paddingHorizontal="8dp"
-                                android:paddingVertical="2dp"
-                                android:text="ARENA20"
-                                android:textColor="@color/white"
-                                android:textSize="9.5sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:fontFamily="@font/lexend"
-                                android:text="✦ SỰ KIỆN TỐI NAY"
-                                android:textColor="#F59E0B"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <!-- Right Icon Graphic (3D Trophy) Watermark -->
-                        <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
-                            android:alpha="0.28"
-                            android:src="@drawable/img_3d_cat_all"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <!-- Title on Left -->
-                        <TextView
-                            android:id="@+id/dealTitle1"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:layout_marginEnd="10dp"
-                            android:fontFamily="@font/lexend"
-                            android:text="Đấu trường lúc 20:00"
-                            android:textColor="@color/white"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            app:layout_constraintEnd_toStartOf="@+id/registerChallengeBtn"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/dealPillRow1" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:layout_marginEnd="10dp"
-                            android:fontFamily="@font/nunito"
-                            android:text="Tranh tài trực tiếp · +200 xu thưởng"
-                            android:textColor="#9CA3AF"
-                            android:textSize="10.5sp"
-                            app:layout_constraintEnd_toStartOf="@+id/registerChallengeBtn"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/dealTitle1" />
-
-                        <!-- Foodie Vivid Lime Apply Button on Bottom Right -->
-                        <TextView
-                            android:id="@+id/registerChallengeBtn"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_btn_deal_apply"
-                            android:elevation="2dp"
-                            android:fontFamily="@font/lexend"
-                            android:letterSpacing="0.04"
-                            android:paddingHorizontal="14dp"
-                            android:paddingVertical="7dp"
-                            android:text="THAM GIA"
-                            android:textColor="#111827"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent" />
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <!-- Deal Card 2: Chuỗi 7 ngày (Deep Cyan-Navy Gradient with Lime Apply Button) -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/dealCard2"
-                        android:layout_width="310dp"
-                        android:layout_height="120dp"
-                        android:layout_marginStart="12dp"
-                        android:background="@drawable/bg_deal_card_pro"
-                        android:elevation="4dp"
-                        android:padding="14dp">
-
-                        <!-- Top Row: Voucher Code Pill & Tag -->
-                        <LinearLayout
-                            android:id="@+id/dealPillRow2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/bg_pill_deal_code"
-                                android:fontFamily="@font/lexend"
-                                android:letterSpacing="0.05"
-                                android:paddingHorizontal="8dp"
-                                android:paddingVertical="2dp"
-                                android:text="PRO_QUIZ"
-                                android:textColor="@color/white"
-                                android:textSize="9.5sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:fontFamily="@font/lexend"
-                                android:text="✦ ĐẶC QUYỀN VIP"
-                                android:textColor="#22D3EE"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <!-- Right Icon Graphic (3D Science Flask) Watermark -->
-                        <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
-                            android:alpha="0.28"
-                            android:src="@drawable/img_3d_cat_science"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <!-- Title on Left -->
-                        <TextView
-                            android:id="@+id/dealTitle2"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:layout_marginEnd="10dp"
-                            android:fontFamily="@font/lexend"
-                            android:text="Chuỗi 7 ngày - x2 XP"
-                            android:textColor="@color/white"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            app:layout_constraintEnd_toStartOf="@+id/btnDeal2"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/dealPillRow2" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:layout_marginEnd="10dp"
-                            android:fontFamily="@font/nunito"
-                            android:text="Luyện liên tiếp 7 ngày để nhân đôi kinh nghiệm"
-                            android:textColor="#A5F3FC"
-                            android:textSize="10.5sp"
-                            app:layout_constraintEnd_toStartOf="@+id/btnDeal2"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/dealTitle2" />
-
-                        <!-- Lime Action Button -->
-                        <TextView
-                            android:id="@+id/btnDeal2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_btn_deal_apply"
-                            android:elevation="2dp"
-                            android:fontFamily="@font/lexend"
-                            android:letterSpacing="0.04"
-                            android:paddingHorizontal="14dp"
-                            android:paddingVertical="7dp"
-                            android:text="BẮT ĐẦU"
-                            android:textColor="#111827"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent" />
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                </LinearLayout>
-            </HorizontalScrollView>
-
-            <!-- 6. "Chủ đề đề xuất" (Recommended Quizzes) Bento 2-Column Grid -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/lexend"
-                    android:text="Dành cho bạn"
-                    android:textColor="@color/text_on_surface"
-                    android:textSize="16.5sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/countQuizzesTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lexend"
-                    android:text="Tất cả bộ đề"
-                    android:textColor="@color/text_muted_sub"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- Loading Indicator -->
-            <ProgressBar
-                android:id="@+id/progressBar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginVertical="16dp"
-                android:indeterminateTint="@color/brand_primary"
-                android:visibility="gone" />
-
-            <!-- Bento 2-Column Grid RecyclerView -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/categoryRecyclerview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:clipToPadding="false"
-                android:paddingBottom="96dp"
-                android:nestedScrollingEnabled="false"
-                tools:itemCount="4"
-                tools:listitem="@layout/viewholder_category" />
-
-            </LinearLayout>
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
 
-    <!-- 7. Premium 5-Tab Floating Bottom Navigation Bar matching SwiftSend Images 2 & 3 -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/bottomNavWrapper"
+      </FrameLayout>
+
+      <!-- Remaining Content Container with Horizontal Padding -->
+      <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="12dp"
-        app:layout_constraintBottom_toBottomOf="parent">
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp">
 
-        <!-- Nav Card Bar -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/bottomNavCard"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="32dp"
-            app:cardElevation="6dp"
-            app:layout_constraintBottom_toBottomOf="parent">
+        <!-- 2. Search Input Bar (Pill Search) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/searchBarContainer"
+          android:layout_width="match_parent"
+          android:layout_height="48dp"
+          android:layout_marginTop="16dp"
+          android:background="@drawable/bg_search_bar"
+          android:elevation="1.5dp"
+          android:paddingHorizontal="14dp">
 
-            <LinearLayout
+          <ImageView
+            android:id="@+id/searchIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_search"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_on_surface_variant" />
+
+          <EditText
+            android:id="@+id/searchEdt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="10dp"
+            android:background="@null"
+            android:fontFamily="@font/lexend"
+            android:hint="Tìm kiếm chủ đề, bộ thẻ quiz..."
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:textColor="@color/text_on_surface"
+            android:textColorHint="@color/text_on_surface_variant"
+            android:textSize="12.5sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/tuneIcon"
+            app:layout_constraintStart_toEndOf="@+id/searchIcon"
+            app:layout_constraintTop_toTopOf="parent" />
+
+          <ImageView
+            android:id="@+id/tuneIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_tune"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/brand_primary" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- 3. Foodie-Style 3D Visual Categories (Burger, Pizza, Sushi Style) -->
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+          <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/lexend"
+            android:text="Danh mục chủ đề"
+            android:textColor="@color/text_on_surface"
+            android:textSize="16.5sp"
+            android:textStyle="bold" />
+
+          <TextView
+            android:id="@+id/viewAllTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lexend"
+            android:text="Xem tất cả"
+            android:textColor="@color/brand_primary"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="6dp"
+          android:clipChildren="false"
+          android:clipToPadding="false"
+          android:overScrollMode="never"
+          android:paddingTop="18dp"
+          android:paddingBottom="6dp"
+          android:scrollbars="none">
+
+          <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:paddingEnd="16dp">
+
+            <!-- Category 1: Tất cả (Foodie All style: 3D Trophy protruding above squircle card) -->
+            <FrameLayout
+              android:id="@+id/filterAll"
+              android:layout_width="74dp"
+              android:layout_height="90dp"
+              android:clipChildren="false"
+              android:clipToPadding="false">
+
+              <LinearLayout
+                android:id="@+id/cardCatAll"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="10dp">
+                android:layout_height="66dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_cat_card_all_active"
+                android:elevation="3dp"
+                android:gravity="bottom|center_horizontal"
+                android:orientation="vertical"
+                android:paddingBottom="9dp">
 
-                <!-- Tab 1: Trang chủ (Home) -->
-                <LinearLayout
-                    android:id="@+id/navHomeBtn"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                <TextView
+                  android:id="@+id/txtCatAll"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:ellipsize="end"
+                  android:fontFamily="@font/lexend"
+                  android:maxLines="1"
+                  android:singleLine="true"
+                  android:text="Tất cả"
+                  android:textColor="@color/white"
+                  android:textSize="11.5sp"
+                  android:textStyle="bold" />
+              </LinearLayout>
 
-                    <ImageView
-                        android:id="@+id/navHomeIcon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:src="@drawable/ic_nav_home"
-                        app:tint="@color/brand_primary" />
+              <FrameLayout
+                android:id="@+id/boxCatAll"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="2dp"
+                android:elevation="6dp">
 
-                    <TextView
-                        android:id="@+id/navHomeTxt"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Trang chủ"
-                        android:textColor="@color/brand_primary"
-                        android:textSize="9.5sp"
-                        android:textStyle="bold" />
+                <ImageView
+                  android:id="@+id/iconCatAll"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:scaleType="fitCenter"
+                  android:src="@drawable/img_3d_cat_all" />
+              </FrameLayout>
+            </FrameLayout>
 
-                    <!-- Active Indicator Line (Gạch chân nhẹ) -->
-                    <View
-                        android:id="@+id/navHomeIndicator"
-                        android:layout_width="16dp"
-                        android:layout_height="2dp"
-                        android:layout_marginTop="3dp"
-                        android:background="@drawable/bg_nav_active_underline" />
-                </LinearLayout>
+            <!-- Category 2: Lập trình (Foodie Burger style: 3D Laptop protruding) -->
+            <FrameLayout
+              android:id="@+id/filterCode"
+              android:layout_width="74dp"
+              android:layout_height="90dp"
+              android:layout_marginStart="10dp"
+              android:clipChildren="false"
+              android:clipToPadding="false">
 
-                <!-- Tab 2: Đã luyện (History) -->
-                <LinearLayout
-                    android:id="@+id/navHistoryBtn"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+              <LinearLayout
+                android:id="@+id/cardCatCode"
+                android:layout_width="match_parent"
+                android:layout_height="66dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_card_white"
+                android:elevation="1.5dp"
+                android:gravity="bottom|center_horizontal"
+                android:orientation="vertical"
+                android:paddingBottom="9dp">
 
-                    <ImageView
-                        android:id="@+id/navHistoryIcon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:src="@drawable/ic_nav_history"
-                        app:tint="#8C9E89" />
+                <TextView
+                  android:id="@+id/txtCatCode"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:ellipsize="end"
+                  android:fontFamily="@font/lexend"
+                  android:maxLines="1"
+                  android:singleLine="true"
+                  android:text="Lập trình"
+                  android:textColor="@color/text_on_surface"
+                  android:textSize="11.5sp"
+                  android:textStyle="bold" />
+              </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/navHistoryTxt"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Đã luyện"
-                        android:textColor="#8C9E89"
-                        android:textSize="9.5sp" />
+              <FrameLayout
+                android:id="@+id/boxCatCode"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="2dp"
+                android:elevation="6dp">
 
-                    <View
-                        android:layout_width="16dp"
-                        android:layout_height="2dp"
-                        android:layout_marginTop="3dp"
-                        android:visibility="invisible" />
-                </LinearLayout>
+                <ImageView
+                  android:id="@+id/iconCatCode"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:scaleType="fitCenter"
+                  android:src="@drawable/img_3d_cat_code" />
+              </FrameLayout>
+            </FrameLayout>
 
-                <!-- Spacer for Center Elevated Button -->
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1" />
+            <!-- Category 3: Ngoại ngữ (Foodie Pizza style: 3D Cute Globe protruding) -->
+            <FrameLayout
+              android:id="@+id/filterLang"
+              android:layout_width="74dp"
+              android:layout_height="90dp"
+              android:layout_marginStart="10dp"
+              android:clipChildren="false"
+              android:clipToPadding="false">
 
-                <!-- Tab 4: Kho đề (My Quizzes) -->
-                <LinearLayout
-                    android:id="@+id/navQuizzesBtn"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+              <LinearLayout
+                android:id="@+id/cardCatLang"
+                android:layout_width="match_parent"
+                android:layout_height="66dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_card_white"
+                android:elevation="1.5dp"
+                android:gravity="bottom|center_horizontal"
+                android:orientation="vertical"
+                android:paddingBottom="9dp">
 
-                    <ImageView
-                        android:id="@+id/navQuizzesIcon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:src="@drawable/ic_nav_quizzes"
-                        app:tint="#8C9E89" />
+                <TextView
+                  android:id="@+id/txtCatLang"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:ellipsize="end"
+                  android:fontFamily="@font/lexend"
+                  android:maxLines="1"
+                  android:singleLine="true"
+                  android:text="Ngoại ngữ"
+                  android:textColor="@color/text_on_surface"
+                  android:textSize="11.5sp"
+                  android:textStyle="bold" />
+              </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/navQuizzesTxt"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Kho đề"
-                        android:textColor="#8C9E89"
-                        android:textSize="9.5sp" />
+              <FrameLayout
+                android:id="@+id/boxCatLang"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="2dp"
+                android:elevation="6dp">
 
-                    <View
-                        android:layout_width="16dp"
-                        android:layout_height="2dp"
-                        android:layout_marginTop="3dp"
-                        android:visibility="invisible" />
-                </LinearLayout>
+                <ImageView
+                  android:id="@+id/iconCatLang"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:scaleType="fitCenter"
+                  android:src="@drawable/img_3d_cat_lang" />
+              </FrameLayout>
+            </FrameLayout>
 
-                <!-- Tab 5: Cá nhân (Profile) -->
-                <LinearLayout
-                    android:id="@+id/navProfileBtn"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+            <!-- Category 4: Khoa học (Foodie Sushi style: 3D Flask protruding) -->
+            <FrameLayout
+              android:id="@+id/filterScience"
+              android:layout_width="74dp"
+              android:layout_height="90dp"
+              android:layout_marginStart="10dp"
+              android:clipChildren="false"
+              android:clipToPadding="false">
 
-                    <ImageView
-                        android:id="@+id/navProfileIcon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:src="@drawable/ic_nav_profile"
-                        app:tint="#8C9E89" />
+              <LinearLayout
+                android:id="@+id/cardCatScience"
+                android:layout_width="match_parent"
+                android:layout_height="66dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_card_white"
+                android:elevation="1.5dp"
+                android:gravity="bottom|center_horizontal"
+                android:orientation="vertical"
+                android:paddingBottom="9dp">
 
-                    <TextView
-                        android:id="@+id/navProfileTxt"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Cá nhân"
-                        android:textColor="#8C9E89"
-                        android:textSize="9.5sp" />
+                <TextView
+                  android:id="@+id/txtCatScience"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:ellipsize="end"
+                  android:fontFamily="@font/lexend"
+                  android:maxLines="1"
+                  android:singleLine="true"
+                  android:text="Khoa học"
+                  android:textColor="@color/text_on_surface"
+                  android:textSize="11.5sp"
+                  android:textStyle="bold" />
+              </LinearLayout>
 
-                    <View
-                        android:layout_width="16dp"
-                        android:layout_height="2dp"
-                        android:layout_marginTop="3dp"
-                        android:visibility="invisible" />
-                </LinearLayout>
+              <FrameLayout
+                android:id="@+id/boxCatScience"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="2dp"
+                android:elevation="6dp">
 
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+                <ImageView
+                  android:id="@+id/iconCatScience"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:scaleType="fitCenter"
+                  android:src="@drawable/img_3d_cat_science" />
+              </FrameLayout>
+            </FrameLayout>
 
-        <!-- Sunken Cradle Socket ("Ổ trũng" cho FAB lõm xuống có chiều sâu) -->
-        <View
-            android:id="@+id/fabCradleSocket"
-            android:layout_width="68dp"
-            android:layout_height="68dp"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/bg_fab_cradle_well"
-            android:elevation="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            <!-- Category 5: Kiến thức chung / Đố vui (Foodie Chicken style: 3D Block protruding) -->
+            <FrameLayout
+              android:id="@+id/filterGeneral"
+              android:layout_width="74dp"
+              android:layout_height="90dp"
+              android:layout_marginStart="10dp"
+              android:clipChildren="false"
+              android:clipToPadding="false">
 
-        <!-- Center Elevated Action Button (Trũng xuống nestled trong ổ cradle) -->
-        <FrameLayout
-            android:id="@+id/fabBtn"
-            android:layout_width="54dp"
-            android:layout_height="54dp"
-            android:layout_marginBottom="15dp"
-            android:background="@drawable/bg_center_fab"
-            android:elevation="12dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
+              <LinearLayout
+                android:id="@+id/cardCatGeneral"
+                android:layout_width="match_parent"
+                android:layout_height="66dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_card_white"
+                android:elevation="1.5dp"
+                android:gravity="bottom|center_horizontal"
+                android:orientation="vertical"
+                android:paddingBottom="9dp">
 
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_add_white" />
-        </FrameLayout>
+                <TextView
+                  android:id="@+id/txtCatGeneral"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:ellipsize="end"
+                  android:fontFamily="@font/lexend"
+                  android:maxLines="1"
+                  android:singleLine="true"
+                  android:text="Đố vui"
+                  android:textColor="@color/text_on_surface"
+                  android:textSize="11.5sp"
+                  android:textStyle="bold" />
+              </LinearLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+              <FrameLayout
+                android:id="@+id/boxCatGeneral"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="2dp"
+                android:elevation="6dp">
+
+                <ImageView
+                  android:id="@+id/iconCatGeneral"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:scaleType="fitCenter"
+                  android:src="@drawable/img_3d_cat_trivia" />
+              </FrameLayout>
+            </FrameLayout>
+
+          </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- 4. "Chủ đề đề xuất" (Recommended Quizzes) Bento 2-Column Grid -->
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="18dp"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+          <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/lexend"
+            android:text="Dành cho bạn"
+            android:textColor="@color/text_on_surface"
+            android:textSize="16.5sp"
+            android:textStyle="bold" />
+
+          <TextView
+            android:id="@+id/countQuizzesTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lexend"
+            android:text="Tất cả bộ đề"
+            android:textColor="@color/text_muted_sub"
+            android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Loading Indicator -->
+        <ProgressBar
+          android:id="@+id/progressBar"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center"
+          android:layout_marginVertical="16dp"
+          android:indeterminateTint="@color/brand_primary"
+          android:visibility="gone" />
+
+        <!-- Bento 2-Column Grid RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+          android:id="@+id/categoryRecyclerview"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="8dp"
+          android:clipToPadding="false"
+          android:nestedScrollingEnabled="false"
+          android:paddingBottom="96dp"
+          tools:itemCount="4"
+          tools:listitem="@layout/viewholder_category" />
+
+      </LinearLayout>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+
+  <!-- 7. Premium 5-Tab Floating Bottom Navigation Bar matching SwiftSend Images 2 & 3 -->
+  <include
+    android:id="@+id/bottomNav"
+    layout="@layout/layout_bottom_nav"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginBottom="12dp"
+    app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

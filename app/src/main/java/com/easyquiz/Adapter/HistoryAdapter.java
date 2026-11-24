@@ -90,13 +90,12 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
                 binding.scoreBadge.setBackgroundResource(R.drawable.bg_score_pill_emerald);
                 binding.scoreTxt.setTextColor(Color.parseColor("#065F46"));
             } else {
-                binding.scoreBadge.setBackgroundResource(R.drawable.bg_score_pill_blue);
+                binding.scoreBadge.setBackgroundResource(R.drawable.bg_pill_reward_blue);
                 binding.scoreTxt.setTextColor(Color.parseColor("#1E40AF"));
             }
 
             // Detail tags
             binding.correctCountPill.setText("✓ " + model.getCorrectCount() + "/" + model.getTotalQuestions() + " đúng");
-            binding.coinsPill.setText("🪙 +" + model.getCoinsEarned() + " xu");
 
             int accuracy = model.getTotalQuestions() > 0 ?
                     (model.getCorrectCount() * 100) / model.getTotalQuestions() : 0;

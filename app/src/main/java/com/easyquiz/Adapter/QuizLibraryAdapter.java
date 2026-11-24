@@ -61,19 +61,19 @@ public class QuizLibraryAdapter extends RecyclerView.Adapter<QuizLibraryAdapter.
         int highScore = item.getHighScore();
 
         holder.binding.quizTitleTxt.setText(name);
-        holder.binding.questionCountBadge.setText("📝 " + count + " câu hỏi");
-        holder.binding.highScoreBadge.setText(highScore > 0 ? ("🏆 Kỷ lục: " + highScore + " đ") : "⭐ Chưa làm bài");
-        holder.binding.difficultyBadge.setText("🎯 Độ khó: Vừa");
+        holder.binding.questionCountBadge.setText(count + " câu hỏi");
+        holder.binding.highScoreBadge.setText(highScore > 0 ? ("Kỷ lục: " + highScore + " đ") : "Chưa làm bài");
+        holder.binding.difficultyBadge.setText("Độ khó: Vừa");
 
         // Determine source badge
-        holder.binding.sourceBadgeTxt.setBackgroundResource(R.drawable.bg_badge_ai_gemini_dark);
+        holder.binding.sourceBadgeTxt.setBackgroundResource(R.drawable.bg_chip_filter_dark);
         holder.binding.sourceBadgeTxt.setTextColor(Color.WHITE);
         if (desc.contains("AI") || desc.contains("Gemini") || desc.contains("Zippy")) {
-            holder.binding.sourceBadgeTxt.setText("✨ AI Gemini");
+            holder.binding.sourceBadgeTxt.setText("AI Gemini");
         } else if (desc.contains("Word") || desc.contains("tệp")) {
-            holder.binding.sourceBadgeTxt.setText("📂 Tệp Word");
+            holder.binding.sourceBadgeTxt.setText("Tệp Word");
         } else {
-            holder.binding.sourceBadgeTxt.setText("✏️ Thủ công");
+            holder.binding.sourceBadgeTxt.setText("Thủ công");
         }
 
         // Subject Icon & Subject Name (Warm Amber squircle)
@@ -96,20 +96,15 @@ public class QuizLibraryAdapter extends RecyclerView.Adapter<QuizLibraryAdapter.
         }
 
         // Creation time tag
-        holder.binding.quizTimeTagTxt.setText("⏱ Đã lưu trong kho đề");
+        holder.binding.quizTimeTagTxt.setText("Đã lưu trong kho đề");
 
         // Click listeners
         AnimHelper.applyTouchBounce(holder.binding.btnPlayQuiz);
-        AnimHelper.applyTouchBounce(holder.binding.btnManageQuiz);
         AnimHelper.applyTouchBounce(holder.binding.btnDeleteQuiz);
         AnimHelper.applyTouchBounce(holder.binding.quizCardContainer);
 
         holder.binding.btnPlayQuiz.setOnClickListener(v -> {
             if (listener != null) listener.onPlayQuiz(item);
-        });
-
-        holder.binding.btnManageQuiz.setOnClickListener(v -> {
-            if (listener != null) listener.onManageQuiz(item);
         });
 
         holder.binding.quizCardContainer.setOnClickListener(v -> {

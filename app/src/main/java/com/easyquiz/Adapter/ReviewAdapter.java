@@ -59,14 +59,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
             holder.binding.statusBadgeTxt.setTextColor(context.getColor(R.color.incorrect_red));
         }
 
-        // Code snippet check
-        if (q.getContent().contains("class") || q.getContent().contains("Dog") || q.getContent().contains("Animal")) {
-            holder.binding.codeSnippetContainer.setVisibility(View.VISIBLE);
-            holder.binding.codeFilenameTxt.setText("Animal.java");
-            holder.binding.codeContentTxt.setText("public class Dog ??? Animal {\n    // code implementation\n}");
-        } else {
-            holder.binding.codeSnippetContainer.setVisibility(View.GONE);
-        }
+        holder.binding.codeSnippetContainer.setVisibility(View.GONE);
 
         // Bind 4 options
         bindOption(holder.binding.optionACard, holder.binding.optionABadge, holder.binding.optionATxt, holder.binding.optionATag,
@@ -90,10 +83,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
         }
 
         // AI Explain Button
-        com.easyquiz.Domain.UserModel user = new com.easyquiz.Helper.SessionManager(context).getUser();
-        String companion = user != null ? user.getAvatarUrl() : "fox";
-        String mascotName = com.easyquiz.Helper.MascotHelper.getMascotName(companion);
-        holder.binding.aiExplainBtn.setText("✨  Mở giải thích chuyên sâu cùng " + mascotName + " AI");
+        holder.binding.aiExplainBtn.setText("Xem giải thích chuyên sâu cùng Gia Sư Zippy");
 
         holder.binding.aiExplainBtn.setOnClickListener(v -> {
             if (aiListener != null) {
@@ -115,7 +105,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
             txtView.setTextColor(0xFF15803D);
             tagView.setVisibility(View.VISIBLE);
             tagView.setText("✓ Đáp án chuẩn");
-            tagView.setBackgroundResource(R.drawable.bg_pill_correct_tag);
+            tagView.setBackgroundResource(R.drawable.bg_tag_correct);
             tagView.setTextColor(0xFF16A34A);
         } else if (optionIndex == selectedOption) {
             // User wrongly picked this
@@ -125,7 +115,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
             txtView.setTextColor(0xFFB91C1C);
             tagView.setVisibility(View.VISIBLE);
             tagView.setText("✕ Bạn đã chọn");
-            tagView.setBackgroundResource(R.drawable.bg_pill_wrong_tag);
+            tagView.setBackgroundResource(R.drawable.bg_tag_wrong);
             tagView.setTextColor(0xFFDC2626);
         } else {
             // Neutral unselected

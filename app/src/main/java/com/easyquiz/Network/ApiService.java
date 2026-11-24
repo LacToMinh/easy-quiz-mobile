@@ -32,18 +32,12 @@ public interface ApiService {
     @GET("categories")
     Call<List<CategoryModel>> getCategories();
 
-    @GET("categories/{id}")
-    Call<CategoryModel> getCategoryDetail(@Path("id") int id);
-
     // Questions
     @GET("questions")
     Call<List<QuestionModel>> getQuestionsByCategory(@Query("categoryId") int categoryId);
 
     @POST("questions/{id}/bookmark")
     Call<Void> toggleBookmark(@Path("id") int id);
-
-    @GET("questions/bookmarks")
-    Call<List<QuestionModel>> getBookmarkedQuestions();
 
     // Attempts
     @POST("attempts/submit")

@@ -10,6 +10,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,9 +20,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.easyquiz.Database.AppDatabase;
 import com.easyquiz.Database.Entity.QuestionEntity;
 import com.easyquiz.Domain.CategoryModel;
-import com.easyquiz.Domain.UserModel;
-import com.easyquiz.Helper.MascotHelper;
-import com.easyquiz.Helper.SessionManager;
 import com.easyquiz.R;
 import com.easyquiz.databinding.ActivityManageQuizBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -39,7 +37,6 @@ public class ManageQuizActivity extends AppCompatActivity {
     private int editingCorrectOption = 0;
     private int currentCategoryId = -1;
     private CategoryModel currentCategory = null;
-    private String currentSelectedFilter = "ALL";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -93,7 +90,8 @@ public class ManageQuizActivity extends AppCompatActivity {
             // Nếu mở trực tiếp từ menu "Kho đề" mà chưa có Category cụ thể:
             // Tự động tìm bộ đề do người dùng tạo (hoặc bộ đề đầu tiên trong DB)
             if (currentCategoryId <= 0) {
-                List<com.easyquiz.Database.Entity.CategoryEntity> allCats = db.categoryDao().getAllCategories();
+                int currentUserId = new com.easyquiz.Helper.SessionManager(ManageQuizActivity.this).getCurrentUserId();
+                List<com.easyquiz.Database.Entity.CategoryEntity> allCats = db.categoryDao().getCategoriesForUser(currentUserId);
                 if (allCats != null && !allCats.isEmpty()) {
                     com.easyquiz.Database.Entity.CategoryEntity chosen = allCats.get(0);
                     currentCategoryId = chosen.id;
@@ -209,7 +207,7 @@ public class ManageQuizActivity extends AppCompatActivity {
 
             TextView numBadge = new TextView(this);
             numBadge.setLayoutParams(new LinearLayout.LayoutParams(dpToPx(24), dpToPx(24)));
-            numBadge.setBackgroundResource(R.drawable.bg_pill_terracotta_active);
+            numBadge.setBackgroundResource(R.drawable.bg_btn_pill_green);
             numBadge.setText(String.valueOf(displayIndex));
             numBadge.setTextColor(Color.WHITE);
             numBadge.setTextSize(11f);
@@ -233,19 +231,21 @@ public class ManageQuizActivity extends AppCompatActivity {
             spacer.setLayoutParams(spacerLp);
             headerRow.addView(spacer);
 
-            TextView editBtn = new TextView(this);
-            editBtn.setText("✎");
-            editBtn.setTextSize(16f);
-            editBtn.setTextColor(Color.parseColor("#64748B"));
-            editBtn.setPadding(dpToPx(6), dpToPx(4), dpToPx(6), dpToPx(4));
+            ImageView editBtn = new ImageView(this);
+            editBtn.setLayoutParams(new LinearLayout.LayoutParams(dpToPx(32), dpToPx(32)));
+            editBtn.setPadding(dpToPx(6), dpToPx(6), dpToPx(6), dpToPx(6));
+            editBtn.setImageResource(R.drawable.ic_edit);
+            editBtn.setColorFilter(Color.parseColor("#64748B"));
             editBtn.setOnClickListener(v -> openEditQuestion(q));
             headerRow.addView(editBtn);
 
-            TextView delBtn = new TextView(this);
-            delBtn.setText("🗑");
-            delBtn.setTextSize(15f);
-            delBtn.setTextColor(Color.parseColor("#EF4444"));
-            delBtn.setPadding(dpToPx(6), dpToPx(4), dpToPx(6), dpToPx(4));
+            ImageView delBtn = new ImageView(this);
+            LinearLayout.LayoutParams delLp = new LinearLayout.LayoutParams(dpToPx(32), dpToPx(32));
+            delLp.setMargins(dpToPx(4), 0, 0, 0);
+            delBtn.setLayoutParams(delLp);
+            delBtn.setPadding(dpToPx(6), dpToPx(6), dpToPx(6), dpToPx(6));
+            delBtn.setImageResource(R.drawable.ic_trash_delete);
+            delBtn.setColorFilter(Color.parseColor("#DC2626"));
             delBtn.setOnClickListener(v -> confirmDeleteQuestion(q));
             headerRow.addView(delBtn);
 
@@ -278,7 +278,7 @@ public class ManageQuizActivity extends AppCompatActivity {
             else if (q.correctOption == 3) { correctLetter = "D"; correctText = q.optionD != null ? q.optionD : ""; }
 
             TextView ansTag = new TextView(this);
-            ansTag.setBackgroundResource(R.drawable.bg_pill_correct_tag);
+            ansTag.setBackgroundResource(R.drawable.bg_tag_correct);
             ansTag.setText("✓  Đáp án: " + correctLetter + " (" + (correctText.length() > 24 ? correctText.substring(0, 24) + "..." : correctText) + ")");
             ansTag.setTextColor(Color.parseColor("#16A34A"));
             ansTag.setTextSize(11f);
@@ -318,21 +318,8 @@ public class ManageQuizActivity extends AppCompatActivity {
 
     private void initListeners() {
         binding.backBtn.setOnClickListener(v -> finish());
-        binding.navHomeBtn.setOnClickListener(v -> finish());
 
-        binding.menuBtn.setOnClickListener(v -> {
-            String[] options = {"🔄 Đổi sang bộ đề khác trong kho", "📄 Xuất đề thi (.PDF)", "🔗 Chia sẻ liên kết bộ đề"};
-            new MaterialAlertDialogBuilder(this)
-                    .setTitle("Tùy chọn bộ đề")
-                    .setItems(options, (dialog, which) -> {
-                        if (which == 0) {
-                            showSwitchQuizDialog();
-                        } else {
-                            Toast.makeText(this, "Đã chọn: " + options[which], Toast.LENGTH_SHORT).show();
-                        }
-                    })
-                    .show();
-        });
+        binding.menuBtn.setOnClickListener(v -> showSwitchQuizDialog());
 
         binding.manageQuizTitleTxt.setOnClickListener(v -> showSwitchQuizDialog());
         binding.manageQuizHeroTitleTxt.setOnClickListener(v -> showSwitchQuizDialog());
@@ -350,8 +337,6 @@ public class ManageQuizActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(Editable s) {}
         });
-
-        binding.filterBtn.setOnClickListener(v -> showCustomFilterBottomSheet());
 
         binding.shuffleBtn.setOnClickListener(v -> {
             Collections.shuffle(displayedQuestions);
@@ -438,42 +423,8 @@ public class ManageQuizActivity extends AppCompatActivity {
         });
 
         // Unified 5-Tab Floating Bottom Navigation Bar
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.navHomeBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.navHistoryBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.fabBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.navQuizzesBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.navProfileBtn);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.playQuizNowBtn);
-
-        binding.navHomeBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
-        });
-
-        binding.navHistoryBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, HistoryActivity.class);
-            startActivity(intent);
-            finish();
-        });
-
-        binding.fabBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, CreateQuizActivity.class);
-            startActivity(intent);
-        });
-
-        binding.navQuizzesBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, QuizLibraryActivity.class);
-            startActivity(intent);
-            finish();
-        });
-
-        binding.navProfileBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ProfileActivity.class);
-            startActivity(intent);
-            finish();
-        });
+        com.easyquiz.Helper.BottomNavHelper.setup(this, binding.bottomNav, com.easyquiz.Helper.BottomNavHelper.Tab.QUIZZES);
     }
 
     private void openEditQuestion(QuestionEntity question) {
@@ -481,7 +432,6 @@ public class ManageQuizActivity extends AppCompatActivity {
         editingCorrectOption = question.correctOption;
 
         if (question.id > 0) {
-            binding.codeBadge.setText("ID: #" + question.id);
             binding.editQuestionContent.setText(question.content != null ? question.content : "");
             binding.editOptionAEdt.setText(question.optionA != null ? question.optionA : "Phương án A");
             binding.editOptionBEdt.setText(question.optionB != null ? question.optionB : "Phương án B");
@@ -489,7 +439,6 @@ public class ManageQuizActivity extends AppCompatActivity {
             binding.editOptionDEdt.setText(question.optionD != null ? question.optionD : "Phương án D");
             binding.editExplanationEdt.setText(question.explanation != null ? question.explanation : "");
         } else {
-            binding.codeBadge.setText("Câu hỏi mới ✨");
             binding.editQuestionContent.setText("");
             binding.editOptionAEdt.setText("");
             binding.editOptionBEdt.setText("");
@@ -497,11 +446,6 @@ public class ManageQuizActivity extends AppCompatActivity {
             binding.editOptionDEdt.setText("");
             binding.editExplanationEdt.setText("");
         }
-
-        UserModel user = new SessionManager(this).getUser();
-        String companion = user != null ? user.getAvatarUrl() : "fox";
-        binding.editMascotImg.setImageResource(MascotHelper.getAvatarResId(companion));
-        binding.editMascotSubtitleTxt.setText("Linh vật " + MascotHelper.getMascotName(companion) + " đồng hành");
 
         setEditingCorrectOption(editingCorrectOption);
         binding.editBottomSheet.setVisibility(View.VISIBLE);
@@ -535,118 +479,11 @@ public class ManageQuizActivity extends AppCompatActivity {
         renderQuestionsList();
     }
 
-    private void showProfileMenu() {
-        Intent intent = new Intent(this, ProfileActivity.class);
-        startActivity(intent);
-    }
-
-    private void showChangeCompanionDialog() {
-        String[] items = new String[] {
-                "🎓 Alex Johnson (Thủ khoa Toàn diện)",
-                "✨ Mia Linh (Chiến thần Ngoại ngữ)",
-                "💡 Minh Triết (Bậc thầy Logic & Code)",
-                "🎨 Hải Đăng (Siêu sao Khoa học Tự nhiên)"
-        };
-        String[] keys = new String[] { "alex", "mia", "minh", "haidang" };
-
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("Chọn linh vật đồng hành ✨")
-                .setItems(items, (dialog, which) -> {
-                    String selectedKey = keys[which];
-                    SessionManager sessionManager = new SessionManager(this);
-                    UserModel u = sessionManager.getUser();
-                    if (u != null) {
-                        u.setAvatarUrl(selectedKey);
-                        sessionManager.saveUser(u);
-                        Toast.makeText(this, "Đã chọn " + items[which] + " làm bạn đồng hành! 🎉", Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("Hủy", null)
-                .show();
-    }
-
-    private void showCustomFilterBottomSheet() {
-        com.google.android.material.bottomsheet.BottomSheetDialog sheet =
-                new com.google.android.material.bottomsheet.BottomSheetDialog(this);
-        View view = getLayoutInflater().inflate(R.layout.bottom_sheet_filter_difficulty, null);
-        sheet.setContentView(view);
-
-        View optAll = view.findViewById(R.id.optFilterAll);
-        View optEasy = view.findViewById(R.id.optFilterEasy);
-        View optMedium = view.findViewById(R.id.optFilterMedium);
-        View optHard = view.findViewById(R.id.optFilterHard);
-
-        View checkAll = view.findViewById(R.id.checkFilterAll);
-        View checkEasy = view.findViewById(R.id.checkFilterEasy);
-        View checkMedium = view.findViewById(R.id.checkFilterMedium);
-        View checkHard = view.findViewById(R.id.checkFilterHard);
-
-        View closeBtn = view.findViewById(R.id.closeFilterSheetBtn);
-        if (closeBtn != null) closeBtn.setOnClickListener(v -> sheet.dismiss());
-
-        Runnable updateUI = () -> {
-            optAll.setBackgroundResource("ALL".equals(currentSelectedFilter) ? R.drawable.bg_filter_option_active : R.drawable.bg_filter_option_normal);
-            optEasy.setBackgroundResource("Dễ".equalsIgnoreCase(currentSelectedFilter) ? R.drawable.bg_filter_option_active : R.drawable.bg_filter_option_normal);
-            optMedium.setBackgroundResource("Trung bình".equalsIgnoreCase(currentSelectedFilter) ? R.drawable.bg_filter_option_active : R.drawable.bg_filter_option_normal);
-            optHard.setBackgroundResource("Khó".equalsIgnoreCase(currentSelectedFilter) ? R.drawable.bg_filter_option_active : R.drawable.bg_filter_option_normal);
-
-            checkAll.setVisibility("ALL".equals(currentSelectedFilter) ? View.VISIBLE : View.GONE);
-            checkEasy.setVisibility("Dễ".equalsIgnoreCase(currentSelectedFilter) ? View.VISIBLE : View.GONE);
-            checkMedium.setVisibility("Trung bình".equalsIgnoreCase(currentSelectedFilter) ? View.VISIBLE : View.GONE);
-            checkHard.setVisibility("Khó".equalsIgnoreCase(currentSelectedFilter) ? View.VISIBLE : View.GONE);
-        };
-        updateUI.run();
-
-        optAll.setOnClickListener(v -> {
-            currentSelectedFilter = "ALL";
-            applyFilterByDifficulty();
-            updateUI.run();
-            sheet.dismiss();
-        });
-        optEasy.setOnClickListener(v -> {
-            currentSelectedFilter = "Dễ";
-            applyFilterByDifficulty();
-            updateUI.run();
-            sheet.dismiss();
-        });
-        optMedium.setOnClickListener(v -> {
-            currentSelectedFilter = "Trung bình";
-            applyFilterByDifficulty();
-            updateUI.run();
-            sheet.dismiss();
-        });
-        optHard.setOnClickListener(v -> {
-            currentSelectedFilter = "Khó";
-            applyFilterByDifficulty();
-            updateUI.run();
-            sheet.dismiss();
-        });
-
-        sheet.show();
-    }
-
-    private void applyFilterByDifficulty() {
-        displayedQuestions.clear();
-        if ("ALL".equals(currentSelectedFilter)) {
-            displayedQuestions.addAll(allQuestions);
-            binding.filterBtnTxt.setText("Lọc độ khó");
-        } else {
-            for (QuestionEntity q : allQuestions) {
-                if (currentSelectedFilter.equalsIgnoreCase(q.difficulty) ||
-                    ("Trung bình".equalsIgnoreCase(currentSelectedFilter) && "Vừa".equalsIgnoreCase(q.difficulty))) {
-                    displayedQuestions.add(q);
-                }
-            }
-            binding.filterBtnTxt.setText(currentSelectedFilter);
-        }
-        renderQuestionsList();
-        Toast.makeText(this, "Đang hiển thị: " + ("ALL".equals(currentSelectedFilter) ? "Tất cả mức độ" : currentSelectedFilter), Toast.LENGTH_SHORT).show();
-    }
-
     private void showSwitchQuizDialog() {
         AppDatabase.databaseWriteExecutor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(ManageQuizActivity.this);
-            List<com.easyquiz.Database.Entity.CategoryEntity> allCats = db.categoryDao().getAllCategories();
+            int currentUserId = new com.easyquiz.Helper.SessionManager(ManageQuizActivity.this).getCurrentUserId();
+            List<com.easyquiz.Database.Entity.CategoryEntity> allCats = db.categoryDao().getCategoriesForUser(currentUserId);
             if (allCats == null || allCats.isEmpty()) {
                 runOnUiThread(() -> Toast.makeText(ManageQuizActivity.this, "Kho đề chưa có bộ đề nào!", Toast.LENGTH_SHORT).show());
                 return;

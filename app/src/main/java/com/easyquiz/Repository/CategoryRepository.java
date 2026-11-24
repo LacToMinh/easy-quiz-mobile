@@ -25,11 +25,13 @@ public class CategoryRepository {
     private static final String TAG = "CategoryRepository";
     private final CategoryDao categoryDao;
     private final ApiService apiService;
+    private final com.easyquiz.Helper.SessionManager sessionManager;
 
     public CategoryRepository(Context context) {
         AppDatabase db = AppDatabase.getInstance(context);
         this.categoryDao = db.categoryDao();
         this.apiService = ApiClient.getApiService(context);
+        this.sessionManager = new com.easyquiz.Helper.SessionManager(context);
     }
 
     /**
@@ -41,9 +43,10 @@ public class CategoryRepository {
     public LiveData<List<CategoryModel>> loadCategories() {
         MutableLiveData<List<CategoryModel>> liveData = new MutableLiveData<>();
 
-        // Bước 1: Đọc từ Room Cache trên máy
+        // Bước 1: Đọc từ Room Cache trên máy (chỉ lấy đề hệ thống + đề của tài khoản hiện tại)
         AppDatabase.databaseWriteExecutor.execute(() -> {
-            List<CategoryEntity> cachedEntities = categoryDao.getAllCategories();
+            int currentUserId = sessionManager.getCurrentUserId();
+            List<CategoryEntity> cachedEntities = categoryDao.getCategoriesForUser(currentUserId);
             if (cachedEntities != null && !cachedEntities.isEmpty()) {
                 List<CategoryModel> cachedList = new ArrayList<>();
                 for (CategoryEntity entity : cachedEntities) {
@@ -77,8 +80,8 @@ public class CategoryRepository {
                         }
                         categoryDao.insertAll(entities);
 
-                        // Trả về danh sách đầy đủ từ Room (bao gồm các bộ đề người dùng tự tạo)
-                        List<CategoryEntity> allFromDb = categoryDao.getAllCategories();
+                        // Trả về danh sách đầy đủ từ Room (đề hệ thống + đề tự tạo của tài khoản hiện tại)
+                        List<CategoryEntity> allFromDb = categoryDao.getCategoriesForUser(sessionManager.getCurrentUserId());
                         if (allFromDb != null && !allFromDb.isEmpty()) {
                             List<CategoryModel> combinedList = new ArrayList<>();
                             for (CategoryEntity entity : allFromDb) {
@@ -94,7 +97,7 @@ public class CategoryRepository {
             public void onFailure(@NonNull Call<List<CategoryModel>> call, @NonNull Throwable t) {
                 Log.w(TAG, "Lỗi kết nối server, sử dụng dữ liệu offline cache/mặc định: " + t.getMessage());
                 AppDatabase.databaseWriteExecutor.execute(() -> {
-                    List<CategoryEntity> allFromDb = categoryDao.getAllCategories();
+                    List<CategoryEntity> allFromDb = categoryDao.getCategoriesForUser(sessionManager.getCurrentUserId());
                     if (allFromDb != null && !allFromDb.isEmpty()) {
                         List<CategoryModel> list = new ArrayList<>();
                         for (CategoryEntity entity : allFromDb) {

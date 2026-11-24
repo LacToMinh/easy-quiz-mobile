@@ -40,6 +40,11 @@ public class HistoryActivity extends AppCompatActivity {
 
         initViews();
         initNavigation();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
         loadHistoryData();
     }
 
@@ -50,13 +55,6 @@ public class HistoryActivity extends AppCompatActivity {
         AnimHelper.applyTouchBounce(binding.filterHighScoreBtn);
 
         binding.backBtn.setOnClickListener(v -> finish());
-
-        // Setup user streak
-        SessionManager sessionManager = new SessionManager(this);
-        UserModel user = sessionManager.getUser();
-        if (user != null) {
-            binding.streakTxt.setText(user.getStreakDays() + " ngày");
-        }
 
         // Recycler View
         binding.historyRecyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -107,36 +105,8 @@ public class HistoryActivity extends AppCompatActivity {
     }
 
     private void initNavigation() {
-        AnimHelper.applyTouchBounce(binding.navHomeBtn);
-        AnimHelper.applyTouchBounce(binding.navHistoryBtn);
-        AnimHelper.applyTouchBounce(binding.fabBtn);
-        AnimHelper.applyTouchBounce(binding.navQuizzesBtn);
-        AnimHelper.applyTouchBounce(binding.navProfileBtn);
-
-        // Tab 1: Home
-        binding.navHomeBtn.setOnClickListener(v -> finish());
-
-        // Tab 2: History (Active - scroll to top)
-        binding.navHistoryBtn.setOnClickListener(v -> {
-            binding.contentScrollView.smoothScrollTo(0, 0);
-        });
-
-        // Center FAB: Create Quiz
-        binding.fabBtn.setOnClickListener(v -> {
-            startActivity(new Intent(HistoryActivity.this, CreateQuizActivity.class));
-        });
-
-        // Tab 4: My Quizzes
-        binding.navQuizzesBtn.setOnClickListener(v -> {
-            startActivity(new Intent(HistoryActivity.this, QuizLibraryActivity.class));
-            finish();
-        });
-
-        // Tab 5: Profile
-        binding.navProfileBtn.setOnClickListener(v -> {
-            startActivity(new Intent(HistoryActivity.this, ProfileActivity.class));
-            finish();
-        });
+        com.easyquiz.Helper.BottomNavHelper.setup(this, binding.bottomNav,
+                com.easyquiz.Helper.BottomNavHelper.Tab.HISTORY);
     }
 
     private void loadHistoryData() {
@@ -146,8 +116,6 @@ public class HistoryActivity extends AppCompatActivity {
             fullList.clear();
             if (attempts != null && !attempts.isEmpty()) {
                 fullList.addAll(attempts);
-            } else {
-                fullList.addAll(generateSampleAttempts());
             }
             updateHeroStats();
             applyFilter();
@@ -158,20 +126,16 @@ public class HistoryActivity extends AppCompatActivity {
         int totalTests = fullList.size();
         int totalQuestions = 0;
         int totalCorrect = 0;
-        int totalCoins = 0;
 
         for (QuizAttemptModel item : fullList) {
             totalQuestions += item.getTotalQuestions();
             totalCorrect += item.getCorrectCount();
-            totalCoins += item.getCoinsEarned();
         }
 
         int avgAccuracy = totalQuestions > 0 ? (totalCorrect * 100) / totalQuestions : 0;
 
-        binding.statsAccuracyRateTxt.setText(avgAccuracy + "%");
         binding.totalTestsTxt.setText(totalTests + " bài");
         binding.correctCountTxt.setText(totalCorrect + " câu");
-        binding.coinsEarnedTxt.setText("+" + totalCoins + " xu");
     }
 
     private void applyFilter() {
@@ -191,103 +155,5 @@ public class HistoryActivity extends AppCompatActivity {
         }
 
         adapter.updateList(filtered);
-    }
-
-    private List<QuizAttemptModel> generateSampleAttempts() {
-        List<QuizAttemptModel> samples = new ArrayList<>();
-
-        // Attempt 1: Java OOP
-        QuizAttemptModel a1 = new QuizAttemptModel();
-        a1.setId(101);
-        a1.setScore(95);
-        a1.setTotalQuestions(10);
-        a1.setCorrectCount(9);
-        a1.setWrongCount(1);
-        a1.setDurationSeconds(225);
-        a1.setCoinsEarned(50);
-        a1.setCreatedAt("Hôm nay, 09:15");
-        CategoryModel c1 = new CategoryModel();
-        c1.setId(1);
-        c1.setName("Lập trình Java & OOP");
-        a1.setCategory(c1);
-        a1.setDetails(createSampleQuestions());
-        samples.add(a1);
-
-        // Attempt 2: English IELTS
-        QuizAttemptModel a2 = new QuizAttemptModel();
-        a2.setId(102);
-        a2.setScore(85);
-        a2.setTotalQuestions(10);
-        a2.setCorrectCount(8);
-        a2.setWrongCount(2);
-        a2.setDurationSeconds(310);
-        a2.setCoinsEarned(40);
-        a2.setCreatedAt("Hôm qua, 20:45");
-        CategoryModel c2 = new CategoryModel();
-        c2.setId(2);
-        c2.setName("Tiếng Anh IELTS Căn Bản");
-        a2.setCategory(c2);
-        a2.setDetails(createSampleQuestions());
-        samples.add(a2);
-
-        // Attempt 3: Vật lý đại cương
-        QuizAttemptModel a3 = new QuizAttemptModel();
-        a3.setId(103);
-        a3.setScore(70);
-        a3.setTotalQuestions(10);
-        a3.setCorrectCount(7);
-        a3.setWrongCount(3);
-        a3.setDurationSeconds(190);
-        a3.setCoinsEarned(35);
-        a3.setCreatedAt("3 ngày trước");
-        CategoryModel c3 = new CategoryModel();
-        c3.setId(3);
-        c3.setName("Vật lý đại cương & Cơ học");
-        a3.setCategory(c3);
-        a3.setDetails(createSampleQuestions());
-        samples.add(a3);
-
-        return samples;
-    }
-
-    private List<QuestionModel> createSampleQuestions() {
-        List<QuestionModel> qList = new ArrayList<>();
-        QuestionModel q1 = new QuestionModel();
-        q1.setId(1);
-        q1.setContent("Trong Java, từ khóa nào sau đây được sử dụng để kế thừa một lớp (class)?");
-        q1.setOptionA("extends");
-        q1.setOptionB("implements");
-        q1.setOptionC("inherits");
-        q1.setOptionD("super");
-        q1.setCorrectOption(0);
-        q1.setSelectedOption(0);
-        q1.setExplanation("Từ khóa 'extends' dùng để kế thừa một class cha. 'implements' dùng để triển khai interface.");
-        qList.add(q1);
-
-        QuestionModel q2 = new QuestionModel();
-        q2.setId(2);
-        q2.setContent("Biến static trong ngôn ngữ Java có đặc điểm gì?");
-        q2.setOptionA("Thuộc về lớp (Class) và dùng chung cho mọi đối tượng");
-        q2.setOptionB("Mỗi đối tượng có một bản sao riêng");
-        q2.setOptionC("Không thể truy cập ngoài package");
-        q2.setOptionD("Luôn tự động giải phóng bộ nhớ");
-        q2.setCorrectOption(0);
-        q2.setSelectedOption(0);
-        q2.setExplanation("Biến static thuộc về Class, được cấp phát bộ nhớ khi nạp class và chia sẻ cho toàn bộ instance.");
-        qList.add(q2);
-
-        QuestionModel q3 = new QuestionModel();
-        q3.setId(3);
-        q3.setContent("Interface trong Java có thể chứa phương thức có thân hàm không (Java 8+)?");
-        q3.setOptionA("Có, thông qua default method hoặc static method");
-        q3.setOptionB("Không bao giờ, interface chỉ chứa hàm trừu tượng");
-        q3.setOptionC("Chỉ khi kế thừa từ abstract class");
-        q3.setOptionD("Chỉ trong package nội bộ");
-        q3.setCorrectOption(0);
-        q3.setSelectedOption(1); // wrong
-        q3.setExplanation("Kể từ Java 8, Interface có thể chứa 'default method' và 'static method' có phần thân.");
-        qList.add(q3);
-
-        return qList;
     }
 }

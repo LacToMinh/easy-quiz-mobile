@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -44,9 +43,6 @@ public class QuizResultActivity extends AppCompatActivity {
         int wrongCount = 2;
         int totalQuestions = 20;
         int durationSeconds = 452; // 07:32
-        int coinsEarned = 50;
-        int xpEarned = 120;
-        int streakDays = 5;
 
         if (result != null) {
             score = (int) Math.round(result.getScore());
@@ -55,8 +51,6 @@ public class QuizResultActivity extends AppCompatActivity {
             totalQuestions = correctCount + wrongCount;
             if (totalQuestions == 0) totalQuestions = 10;
             durationSeconds = result.getDurationSeconds();
-            coinsEarned = result.getCoinsEarned();
-            xpEarned = correctCount * 10 + 20;
         } else {
             // Check if passed via standard primitive intent extras
             if (getIntent().hasExtra("score")) {
@@ -70,17 +64,7 @@ public class QuizResultActivity extends AppCompatActivity {
 
         int percentage = (totalQuestions > 0) ? (correctCount * 100 / totalQuestions) : score;
 
-        // Cập nhật xu tích lũy và chuỗi streak vào Session
-        com.easyquiz.Helper.SessionManager sessionManager = new com.easyquiz.Helper.SessionManager(this);
-        if (coinsEarned > 0) {
-            sessionManager.addCoins(coinsEarned);
-        }
-        com.easyquiz.Domain.UserModel currentUser = sessionManager.getUser();
-        if (currentUser != null) {
-            streakDays = currentUser.getStreakDays();
-            String comp = currentUser.getAvatarUrl();
-            binding.mascotTrophyImg.setImageResource(com.easyquiz.R.drawable.img_student_trophy_win);
-        }
+        binding.mascotTrophyImg.setImageResource(com.easyquiz.R.drawable.img_student_trophy_win);
 
         // Cập nhật điểm kỷ lục cao nhất của danh mục vào Room DB
         if (category != null && percentage > category.getHighScore()) {
@@ -93,11 +77,6 @@ public class QuizResultActivity extends AppCompatActivity {
         binding.scoreCircularProgress.setProgress(percentage);
         binding.scorePercentageTxt.setText(percentage + "%");
 
-        // Reward pills
-        binding.rewardCoinsTxt.setText("+" + coinsEarned + " Xu");
-        binding.rewardXpTxt.setText("+" + xpEarned + " XP");
-        binding.rewardStreakTxt.setText(streakDays + " Ngày");
-
         // Summary details
         binding.scoreSummaryTxt.setText(String.format(Locale.getDefault(), "%d / %d câu trả lời đúng", correctCount, totalQuestions));
 
@@ -109,30 +88,26 @@ public class QuizResultActivity extends AppCompatActivity {
         int seconds = durationSeconds % 60;
         binding.durationTxt.setText(String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds));
 
-        // Rank pill and Titles based on score
+        // Titles based on score
         if (percentage >= 90) {
             binding.achievementBadgeTxt.setText("🏆  Tuyệt Đỉnh Xuất Sắc! 🎉");
             binding.resultTitleTxt.setText("Perfect Scorer!");
             binding.resultDescTxt.setText("Bạn vừa lập kỷ lục điểm mới cho học phần ôn thi này.");
-            binding.rankPillTxt.setText("🏅 Hạng S • Xuất sắc");
             binding.scoreCompareTxt.setText("Bạn nhanh hơn 94% học viên cùng tham gia kỳ thi này.");
         } else if (percentage >= 75) {
             binding.achievementBadgeTxt.setText("🌟  Thành Tích Giỏi! 👏");
             binding.resultTitleTxt.setText("Great Performance!");
             binding.resultDescTxt.setText("Kiến thức rất vững vàng, chỉ thiếu một chút nữa là hoàn hảo!");
-            binding.rankPillTxt.setText("🥇 Hạng A • Giỏi");
             binding.scoreCompareTxt.setText("Bạn nhanh hơn 82% học viên cùng tham gia kỳ thi này.");
         } else if (percentage >= 50) {
             binding.achievementBadgeTxt.setText("💪  Đã Vượt Qua! 👍");
             binding.resultTitleTxt.setText("Well Done!");
             binding.resultDescTxt.setText("Bạn đã hoàn thành bài thi với điểm số đạt chuẩn.");
-            binding.rankPillTxt.setText("🥈 Hạng B • Khá");
             binding.scoreCompareTxt.setText("Bạn nhanh hơn 58% học viên cùng tham gia kỳ thi này.");
         } else {
             binding.achievementBadgeTxt.setText("🔥  Cố Gắng Lên Nào! 💪");
             binding.resultTitleTxt.setText("Keep Practicing!");
             binding.resultDescTxt.setText("Đừng nản lòng, ôn tập lại các câu sai để bứt phá nhé.");
-            binding.rankPillTxt.setText("🥉 Hạng C • Cần rèn luyện");
             binding.scoreCompareTxt.setText("Hãy tiếp tục nỗ lực để đạt thứ hạng cao hơn!");
         }
     }
@@ -145,8 +120,7 @@ public class QuizResultActivity extends AppCompatActivity {
         binding.nextLevelBtn.setOnClickListener(v -> {
             Intent intent = new Intent(QuizResultActivity.this, QuizPlayActivity.class);
             if (category != null) {
-                CategoryModel nextCat = new CategoryModel(category.getId() + 1, "Cấp độ tiếp theo", "Thử thách kiến thức nâng cao", "ic_trophy", "#3D7824", 10, 0);
-                intent.putExtra("category", nextCat);
+                intent.putExtra("category", category);
             }
             startActivity(intent);
             finish();
@@ -162,17 +136,6 @@ public class QuizResultActivity extends AppCompatActivity {
             }
             startActivity(intent);
         });
-
-        binding.retryBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(QuizResultActivity.this, QuizPlayActivity.class);
-            if (category != null) {
-                intent.putExtra("category", category);
-            }
-            startActivity(intent);
-            finish();
-        });
-
-        binding.bragFriendsBtn.setOnClickListener(v -> shareResult());
     }
 
     private void shareResult() {

@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
                 });
 
         // Apply bottom navigation bar inset to floating bottom bar wrapper
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNavWrapper, (v, windowInsets) -> {
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav.getRoot(), (v, windowInsets) -> {
             androidx.core.graphics.Insets insets = windowInsets.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars());
             android.view.ViewGroup.MarginLayoutParams lp = (android.view.ViewGroup.MarginLayoutParams) v.getLayoutParams();
             lp.bottomMargin = insets.bottom + (int) (8 * getResources().getDisplayMetrics().density);
@@ -124,115 +124,21 @@ public class MainActivity extends AppCompatActivity {
 
     private void initNavigation() {
         // Áp dụng hiệu ứng nảy đàn hồi (Touch bounce) cực mượt cho các nút & thẻ chính
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.fabBtn);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.dailyGoalCard);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.goalMascotCard);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.resumeLearningBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.miniChallengeBanner);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.registerChallengeBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.navHomeBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.navHistoryBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.navQuizzesBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.navProfileBtn);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.headerAvatarImg);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.recentQuizCard);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.recentReplayBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.recentQuizCard2);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.recentReplayBtn2);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.dealCard2);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.btnDeal2);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterAll);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterCode);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterLang);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterGeneral);
         com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterScience);
 
-        // Tab 1: Trang chủ
-        binding.navHomeBtn.setOnClickListener(v -> {
-            binding.contentScrollView.smoothScrollTo(0, 0);
+        com.easyquiz.Helper.BottomNavHelper.setup(this, binding.bottomNav, com.easyquiz.Helper.BottomNavHelper.Tab.HOME);
+
+        // Header Avatar -> Mở màn hình Profile cá nhân
+        binding.headerAvatarImg.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, ProfileActivity.class));
         });
-
-        // Tab 2: Đã luyện (Lịch sử làm bài thi)
-        View.OnClickListener openHistoryListener = v -> {
-            Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
-            startActivity(intent);
-        };
-        binding.navHistoryBtn.setOnClickListener(openHistoryListener);
-        binding.viewHistoryQuickTxt.setOnClickListener(openHistoryListener);
-
-        // Center FAB: Tạo đề thi mới
-        binding.fabBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, CreateQuizActivity.class);
-            startActivity(intent);
-        });
-
-        // Tab 4: Kho đề cá nhân (Quản lý các bộ đề đã tạo)
-        binding.navQuizzesBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, QuizLibraryActivity.class);
-            startActivity(intent);
-        });
-
-        // Tab 5: Hồ sơ cá nhân
-        View.OnClickListener openProfileListener = v -> {
-            Intent intent = new Intent(MainActivity.this, ProfileActivity.class);
-            startActivity(intent);
-        };
-        binding.navProfileBtn.setOnClickListener(openProfileListener);
-        binding.headerAvatarImg.setOnClickListener(openProfileListener);
-
-        // Luyện tập gần đây (Foodie style "Order again")
-        View.OnClickListener startRecentQuizListener = v -> {
-            if (!fullCategoryList.isEmpty()) {
-                Intent intent = new Intent(MainActivity.this, QuizPlayActivity.class);
-                intent.putExtra("category", fullCategoryList.get(0));
-                startActivity(intent);
-            } else {
-                Toast.makeText(this, "Đang tải bộ đề gần nhất...", Toast.LENGTH_SHORT).show();
-            }
-        };
-        binding.recentQuizCard.setOnClickListener(startRecentQuizListener);
-        binding.recentReplayBtn.setOnClickListener(startRecentQuizListener);
-
-        View.OnClickListener startRecentQuiz2Listener = v -> {
-            if (fullCategoryList.size() > 1) {
-                Intent intent = new Intent(MainActivity.this, QuizPlayActivity.class);
-                intent.putExtra("category", fullCategoryList.get(1));
-                startActivity(intent);
-            } else if (!fullCategoryList.isEmpty()) {
-                Intent intent = new Intent(MainActivity.this, QuizPlayActivity.class);
-                intent.putExtra("category", fullCategoryList.get(0));
-                startActivity(intent);
-            } else {
-                Toast.makeText(this, "Đang tải bài thi...", Toast.LENGTH_SHORT).show();
-            }
-        };
-        binding.recentQuizCard2.setOnClickListener(startRecentQuiz2Listener);
-        binding.recentReplayBtn2.setOnClickListener(startRecentQuiz2Listener);
-
-        binding.goalMascotCard.setOnClickListener(v -> {
-            com.easyquiz.Domain.UserModel user = new com.easyquiz.Helper.SessionManager(this).getUser();
-            String comp = user != null ? user.getAvatarUrl() : "fox";
-            String mascotName = com.easyquiz.Helper.MascotHelper.getMascotName(comp);
-            String emoji = com.easyquiz.Helper.MascotHelper.getMascotEmoji(comp);
-            android.widget.Toast.makeText(this, emoji + " " + mascotName + ": Bạn đang học rất chăm chỉ! Cố lên nhé! ⭐", android.widget.Toast.LENGTH_SHORT).show();
-            binding.goalMascotCard.animate().scaleX(1.12f).scaleY(1.12f).setDuration(150).withEndAction(() -> {
-                binding.goalMascotCard.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150).start();
-            }).start();
-        });
-
-        binding.miniChallengeBanner.setOnClickListener(v -> {
-            Toast.makeText(this, "Đã ghi danh tham gia Đấu trường lúc 20:00! Nhớ vào thi nhé 🏆", Toast.LENGTH_LONG).show();
-        });
-
-        binding.registerChallengeBtn.setOnClickListener(v -> {
-            Toast.makeText(this, "Đã đăng ký tham gia Đấu trường trí tuệ thành công! +200 xu khi tham gia 🎉", Toast.LENGTH_SHORT).show();
-        });
-
-        View.OnClickListener startDeal2Listener = v -> {
-            Toast.makeText(this, "Đã kích hoạt Chuỗi 7 ngày! Luyện tập ngay hôm nay để nhân đôi XP ⚡", Toast.LENGTH_SHORT).show();
-        };
-        binding.dealCard2.setOnClickListener(startDeal2Listener);
-        binding.btnDeal2.setOnClickListener(startDeal2Listener);
 
         binding.viewAllTxt.setOnClickListener(v -> {
             selectFilterChip("all");
@@ -325,14 +231,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateUserUI(UserModel user) {
-        String name = user.getFullName() != null && !user.getFullName().trim().isEmpty() ? user.getFullName() : "Alex Johnson";
+        String name = user.getFullName() != null && !user.getFullName().trim().isEmpty() ? user.getFullName() : "Học viên";
         binding.greetingTxt.setText(name);
-        binding.coinsChip.setText(String.format(java.util.Locale.getDefault(), "%,d", user.getCoins()));
-        binding.streakChip.setText(user.getStreakDays() + " ngày");
-
-        String companion = user.getAvatarUrl();
-        binding.headerAvatarImg.setImageResource(com.easyquiz.Helper.MascotHelper.getAvatarResId(companion));
-        binding.goalMascotImg.setImageResource(com.easyquiz.Helper.MascotHelper.getFullMascotResId(companion));
+        binding.headerAvatarImg.setText(com.easyquiz.Adapter.LeaderboardAdapter.extractInitial(name));
     }
 
     private void initSearchAndFilter() {
@@ -359,32 +260,22 @@ public class MainActivity extends AppCompatActivity {
     private void selectFilterChip(String filter) {
         currentFilter = filter;
 
-        setSingleCategoryCard(binding.cardCatAll, binding.boxCatAll, binding.iconCatAll, binding.txtCatAll,
-                "all".equals(filter), R.drawable.bg_cat_card_all_active, R.drawable.bg_box_cat_all, 0xFF1B5E20);
-
-        setSingleCategoryCard(binding.cardCatCode, binding.boxCatCode, binding.iconCatCode, binding.txtCatCode,
-                "code".equals(filter), R.drawable.bg_cat_card_code_active, R.drawable.bg_box_cat_code, 0xFF2563EB);
-
-        setSingleCategoryCard(binding.cardCatLang, binding.boxCatLang, binding.iconCatLang, binding.txtCatLang,
-                "lang".equals(filter), R.drawable.bg_cat_card_lang_active, R.drawable.bg_box_cat_lang, 0xFFEA580C);
-
-        setSingleCategoryCard(binding.cardCatScience, binding.boxCatScience, binding.iconCatScience, binding.txtCatScience,
-                "science".equals(filter), R.drawable.bg_cat_card_science_active, R.drawable.bg_box_cat_science, 0xFF9333EA);
-
-        setSingleCategoryCard(binding.cardCatGeneral, binding.boxCatGeneral, binding.iconCatGeneral, binding.txtCatGeneral,
-                "general".equals(filter), R.drawable.bg_cat_card_trivia_active, R.drawable.bg_box_cat_trivia, 0xFFD97706);
+        setSingleCategoryCard(binding.cardCatAll, binding.txtCatAll, "all".equals(filter), R.drawable.bg_cat_card_all_active);
+        setSingleCategoryCard(binding.cardCatCode, binding.txtCatCode, "code".equals(filter), R.drawable.bg_cat_card_code_active);
+        setSingleCategoryCard(binding.cardCatLang, binding.txtCatLang, "lang".equals(filter), R.drawable.bg_cat_card_lang_active);
+        setSingleCategoryCard(binding.cardCatScience, binding.txtCatScience, "science".equals(filter), R.drawable.bg_cat_card_science_active);
+        setSingleCategoryCard(binding.cardCatGeneral, binding.txtCatGeneral, "general".equals(filter), R.drawable.bg_cat_card_trivia_active);
 
         applyFilter();
     }
 
-    private void setSingleCategoryCard(android.view.View card, android.view.View box, android.widget.ImageView icon, TextView txt,
-                                      boolean isActive, int activeBgRes, int inactiveBoxRes, int activeColor) {
+    private void setSingleCategoryCard(android.view.View card, TextView txt, boolean isActive, int activeBgRes) {
         if (isActive) {
             card.setBackgroundResource(activeBgRes);
             card.setElevation(getResources().getDisplayMetrics().density * 4f);
             txt.setTextColor(0xFFFFFFFF);
         } else {
-            card.setBackgroundResource(R.drawable.bg_category_card_inactive);
+            card.setBackgroundResource(R.drawable.bg_card_white);
             card.setElevation(getResources().getDisplayMetrics().density * 1.5f);
             txt.setTextColor(getColor(R.color.text_on_surface));
         }
@@ -421,8 +312,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initDailyGoalBanner() {
-        binding.goalTitleTxt.setText("ÔN THI ĐỈNH CAO!\nCHINH PHỤC ĐIỂM 10");
-        binding.goalSubtitleTxt.setText("Mục tiêu hôm nay: 2/5 bài · Nhận ngay +50 XP ⚡");
+        binding.goalTitleTxt.setText("Sẵn sàng chinh phục điểm 10!");
+        binding.goalSubtitleTxt.setText("Chọn bộ đề hoặc tạo đề mới bằng AI để bắt đầu ngay.");
         binding.resumeLearningBtn.setOnClickListener(v -> {
             if (!fullCategoryList.isEmpty()) {
                 Intent intent = new Intent(MainActivity.this, QuizPlayActivity.class);
@@ -464,64 +355,5 @@ public class MainActivity extends AppCompatActivity {
             wavingHandAnim.cancel();
             wavingHandAnim = null;
         }
-    }
-
-    private void showProfileMenu() {
-        SessionManager sessionManager = new SessionManager(this);
-        if (sessionManager.isLoggedIn()) {
-            UserModel user = sessionManager.getUser();
-            String name = user != null && user.getFullName() != null ? user.getFullName() : "Alex Johnson";
-            String email = user != null && user.getEmail() != null ? user.getEmail() : "alex@easyquiz.com";
-            int coins = user != null ? user.getCoins() : 150;
-            int streak = user != null ? user.getStreakDays() : 5;
-            String companion = user != null ? user.getAvatarUrl() : "fox";
-            String mascotName = com.easyquiz.Helper.MascotHelper.getMascotName(companion);
-            String mascotEmoji = com.easyquiz.Helper.MascotHelper.getMascotEmoji(companion);
-
-            new MaterialAlertDialogBuilder(this)
-                    .setTitle("Hồ sơ học viên EasyQuiz")
-                    .setMessage("👤 Tên: " + name + "\n📧 Email: " + email + "\n" + mascotEmoji + " Linh vật: " + mascotName + "\n🪙 Điểm tích lũy: " + coins + " xu\n🔥 Streak: " + streak + " ngày liên tiếp")
-                    .setPositiveButton("Đổi linh vật", (dialog, which) -> showChangeCompanionDialog())
-                    .setNeutralButton("Đăng xuất", (dialog, which) -> {
-                        sessionManager.logout();
-                        Toast.makeText(MainActivity.this, "Đã đăng xuất tài khoản", Toast.LENGTH_SHORT).show();
-                        Intent authIntent = new Intent(MainActivity.this, AuthActivity.class);
-                        authIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(authIntent);
-                        finish();
-                    })
-                    .setNegativeButton("Quản lý bộ đề", (dialog, which) -> {
-                        startActivity(new Intent(MainActivity.this, QuizLibraryActivity.class));
-                    })
-                    .show();
-        } else {
-            startActivity(new Intent(MainActivity.this, AuthActivity.class));
-        }
-    }
-
-    private void showChangeCompanionDialog() {
-        String[] items = new String[] {
-            "🎓 Alex Johnson (Thủ khoa Toàn diện)",
-            "✨ Mia Linh (Chiến thần Ngoại ngữ)",
-            "💡 Minh Triết (Bậc thầy Logic & Code)",
-            "🎨 Hải Đăng (Siêu sao Khoa học Tự nhiên)"
-        };
-        String[] keys = new String[] { "alex", "mia", "minh", "haidang" };
-
-        new MaterialAlertDialogBuilder(this)
-            .setTitle("Chọn linh vật đồng hành ✨")
-            .setItems(items, (dialog, which) -> {
-                String selectedKey = keys[which];
-                SessionManager sessionManager = new SessionManager(this);
-                UserModel u = sessionManager.getUser();
-                if (u != null) {
-                    u.setAvatarUrl(selectedKey);
-                    sessionManager.saveUser(u);
-                    updateUserUI(u);
-                    Toast.makeText(this, "Đã chọn " + items[which] + " làm bạn đồng hành! 🎉", Toast.LENGTH_SHORT).show();
-                }
-            })
-            .setNegativeButton("Hủy", null)
-            .show();
     }
 }

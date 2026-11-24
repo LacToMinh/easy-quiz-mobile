@@ -43,13 +43,12 @@ public class AttemptDto {
         private int correctCount;
         private int wrongCount;
         private int durationSeconds;
-        private int coinsEarned;
         private boolean isPerfect;
         private CategoryModel category;
 
         public SubmitResponse() {}
 
-        public SubmitResponse(String message, int attemptId, int score, int totalQuestions, int correctCount, int wrongCount, int durationSeconds, int coinsEarned, boolean isPerfect, CategoryModel category) {
+        public SubmitResponse(String message, int attemptId, int score, int totalQuestions, int correctCount, int wrongCount, int durationSeconds, boolean isPerfect, CategoryModel category) {
             this.message = message;
             this.attemptId = attemptId;
             this.score = score;
@@ -57,7 +56,6 @@ public class AttemptDto {
             this.correctCount = correctCount;
             this.wrongCount = wrongCount;
             this.durationSeconds = durationSeconds;
-            this.coinsEarned = coinsEarned;
             this.isPerfect = isPerfect;
             this.category = category;
         }
@@ -69,7 +67,6 @@ public class AttemptDto {
         public int getCorrectCount() { return correctCount; }
         public int getWrongCount() { return wrongCount; }
         public int getDurationSeconds() { return durationSeconds; }
-        public int getCoinsEarned() { return coinsEarned; }
         public boolean isPerfect() { return isPerfect; }
         public CategoryModel getCategory() { return category; }
     }

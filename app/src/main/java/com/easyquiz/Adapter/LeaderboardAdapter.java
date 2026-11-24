@@ -7,11 +7,9 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.easyquiz.Domain.LeaderboardModel;
-import com.easyquiz.R;
 import com.easyquiz.databinding.ViewholderLeaderboardUserBinding;
 
 import java.util.List;
-import java.util.Locale;
 
 public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.ViewHolder> {
     private List<LeaderboardModel.RankUser> userList;
@@ -37,33 +35,20 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         LeaderboardModel.RankUser user = userList.get(position);
+        String name = user.getFullName() != null && !user.getFullName().trim().isEmpty()
+                ? user.getFullName().trim() : "Học viên";
+
         holder.binding.rankTxt.setText(String.valueOf(user.getRank()));
-        holder.binding.nameTxt.setText(user.getFullName());
+        holder.binding.nameTxt.setText(name);
+        holder.binding.avatarInitialTxt.setText(extractInitial(name));
+        holder.binding.attemptsBadge.setText(user.getTotalAttempts() + " bộ đề");
+    }
 
-        if (position == 0) {
-            holder.binding.trendTxt.setText("↗ +32 bậc");
-            holder.binding.trendTxt.setTextColor(0xFF10B981);
-        } else if (position == 1) {
-            holder.binding.trendTxt.setText("↗ +17 bậc");
-            holder.binding.trendTxt.setTextColor(0xFF10B981);
-        } else if (position == 2) {
-            holder.binding.trendTxt.setText("↗ +14 bậc");
-            holder.binding.trendTxt.setTextColor(0xFF10B981);
-        } else {
-            holder.binding.trendTxt.setText("↘ -10 bậc");
-            holder.binding.trendTxt.setTextColor(0xFFDC2626);
-        }
-
-        int[] avatarPool = {
-                R.drawable.img_companion_fox_avatar,
-                R.drawable.img_companion_panda_avatar,
-                R.drawable.img_companion_lion_avatar,
-                R.drawable.img_companion_cat_avatar,
-                R.drawable.img_companion_rocket_avatar
-        };
-        holder.binding.avatarImg.setImageResource(avatarPool[position % avatarPool.length]);
-
-        holder.binding.coinsBadge.setText(String.format(Locale.getDefault(), "🪙 %,d xu", user.getCoins()));
+    public static String extractInitial(String fullName) {
+        if (fullName == null || fullName.trim().isEmpty()) return "?";
+        String[] parts = fullName.trim().split("\\s+");
+        String lastWord = parts[parts.length - 1];
+        return lastWord.substring(0, 1).toUpperCase();
     }
 
     @Override

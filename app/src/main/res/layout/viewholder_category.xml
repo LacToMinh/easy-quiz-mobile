@@ -41,7 +41,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/nunito"
             android:maxLines="1"
-            android:text="10 câu hỏi · +50 XP"
+            android:text="10 câu hỏi"
             android:textColor="#64748B"
             android:textSize="11sp"
             app:layout_constraintEnd_toEndOf="parent"

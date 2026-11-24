@@ -11,8 +11,6 @@ public class SessionManager {
   private static final String KEY_TOKEN = "access_token";
   private static final String KEY_USER = "current_user";
 
-  private static final String KEY_ONBOARDING = "has_seen_onboarding";
-
   private final SharedPreferences pref;
   private final SharedPreferences.Editor editor;
   private final Gson gson;
@@ -21,15 +19,6 @@ public class SessionManager {
     pref = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     editor = pref.edit();
     gson = new Gson();
-  }
-
-  public boolean hasSeenOnboarding() {
-    return pref.getBoolean(KEY_ONBOARDING, false);
-  }
-
-  public void setSeenOnboarding(boolean seen) {
-    editor.putBoolean(KEY_ONBOARDING, seen);
-    editor.apply();
   }
 
   public void saveAuthToken(String token) {
@@ -61,26 +50,13 @@ public class SessionManager {
     }
   }
 
-  public void addCoins(int coins) {
+  public int getCurrentUserId() {
     UserModel user = getUser();
-    if (user != null) {
-      user.setCoins(user.getCoins() + coins);
-      saveUser(user);
-    }
-  }
-
-  public void incrementStreak() {
-    UserModel user = getUser();
-    if (user != null) {
-      user.setStreakDays(user.getStreakDays() + 1);
-      saveUser(user);
-    }
+    return user != null ? user.getId() : 0;
   }
 
   public void logout() {
-    boolean seenOnboarding = hasSeenOnboarding();
     editor.clear();
-    editor.putBoolean(KEY_ONBOARDING, seenOnboarding);
     editor.apply();
   }
 }

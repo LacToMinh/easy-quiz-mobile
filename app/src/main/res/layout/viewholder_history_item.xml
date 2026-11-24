@@ -113,21 +113,6 @@
                 android:textStyle="bold"
                 tools:text="✓ 9/10 đúng" />
 
-            <!-- Coins Pill -->
-            <TextView
-                android:id="@+id/coinsPill"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:background="@drawable/bg_tag_pill_coins"
-                android:fontFamily="@font/lexend"
-                android:paddingHorizontal="9dp"
-                android:paddingVertical="3.5dp"
-                android:textColor="#78350F"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                tools:text="🪙 +50 xu" />
-
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
@@ -182,7 +167,7 @@
                 android:layout_width="0dp"
                 android:layout_height="39dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_btn_pill_outline"
+                android:background="@drawable/bg_chip_filter_white"
                 android:gravity="center"
                 android:orientation="horizontal">
 
@@ -214,27 +199,14 @@
                 android:gravity="center"
                 android:orientation="horizontal">
 
-                <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:src="@drawable/ic_bolt"
-                    app:tint="@color/white" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="4dp"
                     android:fontFamily="@font/lexend"
                     android:text="Luyện lại"
                     android:textColor="@color/white"
                     android:textSize="12sp"
                     android:textStyle="bold" />
-
-                <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:src="@drawable/ic_bolt"
-                    app:tint="@color/white" />
             </LinearLayout>
 
         </LinearLayout>

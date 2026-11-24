@@ -30,7 +30,7 @@ public class MainViewModel extends AndroidViewModel {
         return categoryRepository.loadCategories();
     }
 
-    // Lấy thông tin cá nhân (Coins, Streak)
+    // Lấy thông tin cá nhân (Streak)
     public LiveData<UserModel> loadProfile() {
         return userRepository.loadProfile();
     }

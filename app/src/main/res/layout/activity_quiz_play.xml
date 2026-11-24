@@ -164,13 +164,17 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
-                    <com.google.android.material.imageview.ShapeableImageView
+                    <TextView
                         android:id="@+id/cheerAvatarImg"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/img_mascot_avatar_circle"
-                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+                        android:background="@drawable/bg_btn_add_green"
+                        android:fontFamily="@font/lexend"
+                        android:gravity="center"
+                        android:text="A"
+                        android:textColor="@color/white"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
 
                     <!-- Golden Lightning Badge -->
                     <TextView
@@ -189,10 +193,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:layout_marginEnd="8dp"
                     android:orientation="vertical"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/cheerStreakChip"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/cheerAvatarFrame"
                     app:layout_constraintTop_toTopOf="parent">
 
@@ -211,19 +214,6 @@
                             android:textColor="@color/text_on_surface"
                             android:textSize="12sp"
                             android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:background="@drawable/bg_xp_chip"
-                            android:fontFamily="@font/lexend"
-                            android:paddingHorizontal="4dp"
-                            android:paddingVertical="1dp"
-                            android:text="VIP"
-                            android:textColor="@color/on_tertiary_dark"
-                            android:textSize="8sp"
-                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <TextView
@@ -232,40 +222,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="1dp"
                         android:fontFamily="@font/nunito"
-                        android:text="Cố lên! Bạn đang làm rất tốt ✨"
+                        android:text="Cố lên! Bạn đang làm rất tốt"
                         android:textColor="@color/text_on_surface_variant"
                         android:textSize="11sp" />
-                </LinearLayout>
-
-                <!-- Streak badge on right -->
-                <LinearLayout
-                    android:id="@+id/cheerStreakChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card_pill_score"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:src="@drawable/ic_fire_streak" />
-
-                    <TextView
-                        android:id="@+id/streakCountTxt"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="4 Chuỗi"
-                        android:textColor="@color/brand_primary"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -330,23 +289,6 @@
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-
-                    <FrameLayout
-                        android:id="@+id/audioReadBtn"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:background="@drawable/bg_circle_icon_subtle"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
-
-                        <ImageView
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_volume_up"
-                            app:tint="@color/brand_primary" />
-                    </FrameLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <!-- Question Text -->
@@ -371,7 +313,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_hint_pill"
+                    android:background="@drawable/bg_timer_pill"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingHorizontal="10dp"
@@ -383,7 +325,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/lexend"
-                        android:text="💡 Gợi ý (50 xu)"
+                        android:text="💡 Gợi ý"
                         android:textColor="@color/on_tertiary_dark"
                         android:textSize="10.5sp"
                         android:textStyle="bold" />

@@ -9,7 +9,6 @@ public class LeaderboardModel implements Serializable {
         private int id;
         private String fullName;
         private String avatarUrl;
-        private int coins;
         private int streakDays;
         private int totalAttempts;
         private boolean isCurrentUser;
@@ -25,9 +24,6 @@ public class LeaderboardModel implements Serializable {
 
         public String getAvatarUrl() { return avatarUrl; }
         public void setAvatarUrl(String avatarUrl) { this.avatarUrl = avatarUrl; }
-
-        public int getCoins() { return coins; }
-        public void setCoins(int coins) { this.coins = coins; }
 
         public int getStreakDays() { return streakDays; }
         public void setStreakDays(int streakDays) { this.streakDays = streakDays; }

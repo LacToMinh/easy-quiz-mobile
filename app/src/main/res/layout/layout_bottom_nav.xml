@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottomNavWrapper"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginBottom="12dp">
+
+    <!-- Nav Card Bar -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/bottomNavCard"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="32dp"
+        app:cardElevation="6dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <!-- Tab 1: Trang chủ -->
+            <LinearLayout
+                android:id="@+id/navHomeBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/navHomeIcon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_home"
+                    app:tint="#8C9E89" />
+
+                <TextView
+                    android:id="@+id/navHomeTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/lexend"
+                    android:text="Trang chủ"
+                    android:textColor="#8C9E89"
+                    android:textSize="9.5sp" />
+
+                <View
+                    android:id="@+id/navHomeIndicator"
+                    android:layout_width="16dp"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/bg_nav_active_underline"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Tab 2: Đã luyện -->
+            <LinearLayout
+                android:id="@+id/navHistoryBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/navHistoryIcon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_history"
+                    app:tint="#8C9E89" />
+
+                <TextView
+                    android:id="@+id/navHistoryTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/lexend"
+                    android:text="Đã luyện"
+                    android:textColor="#8C9E89"
+                    android:textSize="9.5sp" />
+
+                <View
+                    android:id="@+id/navHistoryIndicator"
+                    android:layout_width="16dp"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/bg_nav_active_underline"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Spacer cho nút + ở giữa -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <!-- Tab 4: Kho đề -->
+            <LinearLayout
+                android:id="@+id/navQuizzesBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/navQuizzesIcon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_quizzes"
+                    app:tint="#8C9E89" />
+
+                <TextView
+                    android:id="@+id/navQuizzesTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/lexend"
+                    android:text="Kho đề"
+                    android:textColor="#8C9E89"
+                    android:textSize="9.5sp" />
+
+                <View
+                    android:id="@+id/navQuizzesIndicator"
+                    android:layout_width="16dp"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/bg_nav_active_underline"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Tab 5: Cá nhân -->
+            <LinearLayout
+                android:id="@+id/navProfileBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/navProfileIcon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_profile"
+                    app:tint="#8C9E89" />
+
+                <TextView
+                    android:id="@+id/navProfileTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/lexend"
+                    android:text="Cá nhân"
+                    android:textColor="#8C9E89"
+                    android:textSize="9.5sp" />
+
+                <View
+                    android:id="@+id/navProfileIndicator"
+                    android:layout_width="16dp"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/bg_nav_active_underline"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Ổ trũng cho nút + -->
+    <View
+        android:id="@+id/fabCradleSocket"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_fab_cradle_well"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Nút + tạo đề ở giữa -->
+    <FrameLayout
+        android:id="@+id/fabBtn"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:layout_marginBottom="15dp"
+        android:background="@drawable/bg_center_fab"
+        android:elevation="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_add_white" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

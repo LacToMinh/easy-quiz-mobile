@@ -16,6 +16,7 @@ public class CategoryEntity {
     public boolean isPublic;
     public int questionCount;
     public int highScore;
+    public int ownerUserId;
 
     public CategoryEntity() {}
 
@@ -29,6 +30,7 @@ public class CategoryEntity {
         entity.isPublic = model.isPublic();
         entity.questionCount = model.getQuestionCount();
         entity.highScore = model.getHighScore();
+        entity.ownerUserId = 0;
         return entity;
     }
 

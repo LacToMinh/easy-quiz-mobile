@@ -12,7 +12,6 @@ public class QuizAttemptModel implements Serializable {
     private int correctCount;
     private int wrongCount;
     private int durationSeconds;
-    private int coinsEarned;
     private boolean isPerfect;
     private String createdAt;
     private CategoryModel category;
@@ -43,9 +42,6 @@ public class QuizAttemptModel implements Serializable {
 
     public int getDurationSeconds() { return durationSeconds; }
     public void setDurationSeconds(int durationSeconds) { this.durationSeconds = durationSeconds; }
-
-    public int getCoinsEarned() { return coinsEarned; }
-    public void setCoinsEarned(int coinsEarned) { this.coinsEarned = coinsEarned; }
 
     public boolean isPerfect() { return isPerfect; }
     public void setPerfect(boolean perfect) { isPerfect = perfect; }

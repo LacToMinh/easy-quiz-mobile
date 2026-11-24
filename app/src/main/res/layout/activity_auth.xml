@@ -1,943 +1,438 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_screen_gradient"
-    android:fitsSystemWindows="true">
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/bg_screen_gradient"
+  android:fitsSystemWindows="true">
 
-    <!-- Top Organic Curved Green Header Card matching Reference Image 2 -->
-    <FrameLayout
-        android:id="@+id/curvedHeader"
+  <!-- Clean Top Navigation Bar -->
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/topBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="8dp"
+    app:layout_constraintTop_toTopOf="parent">
+
+    <com.google.android.material.card.MaterialCardView
+      android:id="@+id/backBtn"
+      android:layout_width="40dp"
+      android:layout_height="40dp"
+      app:cardBackgroundColor="@color/white"
+      app:cardCornerRadius="20dp"
+      app:cardElevation="2dp"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:strokeColor="#1A000000"
+      app:strokeWidth="1dp">
+
+      <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/brand_forest_text" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout
+      android:id="@+id/brandLayout"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent">
+
+      <FrameLayout
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@drawable/bg_nav_active_circle">
+
+        <ImageView
+          android:layout_width="16dp"
+          android:layout_height="16dp"
+          android:layout_gravity="center"
+          android:src="@drawable/ic_school_cap"
+          app:tint="@color/white" />
+      </FrameLayout>
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="@font/lexend"
+        android:text="EasyQuiz"
+        android:textColor="@color/brand_forest_text"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+      android:id="@+id/skipBtn"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:fontFamily="@font/lexend"
+      android:paddingHorizontal="10dp"
+      android:paddingVertical="8dp"
+      android:text="Bỏ qua"
+      android:textColor="#64748B"
+      android:textSize="13.5sp"
+      android:textStyle="bold"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent" />
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+  <!-- Scrollable Content on Soft Mint Canvas -->
+  <androidx.core.widget.NestedScrollView
+    android:id="@+id/contentScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:paddingTop="100dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/topBar">
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center_horizontal"
+      android:orientation="vertical"
+      android:paddingHorizontal="16dp"
+      android:paddingTop="12dp"
+      android:paddingBottom="28dp">
+
+      <!-- Welcome Title & Subtitle -->
+      <TextView
+        android:id="@+id/welcomeTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/lexend"
+        android:text="Chào mừng trở lại!"
+        android:textColor="@color/brand_forest_text"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+      <TextView
+        android:id="@+id/welcomeSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="3dp"
+        android:fontFamily="@font/nunito"
+        android:gravity="center"
+        android:text="Cùng EasyQuiz chinh phục kiến thức và tích lũy huy hiệu mỗi ngày nào!"
+        android:textColor="@color/text_on_surface_variant"
+        android:textSize="13sp" />
+
+      <!-- Segmented Pill Tab Control -->
+      <LinearLayout
+        android:id="@+id/tabContainer"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_tab_container"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="3dp">
+
+        <!-- Tab 1: Login (Active default) -->
+        <LinearLayout
+          android:id="@+id/tabLoginBtn"
+          android:layout_width="0dp"
+          android:layout_height="match_parent"
+          android:layout_weight="1"
+          android:background="@drawable/bg_btn_primary"
+          android:gravity="center"
+          android:orientation="horizontal">
+
+          <ImageView
+            android:id="@+id/tabLoginIcon"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_tab_login"
+            app:tint="@color/white" />
+
+          <TextView
+            android:id="@+id/tabLoginTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="@font/lexend"
+            android:text="Đăng nhập"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Tab 2: Register (Inactive default) -->
+        <LinearLayout
+          android:id="@+id/tabRegisterBtn"
+          android:layout_width="0dp"
+          android:layout_height="match_parent"
+          android:layout_weight="1"
+          android:background="@drawable/bg_tab_inactive"
+          android:gravity="center"
+          android:orientation="horizontal">
+
+          <ImageView
+            android:id="@+id/tabRegisterIcon"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_tab_register"
+            app:tint="@color/text_on_surface_variant" />
+
+          <TextView
+            android:id="@+id/tabRegisterTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="@font/lexend"
+            android:text="Đăng ký"
+            android:textColor="@color/text_on_surface_variant"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <!-- Main White Squircle Card Form -->
+      <com.google.android.material.card.MaterialCardView
+        android:id="@+id/formCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_curved_header_green"
-        android:elevation="4dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="24dp"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <!-- Top Navigation Bar inside Header -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/backBtn"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="16dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:strokeColor="#1A000000"
-                app:strokeWidth="1dp">
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_arrow_back"
-                    app:tint="@color/brand_forest_text" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Center Brand Wordmark -->
-            <LinearLayout
-                android:id="@+id/brandLayout"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="@+id/backBtn"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/backBtn">
-
-                <FrameLayout
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/bg_brand_square_translucent">
-
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_school_cap"
-                        app:tint="@color/white" />
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:fontFamily="@font/lexend"
-                    android:text="EasyQuiz"
-                    android:textColor="@color/white"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Trailing Skip Button -->
-            <TextView
-                android:id="@+id/skipBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:background="@drawable/bg_brand_square_translucent"
-                android:fontFamily="@font/lexend"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="8dp"
-                android:text="Bỏ qua"
-                android:textColor="@color/white"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@+id/backBtn"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/backBtn" />
-
-            <!-- Hero Mascot Stage with Aura Frame -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/mascotStage"
-                android:layout_width="134dp"
-                android:layout_height="134dp"
-                android:layout_marginTop="12dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/brandLayout">
-
-                <!-- Dashed Frame Aura -->
-                <View
-                    android:layout_width="128dp"
-                    android:layout_height="128dp"
-                    android:background="@drawable/bg_mascot_circle_border"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <!-- Mascot Avatar (2D Flat Student Vector Mascot) -->
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:id="@+id/mascotImg"
-                    android:layout_width="114dp"
-                    android:layout_height="114dp"
-                    android:elevation="3dp"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/img_student_avatar_2d"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-                    app:strokeColor="@color/white"
-                    app:strokeWidth="3.5dp" />
-
-                <!-- Top Left Badge: Level 1 (animated in Java) -->
-                <LinearLayout
-                    android:id="@+id/levelBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_level_badge"
-                    android:elevation="6dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="3.5dp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <ImageView
-                        android:layout_width="13dp"
-                        android:layout_height="13dp"
-                        android:src="@drawable/ic_kid_star" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Cấp độ 1"
-                        android:textColor="#735700"
-                        android:textSize="10.5sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Bottom Right Badge: 3-day Streak -->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_streak_pill"
-                    android:elevation="4dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="9dp"
-                    android:paddingVertical="3.5dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent">
-
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:src="@drawable/ic_fire_streak" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Chuỗi 3 ngày"
-                        android:textColor="@color/white"
-                        android:textSize="10.5sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Organic Tagline inside Header -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:fontFamily="@font/nunito"
-                android:text="EasyQuiz · Ôn thi trắc nghiệm thông minh"
-                android:textColor="#E4F5E1"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/mascotStage" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </FrameLayout>
-
-    <!-- Scrollable Content on Soft Mint Canvas -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/contentScrollView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:fillViewport="true"
-        android:overScrollMode="never"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/curvedHeader">
+        android:layout_marginTop="14dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="3dp"
+        app:strokeColor="#E3EDE0"
+        app:strokeWidth="1.2dp">
 
         <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:padding="18dp">
+
+          <!-- Field 0: Full Name (Visible only on Register) -->
+          <LinearLayout
+            android:id="@+id/fullNameGroup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
+            android:layout_marginBottom="12dp"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="28dp">
+            android:visibility="gone">
 
-            <!-- Welcome Title & Subtitle -->
             <TextView
-                android:id="@+id/welcomeTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/lexend"
-                android:text="Chào mừng trở lại! 👋"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginBottom="5dp"
+              android:fontFamily="@font/lexend"
+              android:text="Họ và tên"
+              android:textColor="@color/brand_forest_text"
+              android:textSize="12sp"
+              android:textStyle="bold" />
+
+            <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="52dp"
+              android:background="@drawable/selector_input_pill_green"
+              android:gravity="center_vertical"
+              android:orientation="horizontal"
+              android:paddingHorizontal="16dp">
+
+              <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_nav_profile"
+                app:tint="@color/text_on_surface_variant" />
+
+              <EditText
+                android:id="@+id/fullNameEdt"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:background="@null"
+                android:fontFamily="@font/nunito"
+                android:hint="Nguyễn Văn A"
+                android:inputType="textPersonName"
                 android:textColor="@color/brand_forest_text"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:textColorHint="@color/text_muted_sub"
+                android:textSize="14sp" />
+            </LinearLayout>
+          </LinearLayout>
+
+          <!-- Field 1: Email or Username -->
+          <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/lexend"
+            android:text="Email hoặc Tên đăng nhập"
+            android:textColor="@color/brand_forest_text"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+          <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/selector_input_pill_green"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+              android:layout_width="18dp"
+              android:layout_height="18dp"
+              android:src="@drawable/ic_mail_outline"
+              app:tint="@color/text_on_surface_variant" />
+
+            <EditText
+              android:id="@+id/emailEdt"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:layout_marginStart="10dp"
+              android:background="@null"
+              android:fontFamily="@font/nunito"
+              android:hint="minhanh@easyquiz.edu.vn"
+              android:inputType="textEmailAddress"
+              android:textColor="@color/brand_forest_text"
+              android:textColorHint="@color/text_muted_sub"
+              android:textSize="14sp"
+              android:textStyle="bold" />
+          </LinearLayout>
+
+          <!-- Field 2: Password with Forgot Password link -->
+          <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/welcomeSubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="3dp"
-                android:fontFamily="@font/nunito"
-                android:gravity="center"
-                android:text="Cùng EasyQuiz chinh phục kiến thức và tích lũy huy hiệu mỗi ngày nào!"
-                android:textColor="@color/text_on_surface_variant"
-                android:textSize="13sp" />
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:fontFamily="@font/lexend"
+              android:text="Mật khẩu"
+              android:textColor="@color/brand_forest_text"
+              android:textSize="12sp"
+              android:textStyle="bold" />
+          </LinearLayout>
 
-            <!-- Segmented Pill Tab Control -->
-            <LinearLayout
-                android:id="@+id/tabContainer"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_tab_container"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:padding="3dp">
+          <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/selector_input_pill_green"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
 
-                <!-- Tab 1: Login (Active default) -->
-                <LinearLayout
-                    android:id="@+id/tabLoginBtn"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_tab_active"
-                    android:gravity="center"
-                    android:orientation="horizontal">
+            <ImageView
+              android:layout_width="18dp"
+              android:layout_height="18dp"
+              android:src="@drawable/ic_lock_outline"
+              app:tint="@color/text_on_surface_variant" />
 
-                    <ImageView
-                        android:id="@+id/tabLoginIcon"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:src="@drawable/ic_tab_login"
-                        app:tint="@color/white" />
+            <EditText
+              android:id="@+id/passwordEdt"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginStart="10dp"
+              android:layout_weight="1"
+              android:background="@null"
+              android:fontFamily="@font/nunito"
+              android:hint="••••••••••••"
+              android:inputType="textPassword"
+              android:textColor="@color/brand_forest_text"
+              android:textColorHint="@color/text_muted_sub"
+              android:textSize="14sp"
+              android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/tabLoginTxt"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Đăng nhập"
-                        android:textColor="@color/white"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+            <ImageView
+              android:id="@+id/togglePasswordVisibility"
+              android:layout_width="22dp"
+              android:layout_height="22dp"
+              android:padding="2dp"
+              android:src="@drawable/ic_eye_visibility"
+              app:tint="@color/text_on_surface_variant" />
+          </LinearLayout>
 
-                <!-- Tab 2: Register (Inactive default) -->
-                <LinearLayout
-                    android:id="@+id/tabRegisterBtn"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_tab_inactive"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:id="@+id/tabRegisterIcon"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:src="@drawable/ic_tab_register"
-                        app:tint="@color/text_on_surface_variant" />
-
-                    <TextView
-                        android:id="@+id/tabRegisterTxt"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Đăng ký"
-                        android:textColor="@color/text_on_surface_variant"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Main White Squircle Card Form -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/formCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="26dp"
-                app:cardElevation="3dp"
-                app:strokeColor="#E3EDE0"
-                app:strokeWidth="1.2dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <!-- Field 0: Full Name (Visible only on Register) -->
-                    <LinearLayout
-                        android:id="@+id/fullNameGroup"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="12dp"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="5dp"
-                            android:fontFamily="@font/lexend"
-                            android:text="Họ và tên"
-                            android:textColor="@color/brand_forest_text"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="52dp"
-                            android:background="@drawable/selector_input_pill_green"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="16dp">
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:src="@drawable/ic_nav_profile"
-                                app:tint="@color/text_on_surface_variant" />
-
-                            <EditText
-                                android:id="@+id/fullNameEdt"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_marginStart="10dp"
-                                android:background="@null"
-                                android:fontFamily="@font/nunito"
-                                android:hint="Nguyễn Văn A"
-                                android:inputType="textPersonName"
-                                android:textColor="@color/brand_forest_text"
-                                android:textColorHint="@color/text_muted_sub"
-                                android:textSize="14sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- Field 1: Email or Username -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="5dp"
-                        android:fontFamily="@font/lexend"
-                        android:text="Email hoặc Tên đăng nhập"
-                        android:textColor="@color/brand_forest_text"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:background="@drawable/selector_input_pill_green"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="16dp">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_mail_outline"
-                            app:tint="@color/text_on_surface_variant" />
-
-                        <EditText
-                            android:id="@+id/emailEdt"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="10dp"
-                            android:background="@null"
-                            android:fontFamily="@font/nunito"
-                            android:hint="minhanh@easyquiz.edu.vn"
-                            android:inputType="textEmailAddress"
-                            android:textColor="@color/brand_forest_text"
-                            android:textColorHint="@color/text_muted_sub"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <!-- Field 2: Password with Forgot Password link -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="5dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/lexend"
-                            android:text="Mật khẩu"
-                            android:textColor="@color/brand_forest_text"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/forgotPasswordTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lexend"
-                            android:text="Quên mật khẩu?"
-                            android:textColor="@color/brand_primary"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:background="@drawable/selector_input_pill_green"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="16dp">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_lock_outline"
-                            app:tint="@color/text_on_surface_variant" />
-
-                        <EditText
-                            android:id="@+id/passwordEdt"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="10dp"
-                            android:layout_weight="1"
-                            android:background="@null"
-                            android:fontFamily="@font/nunito"
-                            android:hint="••••••••••••"
-                            android:inputType="textPassword"
-                            android:textColor="@color/brand_forest_text"
-                            android:textColorHint="@color/text_muted_sub"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/togglePasswordVisibility"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:padding="2dp"
-                            android:src="@drawable/ic_eye_visibility"
-                            app:tint="@color/text_on_surface_variant" />
-                    </LinearLayout>
-
-                    <!-- Field 3: Favorite Companion Avatar Strip -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:layout_marginBottom="8dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/lexend"
-                            android:text="Linh vật đồng hành yêu thích"
-                            android:textColor="@color/brand_forest_text"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_coin_badge"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="8dp"
-                            android:paddingVertical="3dp">
-
-                            <ImageView
-                                android:layout_width="13dp"
-                                android:layout_height="13dp"
-                                android:src="@drawable/ic_coin_small_gold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="3dp"
-                                android:fontFamily="@font/lexend"
-                                android:text="+50 Xu"
-                                android:textColor="@color/gold_badge_text"
-                                android:textSize="11sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- 5 Companion Buttons Grid -->
-                    <LinearLayout
-                        android:id="@+id/companionGrid"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <!-- Item 1: Fox (Selected default) -->
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/companionFox"
-                            android:layout_width="0dp"
-                            android:layout_height="62dp"
-                            android:layout_marginEnd="4dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_companion_selected">
-
-                            <TextView
-                                android:id="@+id/emojiFox"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="🦊"
-                                android:textSize="21sp"
-                                app:layout_constraintBottom_toTopOf="@+id/labelFox"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintVertical_chainStyle="packed" />
-
-                            <TextView
-                                android:id="@+id/labelFox"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/lexend"
-                                android:text="Cáo"
-                                android:textColor="@color/brand_primary"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/emojiFox" />
-
-                            <ImageView
-                                android:id="@+id/checkFox"
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:layout_margin="2dp"
-                                android:background="@drawable/bg_circle_check"
-                                android:padding="2dp"
-                                android:src="@drawable/ic_check_small"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent" />
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-
-                        <!-- Item 2: Panda -->
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/companionPanda"
-                            android:layout_width="0dp"
-                            android:layout_height="62dp"
-                            android:layout_marginHorizontal="2dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_companion_normal">
-
-                            <TextView
-                                android:id="@+id/emojiPanda"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="🐼"
-                                android:textSize="21sp"
-                                app:layout_constraintBottom_toTopOf="@+id/labelPanda"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintVertical_chainStyle="packed" />
-
-                            <TextView
-                                android:id="@+id/labelPanda"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/lexend"
-                                android:text="Gấu"
-                                android:textColor="@color/text_on_surface_variant"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/emojiPanda" />
-
-                            <ImageView
-                                android:id="@+id/checkPanda"
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:layout_margin="2dp"
-                                android:background="@drawable/bg_circle_check"
-                                android:padding="2dp"
-                                android:src="@drawable/ic_check_small"
-                                android:visibility="gone"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent" />
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-
-                        <!-- Item 3: Rocket -->
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/companionRocket"
-                            android:layout_width="0dp"
-                            android:layout_height="62dp"
-                            android:layout_marginHorizontal="2dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_companion_normal">
-
-                            <TextView
-                                android:id="@+id/emojiRocket"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="🚀"
-                                android:textSize="21sp"
-                                app:layout_constraintBottom_toTopOf="@+id/labelRocket"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintVertical_chainStyle="packed" />
-
-                            <TextView
-                                android:id="@+id/labelRocket"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/lexend"
-                                android:text="Tàu bay"
-                                android:textColor="@color/text_on_surface_variant"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/emojiRocket" />
-
-                            <ImageView
-                                android:id="@+id/checkRocket"
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:layout_margin="2dp"
-                                android:background="@drawable/bg_circle_check"
-                                android:padding="2dp"
-                                android:src="@drawable/ic_check_small"
-                                android:visibility="gone"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent" />
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-
-                        <!-- Item 4: Lion -->
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/companionLion"
-                            android:layout_width="0dp"
-                            android:layout_height="62dp"
-                            android:layout_marginHorizontal="2dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_companion_normal">
-
-                            <TextView
-                                android:id="@+id/emojiLion"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="🦁"
-                                android:textSize="21sp"
-                                app:layout_constraintBottom_toTopOf="@+id/labelLion"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintVertical_chainStyle="packed" />
-
-                            <TextView
-                                android:id="@+id/labelLion"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/lexend"
-                                android:text="Sư tử"
-                                android:textColor="@color/text_on_surface_variant"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/emojiLion" />
-
-                            <ImageView
-                                android:id="@+id/checkLion"
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:layout_margin="2dp"
-                                android:background="@drawable/bg_circle_check"
-                                android:padding="2dp"
-                                android:src="@drawable/ic_check_small"
-                                android:visibility="gone"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent" />
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-
-                        <!-- Item 5: Cat -->
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/companionCat"
-                            android:layout_width="0dp"
-                            android:layout_height="62dp"
-                            android:layout_marginStart="4dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_companion_normal">
-
-                            <TextView
-                                android:id="@+id/emojiCat"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="🐱"
-                                android:textSize="21sp"
-                                app:layout_constraintBottom_toTopOf="@+id/labelCat"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintVertical_chainStyle="packed" />
-
-                            <TextView
-                                android:id="@+id/labelCat"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/lexend"
-                                android:text="Mèo"
-                                android:textColor="@color/text_on_surface_variant"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/emojiCat" />
-
-                            <ImageView
-                                android:id="@+id/checkCat"
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:layout_margin="2dp"
-                                android:background="@drawable/bg_circle_check"
-                                android:padding="2dp"
-                                android:src="@drawable/ic_check_small"
-                                android:visibility="gone"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent" />
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-                    </LinearLayout>
-
-                    <!-- Primary Submit Button: Lush Green Gradient matching Image 2 -->
-                    <LinearLayout
-                        android:id="@+id/authActionBtn"
-                        android:layout_width="match_parent"
-                        android:layout_height="54dp"
-                        android:layout_marginTop="18dp"
-                        android:background="@drawable/bg_btn_primary"
-                        android:clickable="true"
-                        android:elevation="4dp"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/authActionTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lexend"
-                            android:text="Đăng nhập ngay"
-                            android:textColor="@color/white"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:layout_marginStart="8dp"
-                            android:src="@drawable/ic_rocket_launch"
-                            app:tint="@color/white" />
-                    </LinearLayout>
-
-
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Footer Switcher and Terms -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/switchModePrefixTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/nunito"
-                    android:text="Chưa có tài khoản? "
-                    android:textColor="@color/text_on_surface_variant"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/switchModeTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lexend"
-                    android:text="Đăng ký ngay"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+          <!-- Primary Submit Button: Lush Green Gradient matching Image 2 -->
+          <LinearLayout
+            android:id="@+id/authActionBtn"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_btn_primary"
+            android:clickable="true"
+            android:elevation="4dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="4dp"
-                android:fontFamily="@font/nunito"
-                android:gravity="center"
-                android:text="Bằng cách đăng nhập, bạn đồng ý với Điều khoản &amp; Chính sách của EasyQuiz."
-                android:textColor="@color/text_muted_sub"
-                android:textSize="11sp" />
+              android:id="@+id/authActionTxt"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:fontFamily="@font/lexend"
+              android:text="Đăng nhập ngay"
+              android:textColor="@color/white"
+              android:textSize="16sp"
+              android:textStyle="bold" />
+          </LinearLayout>
 
-            <!-- Daily Quick Achievement Banner matching Reference Image 2 -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_challenge_card"
-                android:elevation="1dp"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="12dp">
-
-                <!-- Gold Rounded Square Medal Box -->
-                <FrameLayout
-                    android:id="@+id/medalBox"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:background="@drawable/bg_challenge_medal_box"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_military_medal_filled" />
-                </FrameLayout>
-
-                <TextView
-                    android:id="@+id/challengeTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:fontFamily="@font/lexend"
-                    android:text="Thử thách hôm nay"
-                    android:textColor="@color/brand_forest_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toStartOf="@+id/challengeReward"
-                    app:layout_constraintStart_toEndOf="@+id/medalBox"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginTop="1dp"
-                    android:fontFamily="@font/nunito"
-                    android:text="Hoàn thành 1 bài trắc nghiệm nhanh"
-                    android:textColor="@color/text_on_surface_variant"
-                    android:textSize="11sp"
-                    app:layout_constraintEnd_toStartOf="@+id/challengeReward"
-                    app:layout_constraintStart_toEndOf="@+id/medalBox"
-                    app:layout_constraintTop_toBottomOf="@+id/challengeTitle" />
-
-                <!-- XP Gold Pill Chip -->
-                <TextView
-                    android:id="@+id/challengeReward"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_xp_chip"
-                    android:fontFamily="@font/lexend"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
-                    android:text="+100 XP"
-                    android:textColor="@color/on_tertiary_dark"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+      </com.google.android.material.card.MaterialCardView>
+
+      <!-- Footer Switcher and Terms -->
+      <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+          android:id="@+id/switchModePrefixTxt"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:fontFamily="@font/nunito"
+          android:text="Chưa có tài khoản? "
+          android:textColor="@color/text_on_surface_variant"
+          android:textSize="13sp" />
+
+        <TextView
+          android:id="@+id/switchModeTxt"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:fontFamily="@font/lexend"
+          android:text="Đăng ký ngay"
+          android:textColor="@color/brand_primary"
+          android:textSize="13sp"
+          android:textStyle="bold" />
+      </LinearLayout>
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/nunito"
+        android:gravity="center"
+        android:text="Bằng cách đăng nhập, bạn đồng ý với Điều khoản &amp; Chính sách của EasyQuiz."
+        android:textColor="@color/text_muted_sub"
+        android:textSize="11sp" />
+
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

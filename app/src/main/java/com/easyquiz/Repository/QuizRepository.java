@@ -26,10 +26,12 @@ import retrofit2.Response;
 
 public class QuizRepository {
     private static final String TAG = "QuizRepository";
+    private final Context appContext;
     private final QuestionDao questionDao;
     private final ApiService apiService;
 
     public QuizRepository(Context context) {
+        this.appContext = context.getApplicationContext();
         AppDatabase db = AppDatabase.getInstance(context);
         this.questionDao = db.questionDao();
         this.apiService = ApiClient.getApiService(context);
@@ -152,18 +154,16 @@ public class QuizRepository {
             int total = correctCount + wrongCount;
             if (total == 0) total = list.size() > 0 ? list.size() : 10;
             int score = (correctCount * 100) / total;
-            int coinsEarned = correctCount * 5 + (score >= 90 ? 25 : 10);
             boolean isPerfect = score == 100;
 
             AttemptDto.SubmitResponse resp = new AttemptDto.SubmitResponse(
                     "Đã hoàn thành bài thi!",
-                    101,
+                    -(int) (System.currentTimeMillis() % 1000000),
                     score,
                     total,
                     correctCount,
                     wrongCount,
                     request.getDurationSeconds(),
-                    coinsEarned,
                     isPerfect,
                     null
             );
@@ -182,30 +182,17 @@ public class QuizRepository {
                 if (response.isSuccessful() && response.body() != null) {
                     liveData.setValue(response.body());
                 } else {
-                    liveData.setValue(createFallbackAttempt());
+                    liveData.setValue(null);
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<QuizAttemptModel> call, @NonNull Throwable t) {
-                Log.w(TAG, "Lỗi tải chi tiết bài thi từ server, dùng dữ liệu fallback: " + t.getMessage());
-                liveData.setValue(createFallbackAttempt());
+                Log.w(TAG, "Lỗi tải chi tiết bài thi từ server: " + t.getMessage());
+                liveData.setValue(null);
             }
         });
         return liveData;
-    }
-
-    private QuizAttemptModel createFallbackAttempt() {
-        QuizAttemptModel attempt = new QuizAttemptModel();
-        attempt.setId(101);
-        attempt.setScore(90);
-        attempt.setTotalQuestions(10);
-        attempt.setCorrectCount(9);
-        attempt.setWrongCount(1);
-        attempt.setDurationSeconds(245);
-        attempt.setCoinsEarned(50);
-        attempt.setDetails(getDefaultQuestions(1));
-        return attempt;
     }
 
     public static List<QuestionModel> getDefaultQuestions(int categoryId) {
@@ -469,24 +456,42 @@ public class QuizRepository {
     }
 
     /**
-     * Lấy lịch sử làm bài
+     * Lấy lịch sử làm bài (kết hợp lịch sử cục bộ theo tài khoản + đồng bộ từ server)
      */
     public LiveData<List<QuizAttemptModel>> loadAttemptHistory() {
         MutableLiveData<List<QuizAttemptModel>> liveData = new MutableLiveData<>();
+        com.easyquiz.Helper.SessionManager sessionManager = new com.easyquiz.Helper.SessionManager(appContext);
+        int currentUserId = sessionManager.getCurrentUserId();
+        List<QuizAttemptModel> localAttempts = com.easyquiz.Helper.LocalHistoryHelper.getAttempts(appContext, currentUserId);
+        liveData.setValue(localAttempts);
+
+        if (!sessionManager.isLoggedIn()) {
+            return liveData;
+        }
+
         apiService.getAttemptHistory().enqueue(new Callback<List<QuizAttemptModel>>() {
             @Override
             public void onResponse(@NonNull Call<List<QuizAttemptModel>> call, @NonNull Response<List<QuizAttemptModel>> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    liveData.setValue(response.body());
-                } else {
-                    liveData.setValue(new ArrayList<>());
+                    List<QuizAttemptModel> merged = new ArrayList<>(localAttempts);
+                    java.util.HashSet<Integer> seenIds = new java.util.HashSet<>();
+                    for (QuizAttemptModel local : localAttempts) {
+                        if (local.getId() > 0) {
+                            seenIds.add(local.getId());
+                        }
+                    }
+                    for (QuizAttemptModel remote : response.body()) {
+                        if (remote.getId() <= 0 || !seenIds.contains(remote.getId())) {
+                            merged.add(remote);
+                        }
+                    }
+                    liveData.setValue(merged);
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<List<QuizAttemptModel>> call, @NonNull Throwable t) {
-                Log.e(TAG, "Lỗi tải lịch sử bài thi: " + t.getMessage());
-                liveData.setValue(new ArrayList<>());
+                Log.w(TAG, "Lỗi tải lịch sử bài thi từ server, dùng lịch sử cục bộ: " + t.getMessage());
             }
         });
         return liveData;
