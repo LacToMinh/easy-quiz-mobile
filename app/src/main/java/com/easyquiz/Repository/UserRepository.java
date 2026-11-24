@@ -66,12 +66,7 @@ public class UserRepository {
             @Override
             public void onResponse(@NonNull Call<AuthDto.AuthResponse> call, @NonNull Response<AuthDto.AuthResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    AuthDto.AuthResponse auth = response.body();
-                    if (auth.getUser() != null) {
-                        sessionManager.saveUser(auth.getUser());
-                    }
-                    sessionManager.saveAuthToken(auth.getAccessToken());
-                    liveData.setValue(auth);
+                    liveData.setValue(response.body());
                 } else if (response.code() == 400 || response.code() == 409) {
                     liveData.setValue(new AuthDto.AuthResponse("Đăng ký thất bại. Email có thể đã tồn tại hoặc mật khẩu dưới 6 ký tự!", null, null));
                 } else {

@@ -132,24 +132,31 @@ public class AuthActivity extends AppCompatActivity {
 
                 userRepository.register(email, password, fullName, "").observe(this, auth -> {
                     binding.authActionBtn.setEnabled(true);
-                    handleAuthResult(auth, "Đăng ký tài khoản thành công! 🎉", "Đăng ký thất bại!");
+                    if (auth != null && auth.getUser() != null) {
+                        Toast.makeText(AuthActivity.this, "Đăng ký thành công! Vui lòng đăng nhập.", Toast.LENGTH_SHORT).show();
+                        setAuthMode(false);
+                        binding.emailEdt.setText(email);
+                        binding.passwordEdt.requestFocus();
+                    } else {
+                        handleAuthError(auth, "Đăng ký thất bại!");
+                    }
                 });
             } else {
                 userRepository.login(email, password).observe(this, auth -> {
                     binding.authActionBtn.setEnabled(true);
-                    handleAuthResult(auth, "Đăng nhập thành công!", "Email hoặc mật khẩu không chính xác!");
+                    if (auth != null && auth.getAccessToken() != null && auth.getUser() != null) {
+                        Toast.makeText(AuthActivity.this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(AuthActivity.this, MainActivity.class));
+                        finish();
+                    } else {
+                        handleAuthError(auth, "Email hoặc mật khẩu không chính xác!");
+                    }
                 });
             }
         });
     }
 
-    private void handleAuthResult(com.easyquiz.Network.Dto.AuthDto.AuthResponse auth, String successMsg, String fallbackErr) {
-        if (auth != null && auth.getAccessToken() != null && auth.getUser() != null) {
-            Toast.makeText(AuthActivity.this, successMsg, Toast.LENGTH_SHORT).show();
-            startActivity(new Intent(AuthActivity.this, MainActivity.class));
-            finish();
-            return;
-        }
+    private void handleAuthError(com.easyquiz.Network.Dto.AuthDto.AuthResponse auth, String fallbackErr) {
         String errMsg = (auth != null && auth.getMessage() != null) ? auth.getMessage() : fallbackErr;
         if (errMsg.contains("Bỏ qua")) {
             new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
