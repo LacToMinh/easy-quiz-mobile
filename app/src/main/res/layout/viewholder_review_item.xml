@@ -53,18 +53,6 @@
                 app:layout_constraintStart_toEndOf="@+id/statusBadgeTxt"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
-                android:id="@+id/bookmarkBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:contentDescription="Bookmark"
-                android:padding="4dp"
-                android:src="@drawable/ic_kid_star"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:tint="#F59E0B" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Question Content -->

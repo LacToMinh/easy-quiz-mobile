@@ -167,7 +167,6 @@ public class QuizPlayActivity extends AppCompatActivity {
             binding.mascotCheerTxt.setText("Sắp về đích rồi! Cố gắng đạt điểm tối đa nào 🏆");
         }
 
-        updateBookmarkIcon(q.isBookmarked());
         updateOptionStyles(q.getSelectedOption());
         renderQuestionNavJumpBar();
 
@@ -277,16 +276,6 @@ public class QuizPlayActivity extends AppCompatActivity {
             }
         });
 
-        binding.bookmarkBtn.setOnClickListener(v -> {
-            if (questionList.isEmpty()) return;
-            QuestionModel q = questionList.get(currentIndex);
-            boolean newStatus = !q.isBookmarked();
-            q.setBookmarked(newStatus);
-            updateBookmarkIcon(newStatus);
-            viewModel.toggleBookmark(q.getId(), newStatus);
-            Toast.makeText(this, newStatus ? "Đã lưu câu hỏi vào Bookmark ⭐" : "Đã bỏ lưu câu hỏi", Toast.LENGTH_SHORT).show();
-        });
-
         binding.hintBtn.setOnClickListener(v -> {
             if (questionList.isEmpty()) return;
             QuestionModel q = questionList.get(currentIndex);
@@ -306,12 +295,6 @@ public class QuizPlayActivity extends AppCompatActivity {
                     .setNegativeButton("Làm tiếp", null)
                     .show();
         });
-    }
-
-    private void updateBookmarkIcon(boolean isBookmarked) {
-        binding.bookmarkIcon.setImageResource(R.drawable.ic_kid_star);
-        binding.bookmarkIcon.setImageTintList(ColorStateList.valueOf(
-                isBookmarked ? Color.parseColor("#FAC52E") : Color.parseColor("#94A3B8")));
     }
 
     private void confirmSubmit() {

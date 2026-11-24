@@ -13,7 +13,6 @@ public class QuestionModel implements Serializable {
     private int correctOption; // 0: A, 1: B, 2: C, 3: D
     private String explanation;
     private String difficulty;
-    private boolean isBookmarked;
     private int selectedOption = -1; // -1: chưa chọn
 
     public QuestionModel() {}
@@ -47,9 +46,6 @@ public class QuestionModel implements Serializable {
 
     public String getDifficulty() { return difficulty; }
     public void setDifficulty(String difficulty) { this.difficulty = difficulty; }
-
-    public boolean isBookmarked() { return isBookmarked; }
-    public void setBookmarked(boolean bookmarked) { isBookmarked = bookmarked; }
 
     public int getSelectedOption() { return selectedOption; }
     public void setSelectedOption(int selectedOption) { this.selectedOption = selectedOption; }

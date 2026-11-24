@@ -343,7 +343,6 @@ public class CreateQuizActivity extends AppCompatActivity {
             q.correctOption = src.getCorrectOption();
             q.explanation = src.getExplanation() != null ? src.getExplanation() : "Đáp án đúng.";
             q.difficulty = selectedDifficulty;
-            q.isBookmarked = false;
             qEntities.add(q);
         }
 

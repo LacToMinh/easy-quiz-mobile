@@ -36,9 +36,6 @@ public interface ApiService {
     @GET("questions")
     Call<List<QuestionModel>> getQuestionsByCategory(@Query("categoryId") int categoryId);
 
-    @POST("questions/{id}/bookmark")
-    Call<Void> toggleBookmark(@Path("id") int id);
-
     // Attempts
     @POST("attempts/submit")
     Call<AttemptDto.SubmitResponse> submitAttempt(@Body AttemptDto.SubmitRequest request);

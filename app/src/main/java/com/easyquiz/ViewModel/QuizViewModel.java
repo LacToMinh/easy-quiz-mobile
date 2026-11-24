@@ -40,9 +40,4 @@ public class QuizViewModel extends AndroidViewModel {
     public LiveData<List<QuizAttemptModel>> loadAttemptHistory() {
         return quizRepository.loadAttemptHistory();
     }
-
-    // Đánh dấu bookmark câu hỏi
-    public void toggleBookmark(int questionId, boolean newStatus) {
-        quizRepository.toggleBookmark(questionId, newStatus);
-    }
 }

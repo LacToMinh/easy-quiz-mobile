@@ -14,7 +14,7 @@ import com.easyquiz.Database.Entity.QuestionEntity;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Database(entities = {CategoryEntity.class, QuestionEntity.class}, version = 2, exportSchema = false)
+@Database(entities = {CategoryEntity.class, QuestionEntity.class}, version = 3, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
   public static final ExecutorService databaseWriteExecutor = Executors.newFixedThreadPool(4);
   private static volatile AppDatabase INSTANCE;

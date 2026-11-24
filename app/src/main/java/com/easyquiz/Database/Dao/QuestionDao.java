@@ -18,14 +18,8 @@ public interface QuestionDao {
     @Query("SELECT * FROM questions WHERE categoryId = :categoryId ORDER BY id ASC")
     List<QuestionEntity> getQuestionsByCategory(int categoryId);
 
-    @Query("SELECT * FROM questions WHERE isBookmarked = 1 ORDER BY id DESC")
-    LiveData<List<QuestionEntity>> getBookmarkedQuestionsLive();
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(List<QuestionEntity> questions);
-
-    @Query("UPDATE questions SET isBookmarked = :isBookmarked WHERE id = :questionId")
-    void updateBookmark(int questionId, boolean isBookmarked);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(QuestionEntity question);

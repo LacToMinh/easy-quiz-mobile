@@ -496,21 +496,4 @@ public class QuizRepository {
         });
         return liveData;
     }
-
-    /**
-     * Toggle bookmark câu hỏi khó
-     */
-    public void toggleBookmark(int questionId, boolean newStatus) {
-        AppDatabase.databaseWriteExecutor.execute(() -> {
-            questionDao.updateBookmark(questionId, newStatus);
-        });
-        apiService.toggleBookmark(questionId).enqueue(new Callback<Void>() {
-            @Override
-            public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {}
-            @Override
-            public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                Log.e(TAG, "Lỗi cập nhật bookmark lên server: " + t.getMessage());
-            }
-        });
-    }
 }

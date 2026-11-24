@@ -18,7 +18,6 @@ public class QuestionEntity {
     public int correctOption;
     public String explanation;
     public String difficulty;
-    public boolean isBookmarked;
 
     public QuestionEntity() {}
 
@@ -34,7 +33,6 @@ public class QuestionEntity {
         entity.correctOption = model.getCorrectOption();
         entity.explanation = model.getExplanation();
         entity.difficulty = model.getDifficulty();
-        entity.isBookmarked = model.isBookmarked();
         return entity;
     }
 
@@ -50,7 +48,6 @@ public class QuestionEntity {
         model.setCorrectOption(correctOption);
         model.setExplanation(explanation);
         model.setDifficulty(difficulty);
-        model.setBookmarked(isBookmarked);
         return model;
     }
 }
