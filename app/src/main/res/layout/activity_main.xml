@@ -95,30 +95,16 @@
               app:layout_constraintStart_toEndOf="@+id/avatarContainer"
               app:layout_constraintTop_toTopOf="parent">
 
-              <!-- Target Goal Pin (like Deliver to in Foodie) -->
-              <LinearLayout
+              <!-- Target Goal Pin -->
+              <TextView
+                android:id="@+id/subGreetingTxt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                  android:layout_width="12dp"
-                  android:layout_height="12dp"
-                  android:src="@drawable/ic_school_cap"
-                  app:tint="#D1F4C2" />
-
-                <TextView
-                  android:id="@+id/subGreetingTxt"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_marginStart="4dp"
-                  android:fontFamily="@font/lexend"
-                  android:text="Mục tiêu: Điểm 10 🎓"
-                  android:textColor="#D1F4C2"
-                  android:textSize="11sp"
-                  android:textStyle="bold" />
-              </LinearLayout>
+                android:fontFamily="@font/lexend"
+                android:text="Mục tiêu: Điểm 10"
+                android:textColor="#D1F4C2"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
               <LinearLayout
                 android:layout_width="wrap_content"
@@ -138,13 +124,6 @@
                   android:textColor="@color/white"
                   android:textSize="14.5sp"
                   android:textStyle="bold" />
-
-                <ImageView
-                  android:layout_width="14dp"
-                  android:layout_height="14dp"
-                  android:layout_marginStart="3dp"
-                  android:src="@drawable/ic_arrow_down"
-                  app:tint="@color/white" />
 
                 <TextView
                   android:id="@+id/wavingHandTxt"
@@ -321,16 +300,6 @@
             android:text="Danh mục chủ đề"
             android:textColor="@color/text_on_surface"
             android:textSize="16.5sp"
-            android:textStyle="bold" />
-
-          <TextView
-            android:id="@+id/viewAllTxt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/lexend"
-            android:text="Xem tất cả"
-            android:textColor="@color/brand_primary"
-            android:textSize="12.5sp"
             android:textStyle="bold" />
         </LinearLayout>
 
@@ -627,15 +596,6 @@
             android:textColor="@color/text_on_surface"
             android:textSize="16.5sp"
             android:textStyle="bold" />
-
-          <TextView
-            android:id="@+id/countQuizzesTxt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/lexend"
-            android:text="Tất cả bộ đề"
-            android:textColor="@color/text_muted_sub"
-            android:textSize="12sp" />
         </LinearLayout>
 
         <!-- Loading Indicator -->

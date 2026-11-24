@@ -7,8 +7,6 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.easyquiz.Helper.AnimHelper;
 import com.easyquiz.R;
 import com.easyquiz.Repository.UserRepository;
 import com.easyquiz.databinding.ActivityAuthBinding;
@@ -110,11 +108,6 @@ public class AuthActivity extends AppCompatActivity {
     }
 
     private void initTouchBounceAnimations() {
-        AnimHelper.applyTouchBounce(binding.backBtn);
-        AnimHelper.applyTouchBounce(binding.skipBtn);
-        AnimHelper.applyTouchBounce(binding.tabLoginBtn);
-        AnimHelper.applyTouchBounce(binding.tabRegisterBtn);
-        AnimHelper.applyTouchBounce(binding.authActionBtn);
     }
 
     private void initAuthAction() {

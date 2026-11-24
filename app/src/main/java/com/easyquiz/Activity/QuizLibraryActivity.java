@@ -12,7 +12,6 @@ import com.easyquiz.Adapter.QuizLibraryAdapter;
 import com.easyquiz.Database.AppDatabase;
 import com.easyquiz.Database.Entity.CategoryEntity;
 import com.easyquiz.Domain.CategoryModel;
-import com.easyquiz.Helper.AnimHelper;
 import com.easyquiz.R;
 import com.easyquiz.databinding.ActivityQuizLibraryBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -85,10 +84,6 @@ public class QuizLibraryActivity extends AppCompatActivity {
             }
         });
         binding.quizLibraryRecyclerview.setAdapter(adapter);
-
-        AnimHelper.applyTouchBounce(binding.createNewQuizBtn);
-        AnimHelper.applyTouchBounce(binding.emptyStateCreateBtn);
-        AnimHelper.applyTouchBounce(binding.backBtn);
     }
 
     private void initListeners() {

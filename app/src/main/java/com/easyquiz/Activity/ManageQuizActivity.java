@@ -414,7 +414,6 @@ public class ManageQuizActivity extends AppCompatActivity {
         });
 
         // Quick Add Question Button
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.btnAddQuestionQuick);
         binding.btnAddQuestionQuick.setOnClickListener(v -> {
             QuestionEntity newQ = new QuestionEntity();
             newQ.id = 0;
@@ -423,7 +422,6 @@ public class ManageQuizActivity extends AppCompatActivity {
         });
 
         // Unified 5-Tab Floating Bottom Navigation Bar
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.playQuizNowBtn);
         com.easyquiz.Helper.BottomNavHelper.setup(this, binding.bottomNav, com.easyquiz.Helper.BottomNavHelper.Tab.QUIZZES);
     }
 

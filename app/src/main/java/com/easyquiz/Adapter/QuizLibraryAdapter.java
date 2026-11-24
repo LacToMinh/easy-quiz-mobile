@@ -9,7 +9,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.easyquiz.Domain.CategoryModel;
-import com.easyquiz.Helper.AnimHelper;
 import com.easyquiz.R;
 import com.easyquiz.databinding.ViewholderQuizLibraryItemBinding;
 
@@ -99,9 +98,6 @@ public class QuizLibraryAdapter extends RecyclerView.Adapter<QuizLibraryAdapter.
         holder.binding.quizTimeTagTxt.setText("Đã lưu trong kho đề");
 
         // Click listeners
-        AnimHelper.applyTouchBounce(holder.binding.btnPlayQuiz);
-        AnimHelper.applyTouchBounce(holder.binding.btnDeleteQuiz);
-        AnimHelper.applyTouchBounce(holder.binding.quizCardContainer);
 
         holder.binding.btnPlayQuiz.setOnClickListener(v -> {
             if (listener != null) listener.onPlayQuiz(item);

@@ -44,7 +44,7 @@
             android:gravity="center"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/rightControls"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/closeBtn"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -67,48 +67,6 @@
                 android:max="10"
                 android:progress="1"
                 android:progressDrawable="@drawable/bg_quiz_progress_gradient" />
-        </LinearLayout>
-
-        <!-- Right Controls: Timer Pill -->
-        <LinearLayout
-            android:id="@+id/rightControls"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <!-- Timer Chip Pill -->
-            <LinearLayout
-                android:id="@+id/timerBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_timer_pill"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="9dp"
-                android:paddingVertical="5dp">
-
-                <ImageView
-                    android:layout_width="13dp"
-                    android:layout_height="13dp"
-                    android:src="@drawable/ic_timer_round"
-                    app:tint="@color/on_tertiary_dark" />
-
-                <TextView
-                    android:id="@+id/timerTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:fontFamily="@font/lexend"
-                    android:text="10:00"
-                    android:textColor="@color/on_tertiary_dark"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

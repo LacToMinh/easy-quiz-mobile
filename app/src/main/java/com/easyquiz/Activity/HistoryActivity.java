@@ -14,7 +14,6 @@ import com.easyquiz.Domain.CategoryModel;
 import com.easyquiz.Domain.QuestionModel;
 import com.easyquiz.Domain.QuizAttemptModel;
 import com.easyquiz.Domain.UserModel;
-import com.easyquiz.Helper.AnimHelper;
 import com.easyquiz.Helper.SessionManager;
 import com.easyquiz.R;
 import com.easyquiz.ViewModel.QuizViewModel;
@@ -49,10 +48,6 @@ public class HistoryActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        AnimHelper.applyTouchBounce(binding.backBtn);
-        AnimHelper.applyTouchBounce(binding.statsHeroCard);
-        AnimHelper.applyTouchBounce(binding.filterAllBtn);
-        AnimHelper.applyTouchBounce(binding.filterHighScoreBtn);
 
         binding.backBtn.setOnClickListener(v -> finish());
 

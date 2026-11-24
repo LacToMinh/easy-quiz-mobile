@@ -219,16 +219,6 @@
                             android:textColor="#1E1B18"
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/quickPasteBtn"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lexend"
-                            android:text="Dán mẫu"
-                            android:textColor="#2563EB"
-                            android:textSize="11.5sp"
-                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <LinearLayout

@@ -37,13 +37,13 @@
             android:id="@+id/subTitleTxt"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="3dp"
             android:ellipsize="end"
-            android:fontFamily="@font/nunito"
+            android:fontFamily="@font/lexend"
             android:maxLines="1"
             android:text="10 câu hỏi"
-            android:textColor="#64748B"
-            android:textSize="11sp"
+            android:textColor="#334155"
+            android:textSize="11.5sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/titleTxt" />
@@ -77,68 +77,22 @@
                 android:src="@drawable/img_3d_thumb_java" />
         </FrameLayout>
 
-        <!-- 3. Bottom Row: Stats/Meta on Left (Calories/Time style) + Lime Green (+) Button on Right -->
-        <LinearLayout
-            android:id="@+id/metaContainer"
+        <!-- 3. Bottom Row: High Score on Left + Lime Green (+) Button on Right -->
+        <TextView
+            android:id="@+id/metaScoreTxt"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:orientation="vertical"
+            android:layout_marginEnd="8dp"
+            android:fontFamily="@font/lexend"
+            android:text="95 điểm"
+            android:textColor="#1E293B"
+            android:textSize="12sp"
+            android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/btnQuickStart"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/heroContainer">
-
-            <!-- Meta Row 1: Flame Icon + High Score (e.g. 550 Calories style) -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🔥"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:id="@+id/metaScoreTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="3dp"
-                    android:fontFamily="@font/lexend"
-                    android:text="95 điểm"
-                    android:textColor="#1E293B"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Meta Row 2: Clock Icon + Time (e.g. 12 min style) -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="⏱"
-                    android:textSize="10.5sp" />
-
-                <TextView
-                    android:id="@+id/metaTimeTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="3dp"
-                    android:fontFamily="@font/nunito"
-                    android:text="15 phút"
-                    android:textColor="#64748B"
-                    android:textSize="10.5sp" />
-            </LinearLayout>
-        </LinearLayout>
+            app:layout_constraintTop_toBottomOf="@+id/heroContainer" />
 
         <!-- Vivid Lime Green Action Button (+) exactly matching Foodie Image 2 -->
         <FrameLayout

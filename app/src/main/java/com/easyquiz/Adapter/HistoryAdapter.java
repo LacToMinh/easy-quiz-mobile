@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.easyquiz.Domain.CategoryModel;
 import com.easyquiz.Domain.QuizAttemptModel;
-import com.easyquiz.Helper.AnimHelper;
 import com.easyquiz.R;
 import com.easyquiz.databinding.ViewholderHistoryItemBinding;
 
@@ -64,8 +63,6 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
         public ViewHolder(ViewholderHistoryItemBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            AnimHelper.applyTouchBounce(binding.reviewBtn);
-            AnimHelper.applyTouchBounce(binding.retakeBtn);
         }
 
         public void bind(QuizAttemptModel model) {

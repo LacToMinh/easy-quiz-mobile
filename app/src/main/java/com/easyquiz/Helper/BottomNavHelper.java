@@ -35,12 +35,6 @@ public class BottomNavHelper {
         applyTabState(nav.navQuizzesIcon, nav.navQuizzesTxt, nav.navQuizzesIndicator, activeTab == Tab.QUIZZES, activeColor, inactiveColor);
         applyTabState(nav.navProfileIcon, nav.navProfileTxt, nav.navProfileIndicator, activeTab == Tab.PROFILE, activeColor, inactiveColor);
 
-        AnimHelper.applyTouchBounce(nav.navHomeBtn);
-        AnimHelper.applyTouchBounce(nav.navHistoryBtn);
-        AnimHelper.applyTouchBounce(nav.fabBtn);
-        AnimHelper.applyTouchBounce(nav.navQuizzesBtn);
-        AnimHelper.applyTouchBounce(nav.navProfileBtn);
-
         nav.navHomeBtn.setOnClickListener(v -> {
             if (activeTab == Tab.HOME) return;
             Intent intent = new Intent(activity, MainActivity.class);

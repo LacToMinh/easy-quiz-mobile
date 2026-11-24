@@ -124,25 +124,12 @@ public class MainActivity extends AppCompatActivity {
 
     private void initNavigation() {
         // Áp dụng hiệu ứng nảy đàn hồi (Touch bounce) cực mượt cho các nút & thẻ chính
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.dailyGoalCard);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.resumeLearningBtn);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.headerAvatarImg);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterAll);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterCode);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterLang);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterGeneral);
-        com.easyquiz.Helper.AnimHelper.applyTouchBounce(binding.filterScience);
 
         com.easyquiz.Helper.BottomNavHelper.setup(this, binding.bottomNav, com.easyquiz.Helper.BottomNavHelper.Tab.HOME);
 
         // Header Avatar -> Mở màn hình Profile cá nhân
         binding.headerAvatarImg.setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, ProfileActivity.class));
-        });
-
-        binding.viewAllTxt.setOnClickListener(v -> {
-            selectFilterChip("all");
-            binding.searchEdt.setText("");
         });
     }
 

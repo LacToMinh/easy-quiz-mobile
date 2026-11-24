@@ -16,7 +16,6 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.easyquiz.Domain.CategoryModel;
 import com.easyquiz.Domain.QuestionModel;
-import com.easyquiz.Helper.CountDownHelper;
 import com.easyquiz.Network.Dto.AttemptDto;
 import com.easyquiz.R;
 import com.easyquiz.ViewModel.QuizViewModel;
@@ -30,7 +29,6 @@ import java.util.List;
 public class QuizPlayActivity extends AppCompatActivity {
     private ActivityQuizPlayBinding binding;
     private QuizViewModel viewModel;
-    private CountDownHelper countDownHelper;
 
     private CategoryModel category;
     private final List<QuestionModel> questionList = new ArrayList<>();
@@ -45,7 +43,6 @@ public class QuizPlayActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         viewModel = new ViewModelProvider(this).get(QuizViewModel.class);
-        countDownHelper = new CountDownHelper();
         startTimeMillis = System.currentTimeMillis();
 
         category = (CategoryModel) getIntent().getSerializableExtra("category");
@@ -73,7 +70,6 @@ public class QuizPlayActivity extends AppCompatActivity {
 
         setupListeners();
         loadQuestions();
-        startTimer();
     }
 
     private void loadQuestions() {
@@ -88,22 +84,6 @@ public class QuizPlayActivity extends AppCompatActivity {
                 showQuestion(0);
             } else {
                 binding.questionTxt.setText("Chưa có câu hỏi cho danh mục này.");
-            }
-        });
-    }
-
-    private void startTimer() {
-        // Đếm ngược 10 phút (600.000 ms)
-        countDownHelper.start(600000, 1000, new CountDownHelper.TimerListener() {
-            @Override
-            public void onTick(long millisUntilFinished, String formattedTime) {
-                binding.timerTxt.setText(formattedTime);
-            }
-
-            @Override
-            public void onFinish() {
-                Toast.makeText(QuizPlayActivity.this, "Đã hết thời gian làm bài!", Toast.LENGTH_SHORT).show();
-                submitQuiz();
             }
         });
     }
@@ -317,7 +297,6 @@ public class QuizPlayActivity extends AppCompatActivity {
     }
 
     private void submitQuiz() {
-        countDownHelper.cancel();
         totalDurationSeconds = (int) ((System.currentTimeMillis() - startTimeMillis) / 1000);
 
         List<AttemptDto.AnswerItem> answers = new ArrayList<>();
@@ -380,13 +359,5 @@ public class QuizPlayActivity extends AppCompatActivity {
 
     private int dpToPx(int dp) {
         return (int) (dp * getResources().getDisplayMetrics().density);
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        if (countDownHelper != null) {
-            countDownHelper.cancel();
-        }
     }
 }

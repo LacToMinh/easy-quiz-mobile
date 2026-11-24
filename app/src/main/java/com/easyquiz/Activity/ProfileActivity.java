@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModelProvider;
 import com.easyquiz.Adapter.LeaderboardAdapter;
 import com.easyquiz.Domain.QuizAttemptModel;
 import com.easyquiz.Domain.UserModel;
-import com.easyquiz.Helper.AnimHelper;
 import com.easyquiz.Helper.BottomNavHelper;
 import com.easyquiz.Helper.SessionManager;
 import com.easyquiz.ViewModel.QuizViewModel;
@@ -54,9 +53,6 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void initTouchEffects() {
-        AnimHelper.applyTouchBounce(binding.backBtn);
-        AnimHelper.applyTouchBounce(binding.logoutHeaderBtn);
-        AnimHelper.applyTouchBounce(binding.actionLeaderboardBtn);
     }
 
     private void initNavigation() {
