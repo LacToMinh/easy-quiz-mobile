@@ -46,12 +46,65 @@ public class LeaderboardActivity extends AppCompatActivity {
 
         viewModel.loadLeaderboard().observe(this, model -> {
             if (model != null && model.getTop3() != null) {
-                bindTop3(model.getTop3());
-                if (model.getOthers() != null) {
-                    adapter.updateList(model.getOthers());
-                }
+                List<LeaderboardModel.RankUser> allUsers = collectAllUsers(model);
+                mergeLocalAttemptsAndSort(allUsers);
+                renderRankedUsers(allUsers);
             }
         });
+    }
+
+    private List<LeaderboardModel.RankUser> collectAllUsers(LeaderboardModel model) {
+        List<LeaderboardModel.RankUser> list = new ArrayList<>();
+        LeaderboardModel.Top3 top3 = model.getTop3();
+        if (top3 != null) {
+            if (top3.getRank1() != null) list.add(top3.getRank1());
+            if (top3.getRank2() != null) list.add(top3.getRank2());
+            if (top3.getRank3() != null) list.add(top3.getRank3());
+        }
+        if (model.getOthers() != null) {
+            list.addAll(model.getOthers());
+        }
+        return list;
+    }
+
+    private void mergeLocalAttemptsAndSort(List<LeaderboardModel.RankUser> users) {
+        for (LeaderboardModel.RankUser u : users) {
+            if (u.getId() <= 0) continue;
+            List<com.easyquiz.Domain.QuizAttemptModel> localAttempts =
+                    com.easyquiz.Helper.LocalHistoryHelper.getAttempts(this, u.getId());
+            int localOnlyCount = 0;
+            for (com.easyquiz.Domain.QuizAttemptModel attempt : localAttempts) {
+                // Chỉ cộng thêm các lượt thi cục bộ (đề tự tạo hoặc offline, id <= 0) để không đếm trùng với PostgreSQL
+                if (attempt.getId() <= 0) {
+                    localOnlyCount++;
+                }
+            }
+            u.setTotalAttempts(u.getTotalAttempts() + localOnlyCount);
+        }
+
+        users.sort((a, b) -> {
+            int cmp = Integer.compare(b.getTotalAttempts(), a.getTotalAttempts());
+            if (cmp != 0) return cmp;
+            return Integer.compare(a.getId(), b.getId());
+        });
+
+        for (int i = 0; i < users.size(); i++) {
+            users.get(i).setRank(i + 1);
+        }
+    }
+
+    private void renderRankedUsers(List<LeaderboardModel.RankUser> users) {
+        if (users.isEmpty()) return;
+        LeaderboardModel.Top3 top3 = new LeaderboardModel.Top3();
+        if (users.size() >= 1) top3.setRank1(users.get(0));
+        if (users.size() >= 2) top3.setRank2(users.get(1));
+        if (users.size() >= 3) top3.setRank3(users.get(2));
+        bindTop3(top3);
+
+        List<LeaderboardModel.RankUser> others = users.size() > 3
+                ? new ArrayList<>(users.subList(3, users.size()))
+                : new ArrayList<>();
+        adapter.updateList(others);
     }
 
     private void bindFallbackData() {
