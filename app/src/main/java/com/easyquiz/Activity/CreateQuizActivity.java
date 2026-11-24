@@ -47,15 +47,14 @@ public class CreateQuizActivity extends AppCompatActivity {
   private int questionCount = 10;
   private String selectedDifficulty = "Vừa";
   private int previewIndex = 0;
+  private final ActivityResultLauncher<String[]> documentPickerLauncher =
+   registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+     if (uri != null) {
+       importWordFileFromUri(uri);
+     }
+   });
   private MethodMode currentMethod = MethodMode.AI;
   private int manualCorrectOption = 0;
-
-  private final ActivityResultLauncher<String[]> documentPickerLauncher =
-      registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
-        if (uri != null) {
-          importWordFileFromUri(uri);
-        }
-      });
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -209,9 +208,9 @@ public class CreateQuizActivity extends AppCompatActivity {
 
   private void showWordPickerDialog() {
     documentPickerLauncher.launch(new String[]{
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        "text/plain",
-        "*/*"
+     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "text/plain",
+     "*/*"
     });
   }
 
@@ -224,23 +223,22 @@ public class CreateQuizActivity extends AppCompatActivity {
         runOnUiThread(() -> {
           if (parsed.isEmpty()) {
             new MaterialAlertDialogBuilder(this)
-                .setTitle("Không tìm thấy câu hỏi hợp lệ")
-                .setMessage("Tệp \"" + fileName + "\" chưa đúng định dạng mẫu.\n\nVui lòng soạn theo cấu trúc:\n"
-                    + "Câu 1: Nội dung câu hỏi...\n"
-                    + "A. Đáp án A\n"
-                    + "B. Đáp án B\n"
-                    + "C. Đáp án C\n"
-                    + "D. Đáp án D\n"
-                    + "Đáp án: A\n"
-                    + "Giải thích: ...")
-                .setPositiveButton("Đã hiểu", null)
-                .show();
+             .setTitle("Không tìm thấy câu hỏi hợp lệ")
+             .setMessage("Tệp \"" + fileName + "\" chưa đúng định dạng mẫu.\n\nVui lòng soạn theo cấu trúc:\n"
+              + "Câu 1: Nội dung câu hỏi...\n"
+              + "A. Đáp án A\n"
+              + "B. Đáp án B\n"
+              + "C. Đáp án C\n"
+              + "D. Đáp án D\n"
+              + "Đáp án: A\n"
+              + "Giải thích: ...")
+             .setPositiveButton("Đã hiểu", null)
+             .show();
             return;
           }
           generatedQuestions.clear();
           generatedQuestions.addAll(parsed);
           binding.wordFileNameTxt.setText(fileName);
-          binding.wordFileSubtitleTxt.setText("Đã trích xuất " + parsed.size() + " câu từ tệp trên máy");
           binding.wordStatusBadge.setText("Đã nạp " + parsed.size() + " câu");
           showPreviewList();
           Toast.makeText(this, "Đã nạp " + parsed.size() + " câu từ " + fileName, Toast.LENGTH_SHORT).show();
@@ -255,15 +253,12 @@ public class CreateQuizActivity extends AppCompatActivity {
     generatedQuestions.clear();
     if ("toeic".equals(type)) {
       binding.wordFileNameTxt.setText("De_Thi_TOEIC_Part5_Tu_Vung.docx");
-      binding.wordFileSubtitleTxt.setText("Đã trích xuất 5 câu ngữ pháp & từ vựng");
       populateToeicSample();
     } else if ("network".equals(type)) {
       binding.wordFileNameTxt.setText("Kien_Thuc_Mang_May_Tinh_OSI.docx");
-      binding.wordFileSubtitleTxt.setText("Đã trích xuất 5 câu mạng máy tính & OSI");
       populateNetworkSample();
     } else {
       binding.wordFileNameTxt.setText("Bai_Tap_Toan_Cao_Cap_Giai_Tich.docx");
-      binding.wordFileSubtitleTxt.setText("Đã trích xuất 5 câu giải tích & ma trận");
       populateMathSample();
     }
     binding.wordStatusBadge.setText("Đã nạp " + generatedQuestions.size() + " câu");

@@ -55,7 +55,6 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
         String name = item.getName() != null ? item.getName() : "Bộ đề thi";
         String nameLower = name.toLowerCase();
         int count = item.getQuestionCount() > 0 ? item.getQuestionCount() : 10;
-        int highScore = item.getHighScore();
 
         // 1. Text setup (Foodie For-You Card style)
         holder.binding.titleTxt.setText(name);
@@ -109,13 +108,6 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
         holder.binding.subTitleTxt.setText(subtitleText);
         holder.binding.hero3dImg.setImageResource(heroImgRes);
         holder.binding.ambientGlowView.setBackgroundTintList(ColorStateList.valueOf(glowColor));
-
-        // Bottom Stats Meta
-        if (highScore > 0) {
-            holder.binding.metaScoreTxt.setText(highScore + " điểm");
-        } else {
-            holder.binding.metaScoreTxt.setText("Chưa thi");
-        }
 
         holder.binding.cardContainer.setOnClickListener(v -> {
             if (listener != null) {

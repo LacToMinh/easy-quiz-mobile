@@ -480,16 +480,6 @@
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
 
-                        <TextView
-                            android:id="@+id/wordFileSubtitleTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:fontFamily="@font/nunito"
-                            android:text="Tự động tách câu hỏi và 4 đáp án A, B, C, D"
-                            android:textColor="#64748B"
-                            android:textSize="11sp" />
-
                         <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/browseFileBtn"
                             android:layout_width="wrap_content"
