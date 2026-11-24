@@ -47,14 +47,15 @@ public class CreateQuizActivity extends AppCompatActivity {
   private int questionCount = 10;
   private String selectedDifficulty = "Vừa";
   private int previewIndex = 0;
-  private final ActivityResultLauncher<String[]> documentPickerLauncher =
-   registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
-     if (uri != null) {
-       importWordFileFromUri(uri);
-     }
-   });
   private MethodMode currentMethod = MethodMode.AI;
   private int manualCorrectOption = 0;
+
+  private final ActivityResultLauncher<String[]> documentPickerLauncher = registerForActivityResult(
+      new ActivityResultContracts.OpenDocument(), uri -> {
+        if (uri != null) {
+          importWordFileFromUri(uri);
+        }
+      });
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -73,13 +74,14 @@ public class CreateQuizActivity extends AppCompatActivity {
     binding.backBtn.setOnClickListener(v -> finish());
 
     binding.helpPill.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
-     .setTitle("Hướng dẫn tạo bộ đề")
-     .setMessage("1. Tạo bằng AI: Nhập chủ đề hoặc dán nội dung bài học, chọn số câu và độ khó rồi bấm Tạo câu hỏi.\n\n"
-      + "2. Nhập Word: Chọn tệp .docx mẫu để trích xuất nhanh danh sách câu hỏi.\n\n"
-      + "3. Thủ công: Tự nhập tên bộ đề, câu hỏi và 4 đáp án A, B, C, D.\n\n"
-      + "Sau khi xem trước và chỉnh sửa (nếu cần), bấm Lưu bộ đề để lưu vào máy.")
-     .setPositiveButton("Đã hiểu", null)
-     .show());
+        .setTitle("Hướng dẫn tạo bộ đề")
+        .setMessage(
+            "1. Tạo bằng AI: Nhập chủ đề hoặc dán nội dung bài học, chọn số câu và độ khó rồi bấm Tạo câu hỏi.\n\n"
+                + "2. Nhập Word: Chọn tệp .docx mẫu để trích xuất nhanh danh sách câu hỏi.\n\n"
+                + "3. Thủ công: Tự nhập tên bộ đề, câu hỏi và 4 đáp án A, B, C, D.\n\n"
+                + "Sau khi xem trước và chỉnh sửa (nếu cần), bấm Lưu bộ đề để lưu vào máy.")
+        .setPositiveButton("Đã hiểu", null)
+        .show());
 
     // Chuyển đổi 3 phương thức
     binding.methodAiCard.setOnClickListener(v -> selectMethod(MethodMode.AI));
@@ -177,40 +179,45 @@ public class CreateQuizActivity extends AppCompatActivity {
     }
 
     AlertDialog loading = new MaterialAlertDialogBuilder(this)
-     .setTitle("Đang tạo câu hỏi...")
-     .setMessage("Đang xử lý " + questionCount + " câu hỏi cho chủ đề: " + topic)
-     .setCancelable(false)
-     .show();
+        .setTitle("Đang tạo câu hỏi...")
+        .setMessage("Đang xử lý " + questionCount + " câu hỏi cho chủ đề: " + topic)
+        .setCancelable(false)
+        .show();
 
     AiQuizDto.GenerateRequest req = new AiQuizDto.GenerateRequest(topic, questionCount, selectedDifficulty);
     ApiClient.getApiService(this).generateAiQuiz(req).enqueue(new Callback<AiQuizDto.GenerateResponse>() {
       @Override
       public void onResponse(Call<AiQuizDto.GenerateResponse> call, Response<AiQuizDto.GenerateResponse> response) {
-        if (!isFinishing() && !isDestroyed()) loading.dismiss();
+        if (!isFinishing() && !isDestroyed())
+          loading.dismiss();
         if (response.isSuccessful() && response.body() != null
-         && response.body().getQuestions() != null && !response.body().getQuestions().isEmpty()) {
+            && response.body().getQuestions() != null && !response.body().getQuestions().isEmpty()) {
           generatedQuestions.clear();
           generatedQuestions.addAll(response.body().getQuestions());
           showPreviewList();
-          Toast.makeText(CreateQuizActivity.this, "Đã tạo xong " + generatedQuestions.size() + " câu hỏi", Toast.LENGTH_SHORT).show();
+          Toast.makeText(CreateQuizActivity.this, "Đã tạo xong " + generatedQuestions.size() + " câu hỏi",
+              Toast.LENGTH_SHORT).show();
         } else {
-          Toast.makeText(CreateQuizActivity.this, "Máy chủ AI không trả về câu hỏi. Vui lòng thử lại.", Toast.LENGTH_SHORT).show();
+          Toast.makeText(CreateQuizActivity.this, "Máy chủ AI không trả về câu hỏi. Vui lòng thử lại.",
+              Toast.LENGTH_SHORT).show();
         }
       }
 
       @Override
       public void onFailure(Call<AiQuizDto.GenerateResponse> call, Throwable t) {
-        if (!isFinishing() && !isDestroyed()) loading.dismiss();
-        Toast.makeText(CreateQuizActivity.this, "Không thể kết nối máy chủ AI. Vui lòng kiểm tra mạng và thử lại.", Toast.LENGTH_SHORT).show();
+        if (!isFinishing() && !isDestroyed())
+          loading.dismiss();
+        Toast.makeText(CreateQuizActivity.this, "Không thể kết nối máy chủ AI. Vui lòng kiểm tra mạng và thử lại.",
+            Toast.LENGTH_SHORT).show();
       }
     });
   }
 
   private void showWordPickerDialog() {
-    documentPickerLauncher.launch(new String[]{
-     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-     "text/plain",
-     "*/*"
+    documentPickerLauncher.launch(new String[] {
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "text/plain",
+        "*/*"
     });
   }
 
@@ -223,17 +230,17 @@ public class CreateQuizActivity extends AppCompatActivity {
         runOnUiThread(() -> {
           if (parsed.isEmpty()) {
             new MaterialAlertDialogBuilder(this)
-             .setTitle("Không tìm thấy câu hỏi hợp lệ")
-             .setMessage("Tệp \"" + fileName + "\" chưa đúng định dạng mẫu.\n\nVui lòng soạn theo cấu trúc:\n"
-              + "Câu 1: Nội dung câu hỏi...\n"
-              + "A. Đáp án A\n"
-              + "B. Đáp án B\n"
-              + "C. Đáp án C\n"
-              + "D. Đáp án D\n"
-              + "Đáp án: A\n"
-              + "Giải thích: ...")
-             .setPositiveButton("Đã hiểu", null)
-             .show();
+                .setTitle("Không tìm thấy câu hỏi hợp lệ")
+                .setMessage("Tệp \"" + fileName + "\" chưa đúng định dạng mẫu.\n\nVui lòng soạn theo cấu trúc:\n"
+                    + "Câu 1: Nội dung câu hỏi...\n"
+                    + "A. Đáp án A\n"
+                    + "B. Đáp án B\n"
+                    + "C. Đáp án C\n"
+                    + "D. Đáp án D\n"
+                    + "Đáp án: A\n"
+                    + "Giải thích: ...")
+                .setPositiveButton("Đã hiểu", null)
+                .show();
             return;
           }
           generatedQuestions.clear();
@@ -244,7 +251,9 @@ public class CreateQuizActivity extends AppCompatActivity {
           Toast.makeText(this, "Đã nạp " + parsed.size() + " câu từ " + fileName, Toast.LENGTH_SHORT).show();
         });
       } catch (Exception e) {
-        runOnUiThread(() -> Toast.makeText(this, "Không thể đọc tệp " + fileName + ". Vui lòng chọn tệp .docx hoặc .txt!", Toast.LENGTH_LONG).show());
+        runOnUiThread(() -> Toast
+            .makeText(this, "Không thể đọc tệp " + fileName + ". Vui lòng chọn tệp .docx hoặc .txt!", Toast.LENGTH_LONG)
+            .show());
       }
     });
   }
@@ -292,8 +301,10 @@ public class CreateQuizActivity extends AppCompatActivity {
         Toast.makeText(this, "Vui lòng nhập ít nhất phương án A và B", Toast.LENGTH_SHORT).show();
         return;
       }
-      if (optC.isEmpty()) optC = "Phương án C";
-      if (optD.isEmpty()) optD = "Phương án D";
+      if (optC.isEmpty())
+        optC = "Phương án C";
+      if (optD.isEmpty())
+        optD = "Phương án D";
 
       QuestionModel q = new QuestionModel();
       q.setContent(qText);
@@ -321,18 +332,19 @@ public class CreateQuizActivity extends AppCompatActivity {
     });
 
     binding.clearManualQuestionsBtn.setOnClickListener(v -> {
-      if (generatedQuestions.isEmpty()) return;
+      if (generatedQuestions.isEmpty())
+        return;
       new MaterialAlertDialogBuilder(this)
-       .setTitle("Xóa toàn bộ câu đã soạn?")
-       .setMessage("Thao tác này sẽ xóa " + generatedQuestions.size() + " câu hỏi hiện có.")
-       .setPositiveButton("Xóa hết", (d, w) -> {
-         generatedQuestions.clear();
-         previewIndex = 0;
-         binding.manualQuestionsCountBadge.setText("0 câu");
-         updateEmptyPreviewState();
-       })
-       .setNegativeButton("Hủy", null)
-       .show();
+          .setTitle("Xóa toàn bộ câu đã soạn?")
+          .setMessage("Thao tác này sẽ xóa " + generatedQuestions.size() + " câu hỏi hiện có.")
+          .setPositiveButton("Xóa hết", (d, w) -> {
+            generatedQuestions.clear();
+            previewIndex = 0;
+            binding.manualQuestionsCountBadge.setText("0 câu");
+            updateEmptyPreviewState();
+          })
+          .setNegativeButton("Hủy", null)
+          .show();
     });
   }
 
@@ -357,7 +369,7 @@ public class CreateQuizActivity extends AppCompatActivity {
     int catId = 100 + (int) (System.currentTimeMillis() % 1000);
     int totalQ = generatedQuestions.size();
     String sourceLabel = currentMethod == MethodMode.MANUAL ? "Thủ công"
-     : (currentMethod == MethodMode.WORD ? "tệp Word" : "AI");
+        : (currentMethod == MethodMode.WORD ? "tệp Word" : "AI");
 
     CategoryEntity cat = new CategoryEntity();
     cat.id = catId;
@@ -394,23 +406,24 @@ public class CreateQuizActivity extends AppCompatActivity {
       db.questionDao().insertAll(qEntities);
     });
 
-    CategoryModel createdModel = new CategoryModel(catId, title, cat.description, cat.iconName, cat.colorHex, totalQ, 0);
+    CategoryModel createdModel = new CategoryModel(catId, title, cat.description, cat.iconName, cat.colorHex, totalQ,
+        0);
     new MaterialAlertDialogBuilder(this)
-     .setTitle("Lưu bộ đề thành công")
-     .setMessage("Bộ đề '" + title + "' (" + totalQ + " câu hỏi) đã được lưu vào Kho đề.")
-     .setCancelable(false)
-     .setPositiveButton("Vào thi ngay", (d, w) -> {
-       Intent intent = new Intent(this, QuizPlayActivity.class);
-       intent.putExtra("category", createdModel);
-       startActivity(intent);
-       finish();
-     })
-     .setNeutralButton("Xem Kho đề", (d, w) -> {
-       startActivity(new Intent(this, QuizLibraryActivity.class));
-       finish();
-     })
-     .setNegativeButton("Đóng", (d, w) -> finish())
-     .show();
+        .setTitle("Lưu bộ đề thành công")
+        .setMessage("Bộ đề '" + title + "' (" + totalQ + " câu hỏi) đã được lưu vào Kho đề.")
+        .setCancelable(false)
+        .setPositiveButton("Vào thi ngay", (d, w) -> {
+          Intent intent = new Intent(this, QuizPlayActivity.class);
+          intent.putExtra("category", createdModel);
+          startActivity(intent);
+          finish();
+        })
+        .setNeutralButton("Xem Kho đề", (d, w) -> {
+          startActivity(new Intent(this, QuizLibraryActivity.class));
+          finish();
+        })
+        .setNegativeButton("Đóng", (d, w) -> finish())
+        .show();
   }
 
   private void showPreviewList() {
@@ -419,8 +432,8 @@ public class CreateQuizActivity extends AppCompatActivity {
     previewIndex = 0;
     showPreviewQuestion(previewIndex);
     updateSaveButtonText();
-    binding.nestedScrollView.post(() ->
-     binding.nestedScrollView.smoothScrollTo(0, binding.previewSectionContainer.getTop()));
+    binding.nestedScrollView
+        .post(() -> binding.nestedScrollView.smoothScrollTo(0, binding.previewSectionContainer.getTop()));
   }
 
   private void updateEmptyPreviewState() {
@@ -444,14 +457,26 @@ public class CreateQuizActivity extends AppCompatActivity {
   }
 
   private void selectMethod(MethodMode mode) {
+    boolean methodChanged = currentMethod != mode;
     currentMethod = mode;
-    binding.methodAiCard.setBackgroundResource(mode == MethodMode.AI ? R.drawable.bg_method_ai_active : R.drawable.bg_card_mini_stat);
-    binding.methodWordCard.setBackgroundResource(mode == MethodMode.WORD ? R.drawable.bg_method_word_active : R.drawable.bg_card_mini_stat);
-    binding.methodManualCard.setBackgroundResource(mode == MethodMode.MANUAL ? R.drawable.bg_method_manual_active : R.drawable.bg_card_mini_stat);
+    binding.methodAiCard
+        .setBackgroundResource(mode == MethodMode.AI ? R.drawable.bg_method_ai_active : R.drawable.bg_card_mini_stat);
+    binding.methodWordCard.setBackgroundResource(
+        mode == MethodMode.WORD ? R.drawable.bg_method_word_active : R.drawable.bg_card_mini_stat);
+    binding.methodManualCard.setBackgroundResource(
+        mode == MethodMode.MANUAL ? R.drawable.bg_method_manual_active : R.drawable.bg_card_mini_stat);
 
     binding.panelAiMode.setVisibility(mode == MethodMode.AI ? View.VISIBLE : View.GONE);
     binding.panelWordMode.setVisibility(mode == MethodMode.WORD ? View.VISIBLE : View.GONE);
     binding.panelManualMode.setVisibility(mode == MethodMode.MANUAL ? View.VISIBLE : View.GONE);
+
+    if (methodChanged) {
+      generatedQuestions.clear();
+      previewIndex = 0;
+      binding.manualQuestionsCountBadge.setText("0 câu");
+      binding.wordStatusBadge.setText("Chưa chọn");
+      binding.wordFileNameTxt.setText("Chọn tệp Word mẫu (.docx)");
+    }
 
     if (generatedQuestions.isEmpty()) {
       updateEmptyPreviewState();
@@ -465,10 +490,14 @@ public class CreateQuizActivity extends AppCompatActivity {
     binding.rbOptionC.setChecked(index == 2);
     binding.rbOptionD.setChecked(index == 3);
 
-    binding.manualOptionARow.setBackgroundResource(index == 0 ? R.drawable.bg_method_card_active : R.drawable.bg_card_result_stats);
-    binding.manualOptionBRow.setBackgroundResource(index == 1 ? R.drawable.bg_method_card_active : R.drawable.bg_card_result_stats);
-    binding.manualOptionCRow.setBackgroundResource(index == 2 ? R.drawable.bg_method_card_active : R.drawable.bg_card_result_stats);
-    binding.manualOptionDRow.setBackgroundResource(index == 3 ? R.drawable.bg_method_card_active : R.drawable.bg_card_result_stats);
+    binding.manualOptionARow
+        .setBackgroundResource(index == 0 ? R.drawable.bg_method_card_active : R.drawable.bg_card_result_stats);
+    binding.manualOptionBRow
+        .setBackgroundResource(index == 1 ? R.drawable.bg_method_card_active : R.drawable.bg_card_result_stats);
+    binding.manualOptionCRow
+        .setBackgroundResource(index == 2 ? R.drawable.bg_method_card_active : R.drawable.bg_card_result_stats);
+    binding.manualOptionDRow
+        .setBackgroundResource(index == 3 ? R.drawable.bg_method_card_active : R.drawable.bg_card_result_stats);
   }
 
   private void updateDifficultyStyle() {
@@ -487,7 +516,8 @@ public class CreateQuizActivity extends AppCompatActivity {
   }
 
   private void showPreviewQuestion(int index) {
-    if (index < 0 || index >= generatedQuestions.size()) return;
+    if (index < 0 || index >= generatedQuestions.size())
+      return;
     QuestionModel q = generatedQuestions.get(index);
 
     binding.q1Header.setText("Câu " + (index + 1));
@@ -500,15 +530,20 @@ public class CreateQuizActivity extends AppCompatActivity {
     binding.previewOptDTxt.setText(q.getOptionD());
 
     int correct = q.getCorrectOption();
-    updatePreviewOptionStyle(binding.previewOptABadge, binding.previewOptATxt, binding.previewOptACheck, binding.previewOptACard, correct == 0);
-    updatePreviewOptionStyle(binding.previewOptBBadge, binding.previewOptBTxt, binding.previewOptBCheck, binding.previewOptBCard, correct == 1);
-    updatePreviewOptionStyle(binding.previewOptCBadge, binding.previewOptCTxt, binding.previewOptCCheck, binding.previewOptCCard, correct == 2);
-    updatePreviewOptionStyle(binding.previewOptDBadge, binding.previewOptDTxt, binding.previewOptDCheck, binding.previewOptDCard, correct == 3);
+    updatePreviewOptionStyle(binding.previewOptABadge, binding.previewOptATxt, binding.previewOptACheck,
+        binding.previewOptACard, correct == 0);
+    updatePreviewOptionStyle(binding.previewOptBBadge, binding.previewOptBTxt, binding.previewOptBCheck,
+        binding.previewOptBCard, correct == 1);
+    updatePreviewOptionStyle(binding.previewOptCBadge, binding.previewOptCTxt, binding.previewOptCCheck,
+        binding.previewOptCCard, correct == 2);
+    updatePreviewOptionStyle(binding.previewOptDBadge, binding.previewOptDTxt, binding.previewOptDCheck,
+        binding.previewOptDCard, correct == 3);
 
     binding.previewExplanationTxt.setText(q.getExplanation() != null ? q.getExplanation() : "Đáp án đúng.");
   }
 
-  private void updatePreviewOptionStyle(TextView badge, TextView text, TextView check, LinearLayout card, boolean isCorrect) {
+  private void updatePreviewOptionStyle(TextView badge, TextView text, TextView check, LinearLayout card,
+      boolean isCorrect) {
     card.setBackgroundResource(isCorrect ? R.drawable.bg_pill_reward_blue : R.drawable.bg_card_result_stats);
     badge.setBackgroundResource(isCorrect ? R.drawable.bg_btn_pill_green : R.drawable.bg_badge_answer_neutral);
     badge.setTextColor(isCorrect ? 0xFFFFFFFF : 0xFF64748B);
@@ -525,7 +560,8 @@ public class CreateQuizActivity extends AppCompatActivity {
   }
 
   private void deleteCurrentPreviewQuestion() {
-    if (generatedQuestions.isEmpty()) return;
+    if (generatedQuestions.isEmpty())
+      return;
     generatedQuestions.remove(previewIndex);
     if (previewIndex >= generatedQuestions.size()) {
       previewIndex = Math.max(0, generatedQuestions.size() - 1);
@@ -540,7 +576,8 @@ public class CreateQuizActivity extends AppCompatActivity {
   }
 
   private void openEditPreviewDialog() {
-    if (generatedQuestions.isEmpty() || previewIndex >= generatedQuestions.size()) return;
+    if (generatedQuestions.isEmpty() || previewIndex >= generatedQuestions.size())
+      return;
     QuestionModel q = generatedQuestions.get(previewIndex);
 
     ScrollView scrollView = new ScrollView(this);
@@ -558,18 +595,20 @@ public class CreateQuizActivity extends AppCompatActivity {
 
     EditText[] optEdts = new EditText[4];
     RadioButton[] optRbs = new RadioButton[4];
-    final int[] selectedCorrect = {q.getCorrectOption()};
-    String[] optTexts = {q.getOptionA(), q.getOptionB(), q.getOptionC(), q.getOptionD()};
-    String[] letters = {"A", "B", "C", "D"};
+    final int[] selectedCorrect = { q.getCorrectOption() };
+    String[] optTexts = { q.getOptionA(), q.getOptionB(), q.getOptionC(), q.getOptionD() };
+    String[] letters = { "A", "B", "C", "D" };
 
     for (int i = 0; i < 4; i++) {
       final int idx = i;
       LinearLayout row = new LinearLayout(this);
       row.setOrientation(LinearLayout.HORIZONTAL);
       row.setGravity(Gravity.CENTER_VERTICAL);
-      row.setBackgroundResource(i == selectedCorrect[0] ? R.drawable.bg_pill_reward_blue : R.drawable.bg_card_result_stats);
+      row.setBackgroundResource(
+          i == selectedCorrect[0] ? R.drawable.bg_pill_reward_blue : R.drawable.bg_card_result_stats);
       row.setPadding(dpToPx(8), dpToPx(6), dpToPx(8), dpToPx(6));
-      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+          ViewGroup.LayoutParams.WRAP_CONTENT);
       lp.setMargins(0, dpToPx(8), 0, 0);
       row.setLayoutParams(lp);
 
@@ -591,7 +630,8 @@ public class CreateQuizActivity extends AppCompatActivity {
         selectedCorrect[0] = idx;
         for (int j = 0; j < 4; j++) {
           optRbs[j].setChecked(j == idx);
-          ((View) optRbs[j].getParent()).setBackgroundResource(j == idx ? R.drawable.bg_pill_reward_blue : R.drawable.bg_card_result_stats);
+          ((View) optRbs[j].getParent())
+              .setBackgroundResource(j == idx ? R.drawable.bg_pill_reward_blue : R.drawable.bg_card_result_stats);
         }
       };
       rb.setOnClickListener(click);
@@ -605,81 +645,87 @@ public class CreateQuizActivity extends AppCompatActivity {
     edtExp.setTextSize(12.5f);
     edtExp.setBackgroundResource(R.drawable.bg_card_result_stats);
     edtExp.setPadding(dpToPx(12), dpToPx(8), dpToPx(12), dpToPx(8));
-    LinearLayout.LayoutParams expLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    LinearLayout.LayoutParams expLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT);
     expLp.setMargins(0, dpToPx(10), 0, 0);
     edtExp.setLayoutParams(expLp);
     layout.addView(edtExp);
 
     new MaterialAlertDialogBuilder(this)
-     .setTitle("Chỉnh sửa câu " + (previewIndex + 1))
-     .setView(scrollView)
-     .setPositiveButton("Lưu", (dialog, which) -> {
-       String c = getText(edtContent);
-       if (!c.isEmpty()) q.setContent(c);
-       if (!getText(optEdts[0]).isEmpty()) q.setOptionA(getText(optEdts[0]));
-       if (!getText(optEdts[1]).isEmpty()) q.setOptionB(getText(optEdts[1]));
-       if (!getText(optEdts[2]).isEmpty()) q.setOptionC(getText(optEdts[2]));
-       if (!getText(optEdts[3]).isEmpty()) q.setOptionD(getText(optEdts[3]));
-       q.setCorrectOption(selectedCorrect[0]);
-       q.setExplanation(getText(edtExp));
-       showPreviewQuestion(previewIndex);
-     })
-     .setNegativeButton("Hủy", null)
-     .show();
+        .setTitle("Chỉnh sửa câu " + (previewIndex + 1))
+        .setView(scrollView)
+        .setPositiveButton("Lưu", (dialog, which) -> {
+          String c = getText(edtContent);
+          if (!c.isEmpty())
+            q.setContent(c);
+          if (!getText(optEdts[0]).isEmpty())
+            q.setOptionA(getText(optEdts[0]));
+          if (!getText(optEdts[1]).isEmpty())
+            q.setOptionB(getText(optEdts[1]));
+          if (!getText(optEdts[2]).isEmpty())
+            q.setOptionC(getText(optEdts[2]));
+          if (!getText(optEdts[3]).isEmpty())
+            q.setOptionD(getText(optEdts[3]));
+          q.setCorrectOption(selectedCorrect[0]);
+          q.setExplanation(getText(edtExp));
+          showPreviewQuestion(previewIndex);
+        })
+        .setNegativeButton("Hủy", null)
+        .show();
   }
 
   private void populateToeicSample() {
     addQ("Từ 'postpone' trong TOEIC đồng nghĩa với từ nào?",
-     "delay (hoãn lại)", "cancel (hủy bỏ)", "continue (tiếp tục)", "accelerate (tăng tốc)",
-     0, "'Postpone' và 'delay' đều mang nghĩa hoãn lại.");
+        "delay (hoãn lại)", "cancel (hủy bỏ)", "continue (tiếp tục)", "accelerate (tăng tốc)",
+        0, "'Postpone' và 'delay' đều mang nghĩa hoãn lại.");
     addQ("Chọn từ đúng: 'The board approved the _____ proposal.'",
-     "financial", "finance", "financially", "financing",
-     0, "Cần tính từ 'financial' đứng trước danh từ 'proposal'.");
+        "financial", "finance", "financially", "financing",
+        0, "Cần tính từ 'financial' đứng trước danh từ 'proposal'.");
     addQ("Từ nào mang nghĩa 'hạn chót hoàn thành công việc'?",
-     "deadline", "departure", "discount", "delivery",
-     0, "'Deadline' là thời hạn cuối cùng phải hoàn thành.");
+        "deadline", "departure", "discount", "delivery",
+        0, "'Deadline' là thời hạn cuối cùng phải hoàn thành.");
     addQ("'Negotiation' trong kinh doanh nghĩa là gì?",
-     "Đàm phán, thương lượng", "Thanh toán tiền mặt", "Giao hàng", "Chấm dứt hợp đồng",
-     0, "'Negotiation' là quá trình đàm phán để đạt thỏa thuận.");
+        "Đàm phán, thương lượng", "Thanh toán tiền mặt", "Giao hàng", "Chấm dứt hợp đồng",
+        0, "'Negotiation' là quá trình đàm phán để đạt thỏa thuận.");
     addQ("Chọn đáp án đúng: 'All staff must _____ the meeting.'",
-     "attend", "participate", "present", "arrive",
-     0, "Động từ 'attend' đi trực tiếp với tân ngữ 'the meeting'.");
+        "attend", "participate", "present", "arrive",
+        0, "Động từ 'attend' đi trực tiếp với tân ngữ 'the meeting'.");
   }
 
   private void populateNetworkSample() {
     addQ("Mô hình OSI có bao nhiêu tầng và tầng nào định tuyến gói tin?",
-     "7 tầng - Tầng Mạng (Network)", "4 tầng - Tầng Giao vận", "5 tầng - Tầng Liên kết", "7 tầng - Tầng Ứng dụng",
-     0, "OSI gồm 7 tầng, tầng Network (Layer 3) phụ trách định tuyến IP.");
+        "7 tầng - Tầng Mạng (Network)", "4 tầng - Tầng Giao vận", "5 tầng - Tầng Liên kết", "7 tầng - Tầng Ứng dụng",
+        0, "OSI gồm 7 tầng, tầng Network (Layer 3) phụ trách định tuyến IP.");
     addQ("Trong Java, từ khóa nào dùng để triển khai một Interface?",
-     "implements", "extends", "inherits", "abstract",
-     0, "'implements' dùng cho interface, 'extends' dùng cho kế thừa class.");
+        "implements", "extends", "inherits", "abstract",
+        0, "'implements' dùng cho interface, 'extends' dùng cho kế thừa class.");
     addQ("Cổng mặc định của giao thức HTTPS là cổng nào?",
-     "Port 443", "Port 80", "Port 21", "Port 8080",
-     0, "HTTPS mặc định dùng Port 443, HTTP dùng Port 80.");
+        "Port 443", "Port 80", "Port 21", "Port 8080",
+        0, "HTTPS mặc định dùng Port 443, HTTP dùng Port 80.");
     addQ("Giao thức DNS có chức năng gì?",
-     "Phân giải tên miền thành địa chỉ IP", "Mã hóa dữ liệu", "Cấp phát IP động", "Chặn tấn công DDoS",
-     0, "DNS chuyển đổi tên miền sang địa chỉ IP tương ứng.");
+        "Phân giải tên miền thành địa chỉ IP", "Mã hóa dữ liệu", "Cấp phát IP động", "Chặn tấn công DDoS",
+        0, "DNS chuyển đổi tên miền sang địa chỉ IP tương ứng.");
     addQ("Mã trạng thái HTTP 404 có ý nghĩa gì?",
-     "Không tìm thấy tài nguyên (Not Found)", "Thành công (OK)", "Lỗi máy chủ", "Không có quyền truy cập",
-     0, "HTTP 404 báo server không tìm thấy tài nguyên theo URL.");
+        "Không tìm thấy tài nguyên (Not Found)", "Thành công (OK)", "Lỗi máy chủ", "Không có quyền truy cập",
+        0, "HTTP 404 báo server không tìm thấy tài nguyên theo URL.");
   }
 
   private void populateMathSample() {
     addQ("Đạo hàm của f(x) = x^3 - 4x + 7 tại x = 2 bằng bao nhiêu?",
-     "8", "12", "4", "0",
-     0, "f'(x) = 3x^2 - 4 => f'(2) = 12 - 4 = 8.");
+        "8", "12", "4", "0",
+        0, "f'(x) = 3x^2 - 4 => f'(2) = 12 - 4 = 8.");
     addQ("Nguyên hàm của f(x) = 2x + cos(x) là:",
-     "x^2 + sin(x) + C", "2x^2 - sin(x) + C", "x^2 - cos(x) + C", "2 + sin(x) + C",
-     0, "Nguyên hàm của 2x là x^2, của cos(x) là sin(x).");
+        "x^2 + sin(x) + C", "2x^2 - sin(x) + C", "x^2 - cos(x) + C", "2 + sin(x) + C",
+        0, "Nguyên hàm của 2x là x^2, của cos(x) là sin(x).");
     addQ("Định thức ma trận A = [[2, 3], [1, 5]] bằng bao nhiêu?",
-     "7", "13", "10", "3",
-     0, "det(A) = 2*5 - 3*1 = 7.");
+        "7", "13", "10", "3",
+        0, "det(A) = 2*5 - 3*1 = 7.");
     addQ("Giới hạn lim(x->0) của sin(x)/x bằng bao nhiêu?",
-     "1", "0", "Vô cùng", "Không tồn tại",
-     0, "Giới hạn lượng giác cơ bản lim(x->0) sin(x)/x = 1.");
+        "1", "0", "Vô cùng", "Không tồn tại",
+        0, "Giới hạn lượng giác cơ bản lim(x->0) sin(x)/x = 1.");
     addQ("Số phức z = 3 + 4i có mô-đun |z| bằng bao nhiêu?",
-     "5", "7", "25", "1",
-     0, "|z| = sqrt(3^2 + 4^2) = 5.");
+        "5", "7", "25", "1",
+        0, "|z| = sqrt(3^2 + 4^2) = 5.");
   }
 
   private void addQ(String content, String a, String b, String c, String d, int correct, String exp) {
@@ -702,5 +748,7 @@ public class CreateQuizActivity extends AppCompatActivity {
     return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics());
   }
 
-  private enum MethodMode {AI, WORD, MANUAL}
+  private enum MethodMode {
+    AI, WORD, MANUAL
+  }
 }
