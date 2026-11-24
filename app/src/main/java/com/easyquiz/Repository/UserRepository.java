@@ -7,7 +7,6 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.easyquiz.Domain.LeaderboardModel;
 import com.easyquiz.Domain.UserModel;
 import com.easyquiz.Helper.SessionManager;
 import com.easyquiz.Network.ApiClient;
@@ -117,53 +116,6 @@ public class UserRepository {
             }
         });
         return liveData;
-    }
-
-    public LiveData<LeaderboardModel> loadLeaderboard() {
-        MutableLiveData<LeaderboardModel> liveData = new MutableLiveData<>();
-        apiService.getLeaderboard().enqueue(new Callback<LeaderboardModel>() {
-            @Override
-            public void onResponse(@NonNull Call<LeaderboardModel> call, @NonNull Response<LeaderboardModel> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    liveData.setValue(response.body());
-                } else {
-                    liveData.setValue(createFallbackLeaderboard());
-                }
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<LeaderboardModel> call, @NonNull Throwable t) {
-                Log.w(TAG, "Lỗi tải bảng xếp hạng từ server, sử dụng fallback: " + t.getMessage());
-                liveData.setValue(createFallbackLeaderboard());
-            }
-        });
-        return liveData;
-    }
-
-    private LeaderboardModel createFallbackLeaderboard() {
-        LeaderboardModel model = new LeaderboardModel();
-        LeaderboardModel.Top3 top3 = new LeaderboardModel.Top3();
-
-        LeaderboardModel.RankUser r1 = new LeaderboardModel.RankUser();
-        r1.setRank(1);
-        r1.setFullName("S.Kobayashi");
-        r1.setStreakDays(14);
-        top3.setRank1(r1);
-
-        LeaderboardModel.RankUser r2 = new LeaderboardModel.RankUser();
-        r2.setRank(2);
-        r2.setFullName("Elijah");
-        r2.setStreakDays(10);
-        top3.setRank2(r2);
-
-        LeaderboardModel.RankUser r3 = new LeaderboardModel.RankUser();
-        r3.setRank(3);
-        r3.setFullName("Chihiro.Y");
-        r3.setStreakDays(5);
-        top3.setRank3(r3);
-
-        model.setTop3(top3);
-        return model;
     }
 
     public SessionManager getSessionManager() {

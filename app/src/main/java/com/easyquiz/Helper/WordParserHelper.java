@@ -45,7 +45,8 @@ public class WordParserHelper {
         if (lower.endsWith(".docx")) {
             return extractTextFromDocx(context, uri);
         }
-        // Fallback: thử đọc như .docx nếu là file zip, nếu không thì đọc text thuần (.txt)
+        // Fallback: thử đọc như .docx nếu là file zip, nếu không thì đọc text thuần
+        // (.txt)
         try {
             String docxText = extractTextFromDocx(context, uri);
             if (!docxText.trim().isEmpty()) {
@@ -59,7 +60,7 @@ public class WordParserHelper {
     private static String extractTextFromDocx(Context context, Uri uri) throws Exception {
         StringBuilder result = new StringBuilder();
         try (InputStream is = context.getContentResolver().openInputStream(uri);
-             ZipInputStream zis = new ZipInputStream(is)) {
+                ZipInputStream zis = new ZipInputStream(is)) {
             ZipEntry entry;
             while ((entry = zis.getNextEntry()) != null) {
                 if ("word/document.xml".equals(entry.getName())) {
@@ -98,7 +99,7 @@ public class WordParserHelper {
     private static String extractTextFromPlain(Context context, Uri uri) throws Exception {
         StringBuilder sb = new StringBuilder();
         try (InputStream is = context.getContentResolver().openInputStream(uri);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+                BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 sb.append(line).append("\n");
@@ -123,17 +124,22 @@ public class WordParserHelper {
             return questions;
         }
 
-        Pattern questionPattern = Pattern.compile("^(?:Câu|Cau|Question|Q)\\s*\\d+\\s*[:.)\\-]\\s*(.+)$|^\\d+\\s*[.)]\\s*(.+)$", Pattern.CASE_INSENSITIVE);
+        Pattern questionPattern = Pattern.compile(
+                "^(?:Câu|Cau|Question|Q)\\s*\\d+\\s*[:.)\\-]\\s*(.+)$|^\\d+\\s*[.)]\\s*(.+)$",
+                Pattern.CASE_INSENSITIVE);
         Pattern optionPattern = Pattern.compile("^(\\*?)\\s*([A-Da-d])\\s*[.)\\-:]\\s*(.+)$");
-        Pattern answerPattern = Pattern.compile("^(?:Đáp án|Dap an|Answer|Ans)\\s*[:.\\-]?\\s*([A-Da-d]).*$", Pattern.CASE_INSENSITIVE);
-        Pattern explainPattern = Pattern.compile("^(?:Giải thích|Giai thich|Explanation)\\s*[:.\\-]?\\s*(.+)$", Pattern.CASE_INSENSITIVE);
+        Pattern answerPattern = Pattern.compile("^(?:Đáp án|Dap an|Answer|Ans)\\s*[:.\\-]?\\s*([A-Da-d]).*$",
+                Pattern.CASE_INSENSITIVE);
+        Pattern explainPattern = Pattern.compile("^(?:Giải thích|Giai thich|Explanation)\\s*[:.\\-]?\\s*(.+)$",
+                Pattern.CASE_INSENSITIVE);
 
         QuestionModel current = null;
         String[] lines = rawText.split("\\r?\\n");
 
         for (String rawLine : lines) {
             String line = rawLine.trim();
-            if (line.isEmpty()) continue;
+            if (line.isEmpty())
+                continue;
 
             Matcher qMatcher = questionPattern.matcher(line);
             if (qMatcher.matches()) {
@@ -147,7 +153,8 @@ public class WordParserHelper {
                 continue;
             }
 
-            if (current == null) continue;
+            if (current == null)
+                continue;
 
             Matcher ansMatcher = answerPattern.matcher(line);
             if (ansMatcher.matches()) {
@@ -168,10 +175,14 @@ public class WordParserHelper {
                 char letter = Character.toUpperCase(optMatcher.group(2).charAt(0));
                 String optText = optMatcher.group(3).trim();
                 int idx = letter - 'A';
-                if (idx == 0) current.setOptionA(optText);
-                else if (idx == 1) current.setOptionB(optText);
-                else if (idx == 2) current.setOptionC(optText);
-                else if (idx == 3) current.setOptionD(optText);
+                if (idx == 0)
+                    current.setOptionA(optText);
+                else if (idx == 1)
+                    current.setOptionB(optText);
+                else if (idx == 2)
+                    current.setOptionC(optText);
+                else if (idx == 3)
+                    current.setOptionD(optText);
                 if (isStarred) {
                     current.setCorrectOption(idx);
                 }
@@ -184,8 +195,10 @@ public class WordParserHelper {
 
         // Bổ sung giải thích & phương án mặc định nếu thiếu nhẹ
         for (QuestionModel q : questions) {
-            if (q.getOptionC() == null || q.getOptionC().isEmpty()) q.setOptionC("Phương án C");
-            if (q.getOptionD() == null || q.getOptionD().isEmpty()) q.setOptionD("Phương án D");
+            if (q.getOptionC() == null || q.getOptionC().isEmpty())
+                q.setOptionC("Phương án C");
+            if (q.getOptionD() == null || q.getOptionD().isEmpty())
+                q.setOptionD("Phương án D");
             if (q.getExplanation() == null || q.getExplanation().isEmpty()) {
                 q.setExplanation("Đáp án đúng là " + (char) ('A' + q.getCorrectOption()) + ".");
             }

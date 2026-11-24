@@ -46,15 +46,7 @@
             android:exported="true" />
 
         <activity
-            android:name=".Activity.LeaderboardActivity"
-            android:exported="true" />
-
-        <activity
             android:name=".Activity.CreateQuizActivity"
-            android:exported="true" />
-
-        <activity
-            android:name=".Activity.ManageQuizActivity"
             android:exported="true" />
 
         <activity

@@ -19,7 +19,6 @@ public class QuizLibraryAdapter extends RecyclerView.Adapter<QuizLibraryAdapter.
 
     public interface OnQuizActionListener {
         void onPlayQuiz(CategoryModel category);
-        void onManageQuiz(CategoryModel category);
         void onDeleteQuiz(CategoryModel category);
     }
 
@@ -101,10 +100,6 @@ public class QuizLibraryAdapter extends RecyclerView.Adapter<QuizLibraryAdapter.
 
         holder.binding.btnPlayQuiz.setOnClickListener(v -> {
             if (listener != null) listener.onPlayQuiz(item);
-        });
-
-        holder.binding.quizCardContainer.setOnClickListener(v -> {
-            if (listener != null) listener.onManageQuiz(item);
         });
 
         holder.binding.btnDeleteQuiz.setOnClickListener(v -> {

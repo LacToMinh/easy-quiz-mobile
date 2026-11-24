@@ -19,7 +19,7 @@ import com.easyquiz.databinding.LayoutBottomNavBinding;
 
 public class BottomNavHelper {
 
-    public enum Tab { HOME, HISTORY, QUIZZES, PROFILE, NONE }
+    public enum Tab { HOME, HISTORY, QUIZZES, PROFILE }
 
     /**
      * Gắn logic điều hướng và trạng thái đang chọn cho thanh Bottom Navigation dùng chung.
@@ -40,13 +40,13 @@ public class BottomNavHelper {
             Intent intent = new Intent(activity, MainActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             activity.startActivity(intent);
-            if (activeTab != Tab.NONE) activity.finish();
+            activity.finish();
         });
 
         nav.navHistoryBtn.setOnClickListener(v -> {
             if (activeTab == Tab.HISTORY) return;
             activity.startActivity(new Intent(activity, HistoryActivity.class));
-            if (activeTab != Tab.HOME && activeTab != Tab.NONE) activity.finish();
+            if (activeTab != Tab.HOME) activity.finish();
         });
 
         nav.fabBtn.setOnClickListener(v -> {
@@ -56,13 +56,13 @@ public class BottomNavHelper {
         nav.navQuizzesBtn.setOnClickListener(v -> {
             if (activeTab == Tab.QUIZZES) return;
             activity.startActivity(new Intent(activity, QuizLibraryActivity.class));
-            if (activeTab != Tab.HOME && activeTab != Tab.NONE) activity.finish();
+            if (activeTab != Tab.HOME) activity.finish();
         });
 
         nav.navProfileBtn.setOnClickListener(v -> {
             if (activeTab == Tab.PROFILE) return;
             activity.startActivity(new Intent(activity, ProfileActivity.class));
-            if (activeTab != Tab.HOME && activeTab != Tab.NONE) activity.finish();
+            if (activeTab != Tab.HOME) activity.finish();
         });
     }
 

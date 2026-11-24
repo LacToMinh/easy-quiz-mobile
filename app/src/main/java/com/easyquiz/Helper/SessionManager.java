@@ -59,4 +59,11 @@ public class SessionManager {
     editor.clear();
     editor.apply();
   }
+
+  public static String extractInitial(String fullName) {
+    if (fullName == null || fullName.trim().isEmpty()) return "?";
+    String[] parts = fullName.trim().split("\\s+");
+    String lastWord = parts[parts.length - 1];
+    return lastWord.substring(0, 1).toUpperCase();
+  }
 }

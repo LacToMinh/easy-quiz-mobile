@@ -132,7 +132,7 @@
                 android:fontFamily="@font/lexend"
                 android:paddingHorizontal="14dp"
                 android:paddingVertical="6dp"
-                android:text="⭐  90% Tỉ lệ đúng"
+                android:text="90% Tỉ lệ đúng"
                 android:textColor="#CA8A04"
                 android:textSize="12sp"
                 android:textStyle="bold" />

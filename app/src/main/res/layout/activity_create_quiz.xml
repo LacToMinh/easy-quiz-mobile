@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen_gradient"
     android:fitsSystemWindows="true">
-
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
@@ -14,7 +15,6 @@
         android:fillViewport="true"
         android:overScrollMode="never"
         android:paddingBottom="32dp">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -22,14 +22,12 @@
             android:paddingHorizontal="18dp"
             android:paddingTop="16dp"
             android:paddingBottom="24dp">
-
             <!-- Top Bar -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
                 android:paddingBottom="12dp">
-
                 <ImageButton
                     android:id="@+id/backBtn"
                     android:layout_width="40dp"
@@ -44,7 +42,6 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="#1E293B" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -57,7 +54,6 @@
                     app:layout_constraintEnd_toStartOf="@+id/helpPill"
                     app:layout_constraintStart_toEndOf="@+id/backBtn"
                     app:layout_constraintTop_toTopOf="parent" />
-
                 <TextView
                     android:id="@+id/helpPill"
                     android:layout_width="wrap_content"
@@ -75,7 +71,6 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
             <!-- Creation Method Selector -->
             <TextView
                 android:layout_width="wrap_content"
@@ -86,14 +81,12 @@
                 android:textColor="#1E1B18"
                 android:textSize="13sp"
                 android:textStyle="bold" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:baselineAligned="false"
                 android:orientation="horizontal">
-
                 <LinearLayout
                     android:id="@+id/methodAiCard"
                     android:layout_width="0dp"
@@ -104,7 +97,6 @@
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="12dp">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -113,17 +105,15 @@
                         android:textColor="@color/brand_primary"
                         android:textSize="12.5sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:fontFamily="@font/nunito"
+                        android:fontFamily="@font/lexend"
                         android:text="Từ chủ đề"
-                        android:textColor="#64748B"
+                        android:textColor="#334155"
                         android:textSize="10.5sp" />
                 </LinearLayout>
-
                 <LinearLayout
                     android:id="@+id/methodWordCard"
                     android:layout_width="0dp"
@@ -134,7 +124,6 @@
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="12dp">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -143,17 +132,15 @@
                         android:textColor="#1E1B18"
                         android:textSize="12.5sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:fontFamily="@font/nunito"
+                        android:fontFamily="@font/lexend"
                         android:text="Từ tệp .docx"
-                        android:textColor="#64748B"
+                        android:textColor="#334155"
                         android:textSize="10.5sp" />
                 </LinearLayout>
-
                 <LinearLayout
                     android:id="@+id/methodManualCard"
                     android:layout_width="0dp"
@@ -164,7 +151,6 @@
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="12dp">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -173,18 +159,16 @@
                         android:textColor="#1E1B18"
                         android:textSize="12.5sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:fontFamily="@font/nunito"
+                        android:fontFamily="@font/lexend"
                         android:text="Tự soạn câu"
-                        android:textColor="#64748B"
+                        android:textColor="#334155"
                         android:textSize="10.5sp" />
                 </LinearLayout>
             </LinearLayout>
-
             <!-- 1. AI Mode Panel -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/panelAiMode"
@@ -197,19 +181,16 @@
                 app:cardElevation="2dp"
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
-
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -220,7 +201,6 @@
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -228,33 +208,30 @@
                         android:background="@drawable/bg_card_result_stats"
                         android:orientation="vertical"
                         android:padding="12dp">
-
                         <EditText
                             android:id="@+id/topicInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@null"
-                            android:fontFamily="@font/nunito"
+                            android:fontFamily="@font/lexend"
                             android:gravity="top|start"
                             android:hint="Nhập chủ đề (vd: Lập trình Java, Vật lý 12, Tiếng Anh...) hoặc dán đoạn văn bản cần tạo câu hỏi..."
                             android:lineSpacingExtra="2dp"
                             android:minLines="3"
-                            android:textColor="#1E1B18"
-                            android:textColorHint="#94A3B8"
-                            android:textSize="12.5sp" />
-
+                            android:textColor="#111827"
+                            android:textColorHint="#64748B"
+                            android:textSize="13sp" />
                         <TextView
                             android:id="@+id/charCountTxt"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="end"
                             android:layout_marginTop="4dp"
-                            android:fontFamily="@font/nunito"
+                            android:fontFamily="@font/lexend"
                             android:text="0 / 3000 ký tự"
-                            android:textColor="#94A3B8"
+                            android:textColor="#475569"
                             android:textSize="10.5sp" />
                     </LinearLayout>
-
                     <!-- Question Count & Difficulty -->
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -262,7 +239,6 @@
                         android:layout_marginTop="12dp"
                         android:baselineAligned="false"
                         android:orientation="horizontal">
-
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -272,7 +248,6 @@
                             android:gravity="center"
                             android:orientation="vertical"
                             android:padding="10dp">
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -280,14 +255,12 @@
                                 android:text="Số lượng câu hỏi"
                                 android:textColor="#64748B"
                                 android:textSize="11sp" />
-
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
-
                                 <TextView
                                     android:id="@+id/decreaseCountBtn"
                                     android:layout_width="28dp"
@@ -298,7 +271,6 @@
                                     android:textColor="#1E1B18"
                                     android:textSize="16sp"
                                     android:textStyle="bold" />
-
                                 <TextView
                                     android:id="@+id/questionCountTxt"
                                     android:layout_width="wrap_content"
@@ -309,7 +281,6 @@
                                     android:textColor="@color/brand_primary"
                                     android:textSize="17sp"
                                     android:textStyle="bold" />
-
                                 <TextView
                                     android:id="@+id/increaseCountBtn"
                                     android:layout_width="28dp"
@@ -322,7 +293,6 @@
                                     android:textStyle="bold" />
                             </LinearLayout>
                         </LinearLayout>
-
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -332,7 +302,6 @@
                             android:gravity="center"
                             android:orientation="vertical"
                             android:padding="10dp">
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -340,14 +309,12 @@
                                 android:text="Độ khó"
                                 android:textColor="#64748B"
                                 android:textSize="11sp" />
-
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:gravity="center"
                                 android:orientation="horizontal">
-
                                 <TextView
                                     android:id="@+id/diffEasyBtn"
                                     android:layout_width="0dp"
@@ -359,7 +326,6 @@
                                     android:text="Dễ"
                                     android:textColor="#64748B"
                                     android:textSize="11.5sp" />
-
                                 <TextView
                                     android:id="@+id/diffMediumBtn"
                                     android:layout_width="0dp"
@@ -373,7 +339,6 @@
                                     android:textColor="#854D0E"
                                     android:textSize="11.5sp"
                                     android:textStyle="bold" />
-
                                 <TextView
                                     android:id="@+id/diffHardBtn"
                                     android:layout_width="0dp"
@@ -388,7 +353,6 @@
                             </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
-
                     <androidx.appcompat.widget.AppCompatButton
                         android:id="@+id/generateAiBtn"
                         android:layout_width="match_parent"
@@ -404,7 +368,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- 2. Word Mode Panel -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/panelWordMode"
@@ -417,19 +380,16 @@
                 app:cardElevation="2dp"
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
-
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -439,7 +399,6 @@
                             android:textColor="#1E1B18"
                             android:textSize="13.5sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:id="@+id/wordStatusBadge"
                             android:layout_width="wrap_content"
@@ -453,7 +412,6 @@
                             android:textSize="10.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-
                     <LinearLayout
                         android:id="@+id/uploadDropzoneBox"
                         android:layout_width="match_parent"
@@ -463,12 +421,10 @@
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="16dp">
-
                         <ImageView
                             android:layout_width="30dp"
                             android:layout_height="30dp"
                             android:src="@drawable/ic_cloud_upload" />
-
                         <TextView
                             android:id="@+id/wordFileNameTxt"
                             android:layout_width="wrap_content"
@@ -479,7 +435,6 @@
                             android:textColor="#1E1B18"
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
-
                         <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/browseFileBtn"
                             android:layout_width="wrap_content"
@@ -496,7 +451,6 @@
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -506,7 +460,6 @@
                         android:textColor="#1E1B18"
                         android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <LinearLayout
                         android:id="@+id/sampleToeicWordBtn"
                         android:layout_width="match_parent"
@@ -516,13 +469,11 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="10dp">
-
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical">
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -531,7 +482,6 @@
                                 android:textColor="#1E1B18"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -540,7 +490,6 @@
                                 android:textColor="#64748B"
                                 android:textSize="10.5sp" />
                         </LinearLayout>
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -553,7 +502,6 @@
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-
                     <LinearLayout
                         android:id="@+id/sampleNetworkWordBtn"
                         android:layout_width="match_parent"
@@ -563,13 +511,11 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="10dp">
-
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical">
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -578,7 +524,6 @@
                                 android:textColor="#1E1B18"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -587,7 +532,6 @@
                                 android:textColor="#64748B"
                                 android:textSize="10.5sp" />
                         </LinearLayout>
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -600,7 +544,6 @@
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-
                     <LinearLayout
                         android:id="@+id/sampleMathWordBtn"
                         android:layout_width="match_parent"
@@ -610,13 +553,11 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="10dp">
-
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical">
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -625,7 +566,6 @@
                                 android:textColor="#1E1B18"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -634,7 +574,6 @@
                                 android:textColor="#64748B"
                                 android:textSize="10.5sp" />
                         </LinearLayout>
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -649,7 +588,6 @@
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- 3. Manual Mode Panel -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/panelManualMode"
@@ -662,19 +600,16 @@
                 app:cardElevation="2dp"
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
-
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -684,7 +619,6 @@
                             android:textColor="#1E1B18"
                             android:textSize="13.5sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:id="@+id/clearManualQuestionsBtn"
                             android:layout_width="wrap_content"
@@ -697,7 +631,6 @@
                             android:text="Xóa hết"
                             android:textColor="#64748B"
                             android:textSize="10.5sp" />
-
                         <TextView
                             android:id="@+id/manualQuestionsCountBadge"
                             android:layout_width="wrap_content"
@@ -711,7 +644,6 @@
                             android:textSize="10.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -721,7 +653,6 @@
                         android:textColor="#1E1B18"
                         android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <EditText
                         android:id="@+id/manualQuizTitleEdt"
                         android:layout_width="match_parent"
@@ -734,7 +665,6 @@
                         android:textColor="#1E1B18"
                         android:textColorHint="#94A3B8"
                         android:textSize="12.5sp" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -744,7 +674,6 @@
                         android:textColor="#1E1B18"
                         android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <EditText
                         android:id="@+id/manualQuestionEdt"
                         android:layout_width="match_parent"
@@ -759,7 +688,6 @@
                         android:textColor="#1E1B18"
                         android:textColorHint="#94A3B8"
                         android:textSize="12.5sp" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -769,7 +697,6 @@
                         android:textColor="#1E1B18"
                         android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <LinearLayout
                         android:id="@+id/manualOptionARow"
                         android:layout_width="match_parent"
@@ -779,7 +706,6 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="6dp">
-
                         <RadioButton
                             android:id="@+id/rbOptionA"
                             android:layout_width="wrap_content"
@@ -787,7 +713,6 @@
                             android:checked="true"
                             android:text="A"
                             android:textStyle="bold" />
-
                         <EditText
                             android:id="@+id/edtOptionA"
                             android:layout_width="0dp"
@@ -801,7 +726,6 @@
                             android:textColorHint="#94A3B8"
                             android:textSize="12.5sp" />
                     </LinearLayout>
-
                     <LinearLayout
                         android:id="@+id/manualOptionBRow"
                         android:layout_width="match_parent"
@@ -811,14 +735,12 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="6dp">
-
                         <RadioButton
                             android:id="@+id/rbOptionB"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="B"
                             android:textStyle="bold" />
-
                         <EditText
                             android:id="@+id/edtOptionB"
                             android:layout_width="0dp"
@@ -832,7 +754,6 @@
                             android:textColorHint="#94A3B8"
                             android:textSize="12.5sp" />
                     </LinearLayout>
-
                     <LinearLayout
                         android:id="@+id/manualOptionCRow"
                         android:layout_width="match_parent"
@@ -842,14 +763,12 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="6dp">
-
                         <RadioButton
                             android:id="@+id/rbOptionC"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="C"
                             android:textStyle="bold" />
-
                         <EditText
                             android:id="@+id/edtOptionC"
                             android:layout_width="0dp"
@@ -863,7 +782,6 @@
                             android:textColorHint="#94A3B8"
                             android:textSize="12.5sp" />
                     </LinearLayout>
-
                     <LinearLayout
                         android:id="@+id/manualOptionDRow"
                         android:layout_width="match_parent"
@@ -873,14 +791,12 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="6dp">
-
                         <RadioButton
                             android:id="@+id/rbOptionD"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="D"
                             android:textStyle="bold" />
-
                         <EditText
                             android:id="@+id/edtOptionD"
                             android:layout_width="0dp"
@@ -894,7 +810,6 @@
                             android:textColorHint="#94A3B8"
                             android:textSize="12.5sp" />
                     </LinearLayout>
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -904,7 +819,6 @@
                         android:textColor="#1E1B18"
                         android:textSize="12sp"
                         android:textStyle="bold" />
-
                     <EditText
                         android:id="@+id/manualExplanationEdt"
                         android:layout_width="match_parent"
@@ -917,7 +831,6 @@
                         android:textColor="#1E1B18"
                         android:textColorHint="#94A3B8"
                         android:textSize="12sp" />
-
                     <androidx.appcompat.widget.AppCompatButton
                         android:id="@+id/manualAddQuestionBtn"
                         android:layout_width="match_parent"
@@ -933,7 +846,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- Empty Preview Placeholder -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/emptyPreviewPlaceholder"
@@ -946,14 +858,12 @@
                 app:cardElevation="1dp"
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="20dp">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -962,20 +872,18 @@
                         android:textColor="#1E1B18"
                         android:textSize="14sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/emptyPlaceholderHintTxt"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:fontFamily="@font/nunito"
+                        android:fontFamily="@font/lexend"
                         android:gravity="center"
                         android:text="Nhập chủ đề rồi bấm 'Tạo câu hỏi' để xem trước tại đây."
-                        android:textColor="#64748B"
+                        android:textColor="#334155"
                         android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- Preview Section Container -->
             <LinearLayout
                 android:id="@+id/previewSectionContainer"
@@ -983,14 +891,12 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -999,7 +905,6 @@
                         android:textColor="#1E1B18"
                         android:textSize="13.5sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/previewCountBadge"
                         android:layout_width="wrap_content"
@@ -1013,12 +918,10 @@
                         android:textColor="#1D4ED8"
                         android:textSize="10.5sp"
                         android:textStyle="bold" />
-
                     <View
                         android:layout_width="0dp"
                         android:layout_height="1dp"
                         android:layout_weight="1" />
-
                     <TextView
                         android:id="@+id/prevPreviewBtn"
                         android:layout_width="wrap_content"
@@ -1031,7 +934,6 @@
                         android:textColor="#1E1B18"
                         android:textSize="13sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/previewIndexBadge"
                         android:layout_width="wrap_content"
@@ -1042,7 +944,6 @@
                         android:textColor="#64748B"
                         android:textSize="11.5sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/nextPreviewBtn"
                         android:layout_width="wrap_content"
@@ -1055,7 +956,6 @@
                         android:textColor="#1E1B18"
                         android:textSize="13sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/deletePreviewBtn"
                         android:layout_width="wrap_content"
@@ -1070,7 +970,6 @@
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
-
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -1080,17 +979,14 @@
                     app:cardElevation="2dp"
                     app:strokeColor="#E2E8F0"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="14dp">
-
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
-
                             <TextView
                                 android:id="@+id/q1Header"
                                 android:layout_width="wrap_content"
@@ -1103,7 +999,6 @@
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
-
                             <TextView
                                 android:id="@+id/previewDiffBadge"
                                 android:layout_width="wrap_content"
@@ -1119,7 +1014,6 @@
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/q1Header"
                                 app:layout_constraintTop_toTopOf="parent" />
-
                             <TextView
                                 android:id="@+id/editPreviewCardBtn"
                                 android:layout_width="wrap_content"
@@ -1136,7 +1030,6 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
-
                         <TextView
                             android:id="@+id/previewQuestionTxt"
                             android:layout_width="match_parent"
@@ -1147,7 +1040,6 @@
                             android:textColor="#1E1B18"
                             android:textSize="13.5sp"
                             android:textStyle="bold" />
-
                         <LinearLayout
                             android:id="@+id/previewOptACard"
                             android:layout_width="match_parent"
@@ -1157,7 +1049,6 @@
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:padding="10dp">
-
                             <TextView
                                 android:id="@+id/previewOptABadge"
                                 android:layout_width="22dp"
@@ -1169,7 +1060,6 @@
                                 android:textColor="@color/white"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
-
                             <TextView
                                 android:id="@+id/previewOptATxt"
                                 android:layout_width="0dp"
@@ -1181,7 +1071,6 @@
                                 android:textColor="#1D4ED8"
                                 android:textSize="12.5sp"
                                 android:textStyle="bold" />
-
                             <TextView
                                 android:id="@+id/previewOptACheck"
                                 android:layout_width="wrap_content"
@@ -1191,7 +1080,6 @@
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
-
                         <LinearLayout
                             android:id="@+id/previewOptBCard"
                             android:layout_width="match_parent"
@@ -1201,7 +1089,6 @@
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:padding="10dp">
-
                             <TextView
                                 android:id="@+id/previewOptBBadge"
                                 android:layout_width="22dp"
@@ -1212,7 +1099,6 @@
                                 android:text="B"
                                 android:textColor="#64748B"
                                 android:textSize="11sp" />
-
                             <TextView
                                 android:id="@+id/previewOptBTxt"
                                 android:layout_width="0dp"
@@ -1223,7 +1109,6 @@
                                 android:text="Phương án B"
                                 android:textColor="#64748B"
                                 android:textSize="12.5sp" />
-
                             <TextView
                                 android:id="@+id/previewOptBCheck"
                                 android:layout_width="wrap_content"
@@ -1234,7 +1119,6 @@
                                 android:textStyle="bold"
                                 android:visibility="gone" />
                         </LinearLayout>
-
                         <LinearLayout
                             android:id="@+id/previewOptCCard"
                             android:layout_width="match_parent"
@@ -1244,7 +1128,6 @@
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:padding="10dp">
-
                             <TextView
                                 android:id="@+id/previewOptCBadge"
                                 android:layout_width="22dp"
@@ -1255,7 +1138,6 @@
                                 android:text="C"
                                 android:textColor="#64748B"
                                 android:textSize="11sp" />
-
                             <TextView
                                 android:id="@+id/previewOptCTxt"
                                 android:layout_width="0dp"
@@ -1266,7 +1148,6 @@
                                 android:text="Phương án C"
                                 android:textColor="#64748B"
                                 android:textSize="12.5sp" />
-
                             <TextView
                                 android:id="@+id/previewOptCCheck"
                                 android:layout_width="wrap_content"
@@ -1277,7 +1158,6 @@
                                 android:textStyle="bold"
                                 android:visibility="gone" />
                         </LinearLayout>
-
                         <LinearLayout
                             android:id="@+id/previewOptDCard"
                             android:layout_width="match_parent"
@@ -1287,7 +1167,6 @@
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:padding="10dp">
-
                             <TextView
                                 android:id="@+id/previewOptDBadge"
                                 android:layout_width="22dp"
@@ -1298,7 +1177,6 @@
                                 android:text="D"
                                 android:textColor="#64748B"
                                 android:textSize="11sp" />
-
                             <TextView
                                 android:id="@+id/previewOptDTxt"
                                 android:layout_width="0dp"
@@ -1309,7 +1187,6 @@
                                 android:text="Phương án D"
                                 android:textColor="#64748B"
                                 android:textSize="12.5sp" />
-
                             <TextView
                                 android:id="@+id/previewOptDCheck"
                                 android:layout_width="wrap_content"
@@ -1320,7 +1197,6 @@
                                 android:textStyle="bold"
                                 android:visibility="gone" />
                         </LinearLayout>
-
                         <LinearLayout
                             android:id="@+id/previewExplanationBox"
                             android:layout_width="match_parent"
@@ -1329,7 +1205,6 @@
                             android:background="@drawable/bg_card_result_stats"
                             android:orientation="vertical"
                             android:padding="10dp">
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -1338,7 +1213,6 @@
                                 android:textColor="@color/brand_primary"
                                 android:textSize="11.5sp"
                                 android:textStyle="bold" />
-
                             <TextView
                                 android:id="@+id/previewExplanationTxt"
                                 android:layout_width="match_parent"
@@ -1351,7 +1225,6 @@
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/saveQuizBtn"
                     android:layout_width="match_parent"
@@ -1366,8 +1239,6 @@
                     android:textSize="14.5sp"
                     android:textStyle="bold" />
             </LinearLayout>
-
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

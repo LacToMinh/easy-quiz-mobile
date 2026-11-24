@@ -17,14 +17,12 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.easyquiz.Adapter.CategoryAdapter;
-import com.easyquiz.Database.AppDatabase;
 import com.easyquiz.Domain.CategoryModel;
 import com.easyquiz.Domain.UserModel;
 import com.easyquiz.Helper.SessionManager;
 import com.easyquiz.R;
 import com.easyquiz.ViewModel.MainViewModel;
 import com.easyquiz.databinding.ActivityMainBinding;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -137,49 +135,9 @@ public class MainActivity extends AppCompatActivity {
         // Bento 2-column Grid Layout
         binding.categoryRecyclerview.setLayoutManager(new GridLayoutManager(this, 2));
         categoryAdapter = new CategoryAdapter(new ArrayList<>(), category -> {
-            if (category.getId() >= 100) {
-                String[] options = {
-                        "▶️ Vào thi ngay (" + category.getQuestionCount() + " câu)",
-                        "⚙️ Quản lý & Chỉnh sửa chi tiết",
-                        "🗑 Xóa bộ đề này"
-                };
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle("⭐ " + category.getName())
-                        .setItems(options, (dialog, which) -> {
-                            if (which == 0) {
-                                Intent intent = new Intent(MainActivity.this, QuizPlayActivity.class);
-                                intent.putExtra("category", category);
-                                startActivity(intent);
-                            } else if (which == 1) {
-                                Intent intent = new Intent(MainActivity.this, ManageQuizActivity.class);
-                                intent.putExtra("category", category);
-                                intent.putExtra("categoryId", category.getId());
-                                startActivity(intent);
-                            } else {
-                                new MaterialAlertDialogBuilder(this)
-                                        .setTitle("Xác nhận xóa bộ đề 🗑")
-                                        .setMessage("Bạn có chắc chắn muốn xóa bộ đề '" + category.getName() + "' không?")
-                                        .setPositiveButton("Xóa bộ đề", (d, w) -> {
-                                            AppDatabase.databaseWriteExecutor.execute(() -> {
-                                                AppDatabase db = AppDatabase.getInstance(MainActivity.this);
-                                                db.categoryDao().deleteById(category.getId());
-                                                db.questionDao().deleteByCategory(category.getId());
-                                            });
-                                            fullCategoryList.remove(category);
-                                            applyFilter();
-                                            Toast.makeText(this, "🗑 Đã xóa bộ đề '" + category.getName() + "'!", Toast.LENGTH_SHORT).show();
-                                        })
-                                        .setNegativeButton("Hủy", null)
-                                        .show();
-                            }
-                        })
-                        .setNegativeButton("Đóng", null)
-                        .show();
-            } else {
-                Intent intent = new Intent(MainActivity.this, QuizPlayActivity.class);
-                intent.putExtra("category", category);
-                startActivity(intent);
-            }
+            Intent intent = new Intent(MainActivity.this, QuizPlayActivity.class);
+            intent.putExtra("category", category);
+            startActivity(intent);
         });
         binding.categoryRecyclerview.setAdapter(categoryAdapter);
 
@@ -220,7 +178,7 @@ public class MainActivity extends AppCompatActivity {
     private void updateUserUI(UserModel user) {
         String name = user.getFullName() != null && !user.getFullName().trim().isEmpty() ? user.getFullName() : "Học viên";
         binding.greetingTxt.setText(name);
-        binding.headerAvatarImg.setText(com.easyquiz.Adapter.LeaderboardAdapter.extractInitial(name));
+        binding.headerAvatarImg.setText(SessionManager.extractInitial(name));
     }
 
     private void initSearchAndFilter() {

@@ -18,4 +18,15 @@
         <item name="android:fitsSystemWindows">false</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
+
+    <!-- BottomSheet Theme: disable inherited fitsSystemWindows so child paddings stay intact -->
+    <style name="Theme.EasyQuiz.BottomSheet" parent="Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:fitsSystemWindows">false</item>
+        <item name="bottomSheetStyle">@style/Widget.EasyQuiz.BottomSheet</item>
+    </style>
+
+    <style name="Widget.EasyQuiz.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:fitsSystemWindows">false</item>
+    </style>
 </resources>

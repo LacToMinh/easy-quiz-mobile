@@ -68,63 +68,6 @@
             android:textSize="15.5sp"
             android:textStyle="bold" />
 
-        <!-- Code Snippet Box (Visible if code exists) -->
-        <LinearLayout
-            android:id="@+id/codeSnippetContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_code_snippet"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <!-- Code Window Top Bar -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:background="@drawable/bg_tag_wrong" />
-
-                <View
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginStart="5dp"
-                    android:background="@drawable/bg_pill_reward_gold" />
-
-                <View
-                    android:layout_width="8dp"
-                    android:layout_height="8dp"
-                    android:layout_marginStart="5dp"
-                    android:background="@drawable/bg_tag_correct" />
-
-                <TextView
-                    android:id="@+id/codeFilenameTxt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:fontFamily="monospace"
-                    android:text="Animal.java"
-                    android:textColor="#94A3B8"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/codeContentTxt"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:fontFamily="monospace"
-                android:lineSpacingExtra="3dp"
-                android:text="public class Dog ??? Animal {\n    // code implementation\n}"
-                android:textColor="#E2E8F0"
-                android:textSize="12.5sp" />
-        </LinearLayout>
-
         <!-- Options Container -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -174,7 +117,7 @@
                     android:fontFamily="@font/lexend"
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="4dp"
-                    android:text="✓ Đáp án chuẩn"
+                    android:text="Đúng"
                     android:textColor="#16A34A"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -258,9 +201,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
-                    android:fontFamily="@font/nunito"
+                    android:fontFamily="@font/lexend"
                     android:text="inherits"
-                    android:textColor="#475569"
+                    android:textColor="#334155"
                     android:textSize="14sp" />
 
                 <TextView
@@ -299,9 +242,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
-                    android:fontFamily="@font/nunito"
+                    android:fontFamily="@font/lexend"
                     android:text="super"
-                    android:textColor="#475569"
+                    android:textColor="#334155"
                     android:textSize="14sp" />
 
                 <TextView
@@ -319,7 +262,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_pill_reward_gold"
+            android:background="@drawable/bg_option_review_neutral"
             android:orientation="vertical"
             android:padding="12dp">
 
@@ -327,9 +270,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/lexend"
-                android:text="💡  Giải thích nhanh:"
-                android:textColor="#92400E"
-                android:textSize="12sp"
+                android:text="Giải thích nhanh:"
+                android:textColor="#111827"
+                android:textSize="12.5sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -337,14 +280,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:fontFamily="@font/nunito"
+                android:fontFamily="@font/lexend"
                 android:lineSpacingExtra="2dp"
                 android:text="Trong Java, từ khóa extends dùng cho kế thừa lớp cha (class), trong khi implements dùng để triển khai giao diện (interface)."
-                android:textColor="#78350F"
-                android:textSize="12sp" />
+                android:textColor="#111827"
+                android:textSize="12.5sp" />
         </LinearLayout>
 
-        <!-- Zippy AI Action Button -->
+        <!-- Detail Explanation Button -->
         <TextView
             android:id="@+id/aiExplainBtn"
             android:layout_width="match_parent"
@@ -354,8 +297,8 @@
             android:fontFamily="@font/lexend"
             android:gravity="center"
             android:padding="10dp"
-            android:text="✨  Mở giải thích chuyên sâu cùng Zippy AI"
-            android:textColor="#C2410C"
+            android:text="Xem giải thích"
+            android:textColor="#111827"
             android:textSize="12.5sp"
             android:textStyle="bold" />
 

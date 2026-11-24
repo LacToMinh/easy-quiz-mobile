@@ -88,95 +88,12 @@
             android:paddingTop="4dp"
             android:paddingBottom="24dp">
 
-            <!-- Mascot Cheering Banner (Duolingo style encouragement) -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/mascotCheerCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_mascot_cheer_rich"
-                android:elevation="2dp"
-                android:padding="12dp">
-
-                <!-- Avatar with VIP badge -->
-                <FrameLayout
-                    android:id="@+id/cheerAvatarFrame"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <TextView
-                        android:id="@+id/cheerAvatarImg"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:background="@drawable/bg_btn_add_green"
-                        android:fontFamily="@font/lexend"
-                        android:gravity="center"
-                        android:text="A"
-                        android:textColor="@color/white"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
-
-                    <!-- Golden Lightning Badge -->
-                    <TextView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_gravity="bottom|end"
-                        android:background="@drawable/bg_circle_lightning_badge"
-                        android:gravity="center"
-                        android:text="⚡"
-                        android:textColor="#FFFFFF"
-                        android:textSize="9sp" />
-                </FrameLayout>
-
-                <!-- Text encouragement -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:orientation="vertical"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/cheerAvatarFrame"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/mascotNameTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lexend"
-                            android:text="Linh vật EasyQuiz"
-                            android:textColor="@color/text_on_surface"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/mascotCheerTxt"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="1dp"
-                        android:fontFamily="@font/nunito"
-                        android:text="Cố lên! Bạn đang làm rất tốt"
-                        android:textColor="@color/text_on_surface_variant"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
             <!-- Question Jump Bar (Horizontal List of 1..N questions) -->
             <HorizontalScrollView
                 android:id="@+id/questionNavScroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="4dp"
                 android:clipToPadding="false"
                 android:overScrollMode="never"
                 android:scrollbars="none">
@@ -226,7 +143,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/lexend"
-                            android:text="💻 Lập trình Java • Mức độ: Trung bình"
+                            android:text="Lập trình Java"
                             android:textColor="@color/brand_primary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -267,7 +184,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/lexend"
-                        android:text="💡 Gợi ý"
+                        android:text="Gợi ý"
                         android:textColor="@color/on_tertiary_dark"
                         android:textSize="10.5sp"
                         android:textStyle="bold" />

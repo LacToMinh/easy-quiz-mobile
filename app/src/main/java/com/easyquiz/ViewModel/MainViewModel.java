@@ -7,7 +7,6 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
 import com.easyquiz.Domain.CategoryModel;
-import com.easyquiz.Domain.LeaderboardModel;
 import com.easyquiz.Domain.UserModel;
 import com.easyquiz.Helper.SessionManager;
 import com.easyquiz.Repository.CategoryRepository;
@@ -33,11 +32,6 @@ public class MainViewModel extends AndroidViewModel {
     // Lấy thông tin cá nhân (Streak)
     public LiveData<UserModel> loadProfile() {
         return userRepository.loadProfile();
-    }
-
-    // Lấy bảng xếp hạng vinh danh
-    public LiveData<LeaderboardModel> loadLeaderboard() {
-        return userRepository.loadLeaderboard();
     }
 
     public SessionManager getSessionManager() {

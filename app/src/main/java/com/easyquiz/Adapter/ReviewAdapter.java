@@ -18,16 +18,16 @@ import java.util.Locale;
 
 public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder> {
     private final List<QuestionModel> questions;
-    private final OnAiExplainListener aiListener;
+    private final OnExplainClickListener explainListener;
     private Context context;
 
-    public interface OnAiExplainListener {
-        void onAiExplain(QuestionModel question, int position);
+    public interface OnExplainClickListener {
+        void onExplainClick(QuestionModel question, int position);
     }
 
-    public ReviewAdapter(List<QuestionModel> questions, OnAiExplainListener listener) {
+    public ReviewAdapter(List<QuestionModel> questions, OnExplainClickListener listener) {
         this.questions = questions;
-        this.aiListener = listener;
+        this.explainListener = listener;
     }
 
     @NonNull
@@ -59,9 +59,6 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
             holder.binding.statusBadgeTxt.setTextColor(context.getColor(R.color.incorrect_red));
         }
 
-        holder.binding.codeSnippetContainer.setVisibility(View.GONE);
-
-        // Bind 4 options
         bindOption(holder.binding.optionACard, holder.binding.optionABadge, holder.binding.optionATxt, holder.binding.optionATag,
                 "A", q.getOptionA(), 0, q.getCorrectOption(), q.getSelectedOption());
 
@@ -74,7 +71,6 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
         bindOption(holder.binding.optionDCard, holder.binding.optionDBadge, holder.binding.optionDTxt, holder.binding.optionDTag,
                 "D", q.getOptionD(), 3, q.getCorrectOption(), q.getSelectedOption());
 
-        // Quick Explanation
         if (q.getExplanation() != null && !q.getExplanation().isEmpty()) {
             holder.binding.explanationBox.setVisibility(View.VISIBLE);
             holder.binding.explanationTxt.setText(q.getExplanation());
@@ -82,12 +78,9 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
             holder.binding.explanationBox.setVisibility(View.GONE);
         }
 
-        // AI Explain Button
-        holder.binding.aiExplainBtn.setText("Xem giải thích chuyên sâu cùng Gia Sư Zippy");
-
         holder.binding.aiExplainBtn.setOnClickListener(v -> {
-            if (aiListener != null) {
-                aiListener.onAiExplain(q, position);
+            if (explainListener != null) {
+                explainListener.onExplainClick(q, position);
             }
         });
     }
@@ -98,17 +91,15 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
         txtView.setText(text != null ? text : "");
 
         if (optionIndex == correctOption) {
-            // Correct answer
             cardView.setBackgroundResource(R.drawable.bg_option_review_correct);
             badgeView.setBackgroundResource(R.drawable.bg_badge_answer_correct);
             badgeView.setTextColor(context.getColor(R.color.white));
             txtView.setTextColor(0xFF15803D);
             tagView.setVisibility(View.VISIBLE);
-            tagView.setText("✓ Đáp án chuẩn");
+            tagView.setText("Đúng");
             tagView.setBackgroundResource(R.drawable.bg_tag_correct);
             tagView.setTextColor(0xFF16A34A);
         } else if (optionIndex == selectedOption) {
-            // User wrongly picked this
             cardView.setBackgroundResource(R.drawable.bg_option_review_wrong);
             badgeView.setBackgroundResource(R.drawable.bg_badge_answer_wrong);
             badgeView.setTextColor(context.getColor(R.color.white));
@@ -118,7 +109,6 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ViewHolder
             tagView.setBackgroundResource(R.drawable.bg_tag_wrong);
             tagView.setTextColor(0xFFDC2626);
         } else {
-            // Neutral unselected
             cardView.setBackgroundResource(R.drawable.bg_option_review_neutral);
             badgeView.setBackgroundResource(R.drawable.bg_badge_answer_neutral);
             badgeView.setTextColor(0xFF64748B);
