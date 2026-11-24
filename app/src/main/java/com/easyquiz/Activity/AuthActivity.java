@@ -137,28 +137,40 @@ public class AuthActivity extends AppCompatActivity {
                     return;
                 }
 
-                userRepository.register(email, password, fullName, "alex").observe(this, auth -> {
+                userRepository.register(email, password, fullName, "").observe(this, auth -> {
                     binding.authActionBtn.setEnabled(true);
-                    if (auth != null) {
-                        Toast.makeText(AuthActivity.this, "Đăng ký tài khoản thành công! 🎉", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(AuthActivity.this, MainActivity.class));
-                        finish();
-                    } else {
-                        Toast.makeText(AuthActivity.this, "Đăng ký thất bại. Email có thể đã tồn tại!", Toast.LENGTH_SHORT).show();
-                    }
+                    handleAuthResult(auth, "Đăng ký tài khoản thành công! 🎉", "Đăng ký thất bại!");
                 });
             } else {
                 userRepository.login(email, password).observe(this, auth -> {
                     binding.authActionBtn.setEnabled(true);
-                    if (auth != null) {
-                        Toast.makeText(AuthActivity.this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(AuthActivity.this, MainActivity.class));
-                        finish();
-                    } else {
-                        Toast.makeText(AuthActivity.this, "Email hoặc mật khẩu không chính xác!", Toast.LENGTH_SHORT).show();
-                    }
+                    handleAuthResult(auth, "Đăng nhập thành công!", "Email hoặc mật khẩu không chính xác!");
                 });
             }
         });
+    }
+
+    private void handleAuthResult(com.easyquiz.Network.Dto.AuthDto.AuthResponse auth, String successMsg, String fallbackErr) {
+        if (auth != null && auth.getAccessToken() != null && auth.getUser() != null) {
+            Toast.makeText(AuthActivity.this, successMsg, Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(AuthActivity.this, MainActivity.class));
+            finish();
+            return;
+        }
+        String errMsg = (auth != null && auth.getMessage() != null) ? auth.getMessage() : fallbackErr;
+        if (errMsg.contains("Bỏ qua")) {
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                    .setTitle("Chưa kết nối được máy chủ")
+                    .setMessage(errMsg)
+                    .setPositiveButton("Vào chế độ Khách", (d, w) -> {
+                        new com.easyquiz.Helper.SessionManager(this).logout();
+                        startActivity(new Intent(AuthActivity.this, MainActivity.class));
+                        finish();
+                    })
+                    .setNegativeButton("Đóng", null)
+                    .show();
+        } else {
+            Toast.makeText(AuthActivity.this, errMsg, Toast.LENGTH_SHORT).show();
+        }
     }
 }

@@ -28,22 +28,8 @@ public class UserRepository {
         this.sessionManager = new SessionManager(context);
     }
 
-    private UserModel getPresetUserForEmail(String email) {
-        String lower = email != null ? email.toLowerCase().trim() : "";
-        if (lower.contains("kobayashi")) {
-            return new UserModel(2, email, "S.Kobayashi", "girl", 14);
-        } else if (lower.contains("elijah")) {
-            return new UserModel(3, email, "Elijah", "alex", 10);
-        } else if (lower.contains("chihiro")) {
-            return new UserModel(4, email, "Chihiro.Y", "creative", 5);
-        } else if (lower.contains("minh")) {
-            return new UserModel(5, email, "Lạc Tô Minh", "genius", 7);
-        }
-        String name = email != null && email.contains("@") ? email.substring(0, email.indexOf('@')) : (email != null ? email : "");
-        if (name.isEmpty()) name = "Alex Johnson";
-        name = Character.toUpperCase(name.charAt(0)) + (name.length() > 1 ? name.substring(1) : "");
-        return new UserModel(1, email, name, "alex", 5);
-    }
+    private static final String MSG_OFFLINE =
+            "Không thể kết nối máy chủ. Vui lòng kiểm tra mạng hoặc bấm \"Bỏ qua\" để dùng chế độ Khách.";
 
     public LiveData<AuthDto.AuthResponse> login(String email, String password) {
         MutableLiveData<AuthDto.AuthResponse> liveData = new MutableLiveData<>();
@@ -52,36 +38,22 @@ public class UserRepository {
             public void onResponse(@NonNull Call<AuthDto.AuthResponse> call, @NonNull Response<AuthDto.AuthResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     AuthDto.AuthResponse auth = response.body();
-                    UserModel user = auth.getUser();
-                    if (user != null) {
-                        if (user.getAvatarUrl() == null || user.getAvatarUrl().isEmpty()) {
-                            user.setAvatarUrl("alex");
-                        }
-                        sessionManager.saveUser(user);
+                    if (auth.getUser() != null) {
+                        sessionManager.saveUser(auth.getUser());
                     }
                     sessionManager.saveAuthToken(auth.getAccessToken());
                     liveData.setValue(auth);
                 } else if (response.code() == 400 || response.code() == 401) {
-                    // Sai mật khẩu hoặc tài khoản không tồn tại trên server
-                    liveData.setValue(null);
+                    liveData.setValue(new AuthDto.AuthResponse("Email hoặc mật khẩu không chính xác!", null, null));
                 } else {
-                    // Fallback mock user if server error (500, 502, etc.)
-                    UserModel user = getPresetUserForEmail(email);
-                    AuthDto.AuthResponse auth = new AuthDto.AuthResponse("Đăng nhập thành công", user, "mock_token_123");
-                    sessionManager.saveAuthToken(auth.getAccessToken());
-                    sessionManager.saveUser(user);
-                    liveData.setValue(auth);
+                    liveData.setValue(new AuthDto.AuthResponse("Máy chủ đang bận, vui lòng thử lại sau!", null, null));
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<AuthDto.AuthResponse> call, @NonNull Throwable t) {
-                Log.w(TAG, "Kết nối server thất bại, kích hoạt chế độ đăng nhập offline demo: " + t.getMessage());
-                UserModel user = getPresetUserForEmail(email);
-                AuthDto.AuthResponse auth = new AuthDto.AuthResponse("Đăng nhập thành công (Offline)", user, "mock_token_123");
-                sessionManager.saveAuthToken(auth.getAccessToken());
-                sessionManager.saveUser(user);
-                liveData.setValue(auth);
+                Log.w(TAG, "Kết nối server thất bại khi đăng nhập: " + t.getMessage());
+                liveData.setValue(new AuthDto.AuthResponse(MSG_OFFLINE, null, null));
             }
         });
         return liveData;
@@ -89,40 +61,28 @@ public class UserRepository {
 
     public LiveData<AuthDto.AuthResponse> register(String email, String password, String fullName, String avatarUrl) {
         MutableLiveData<AuthDto.AuthResponse> liveData = new MutableLiveData<>();
-        final String chosenCompanion = (avatarUrl != null && !avatarUrl.isEmpty()) ? avatarUrl : "alex";
+        final String chosenCompanion = (avatarUrl != null && !avatarUrl.isEmpty()) ? avatarUrl : "";
         apiService.register(new AuthDto.RegisterRequest(email, password, fullName, chosenCompanion)).enqueue(new Callback<AuthDto.AuthResponse>() {
             @Override
             public void onResponse(@NonNull Call<AuthDto.AuthResponse> call, @NonNull Response<AuthDto.AuthResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     AuthDto.AuthResponse auth = response.body();
-                    UserModel user = auth.getUser();
-                    if (user != null) {
-                        user.setAvatarUrl(chosenCompanion);
-                        sessionManager.saveUser(user);
+                    if (auth.getUser() != null) {
+                        sessionManager.saveUser(auth.getUser());
                     }
                     sessionManager.saveAuthToken(auth.getAccessToken());
                     liveData.setValue(auth);
                 } else if (response.code() == 400 || response.code() == 409) {
-                    // Email đã tồn tại hoặc dữ liệu không hợp lệ
-                    liveData.setValue(null);
+                    liveData.setValue(new AuthDto.AuthResponse("Đăng ký thất bại. Email có thể đã tồn tại hoặc mật khẩu dưới 6 ký tự!", null, null));
                 } else {
-                    // Fallback register if server error (500, 502, etc.)
-                    UserModel user = new UserModel(1, email, fullName, chosenCompanion, 1);
-                    AuthDto.AuthResponse auth = new AuthDto.AuthResponse("Đăng ký thành công (Offline)", user, "mock_token_reg");
-                    sessionManager.saveAuthToken(auth.getAccessToken());
-                    sessionManager.saveUser(user);
-                    liveData.setValue(auth);
+                    liveData.setValue(new AuthDto.AuthResponse("Máy chủ đang bận, vui lòng thử lại sau!", null, null));
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<AuthDto.AuthResponse> call, @NonNull Throwable t) {
-                Log.w(TAG, "Kết nối server thất bại, kích hoạt chế độ đăng ký offline demo: " + t.getMessage());
-                UserModel user = new UserModel(1, email, fullName, chosenCompanion, 1);
-                AuthDto.AuthResponse auth = new AuthDto.AuthResponse("Đăng ký thành công (Offline)", user, "mock_token_reg");
-                sessionManager.saveAuthToken(auth.getAccessToken());
-                sessionManager.saveUser(user);
-                liveData.setValue(auth);
+                Log.w(TAG, "Kết nối server thất bại khi đăng ký: " + t.getMessage());
+                liveData.setValue(new AuthDto.AuthResponse(MSG_OFFLINE, null, null));
             }
         });
         return liveData;
